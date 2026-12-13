@@ -27,7 +27,7 @@
 2. **Miss 1:** lines drawn, plus direction feedback ("Your guess, Leo, is 60° west ↙ of the answer").
 3. **Miss 2:** the brightest star's name, plus where it sits tonight ("high in the southeast").
 4. **Miss 3:** a one-line myth or shape hint ("a hunter's belt of 3 stars").
-5. **Reveal:** answer plus a "Go look" card showing where to face at 9pm.
+5. **Reveal:** the answer, shown in place on the sky.
 
 **Choices:** only the well-known constellations up tonight, about 15–20 chips, so beginners never face all 88.
 
@@ -63,14 +63,13 @@ All open-source.
 - **Bright summer evenings at high latitude:** use "1 hour after dark" instead of a fixed 9pm.
 - **Southern hemisphere:** needs its own easy tier (Crux, Scorpius, Carina).
 - **No planet up for weeks:** the bonus slot shows "next appearance" instead.
-- **City light pollution:** the "Go look" card notes which patterns survive city skies.
 
 ## MVP scope (v1)
 
 - Latitude band setup.
 - 3 cards with hints and direction feedback.
 - Moon and planet bonus cards.
-- Post-game sky dome plus "Go look" card.
+- Post-game sky dome.
 - Share text with a copy button.
 - Atlas and streak, stored on the device.
 
@@ -81,7 +80,6 @@ Not in v1: hard mode, push reminders, friends or leaderboards, more than 2 bonus
 - Win rate days 1–7: 80% or higher.
 - Average guesses per card in week 3 vs week 1: should drop, showing learning.
 - Return after 7 days, and share rate.
-- "Go look" taps, as a sign people are looking at the real sky.
 
 ## Decisions
 

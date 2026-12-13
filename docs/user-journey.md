@@ -13,7 +13,7 @@ Each step is marked:
 |---|---|
 | Setup | Choose latitude band (first launch, or from settings) |
 | Card | One constellation, Moon, or planet card with guess chips and hints |
-| Reveal | Answer, plus "Go look" for that card |
+| Reveal | Answer, shown in place on the sky |
 | Sky dome | Tonight's answers in place on the sky, after the last card |
 | Summary | Result grid, share button, streak, atlas progress, seasonal hook |
 | Atlas | Every constellation in the pool: found, not yet found, out of season |
@@ -45,7 +45,7 @@ Each step is marked:
 1. Summary shows: result grid, share button, streak, atlas progress ("17/23 found, 3 still in tonight's sky"), and one seasonal hook ("Leo arrives in your evening sky in about 3 weeks") **(plan)**.
 2. Reopening later the same day lands on Summary, not a new puzzle **(proposed)**, with:
    - a countdown to the next puzzle,
-   - "Go look" buttons for tonight's answers, so the player can check the real sky after dark.
+   - the sky dome with tonight's answers.
 
 **Open:** when does "today" roll over? Local midnight splits the night in two: someone playing at 00:30 is still under the same sky. Options: local midnight, local noon, or a fixed early-morning hour.
 
@@ -61,22 +61,14 @@ Each step is marked:
 
 1. Reached from the Summary and from the header at any time **(proposed)**.
 2. Each entry is in one of three states **(proposed)**:
-   - **Found:** pattern drawn, name, date first found, "Go look" if it's up tonight.
+   - **Found:** pattern drawn, name, date first found, "Up tonight" tag if it is.
    - **Not yet found, in tonight's sky:** silhouette and "Up tonight" tag. This is the "3 still in tonight's sky" hook **(plan)**.
    - **Out of season:** dimmed, with "Arrives in your evening sky in about N weeks" **(plan)**.
 3. Bonus ★ slots for the Moon and planets are tracked here too **(plan)**.
 
 **Open:** does "found" mean guessed correctly, or also revealed after 4 misses?
 
-## 6. "Go look"
-
-1. Offered on every Reveal and from the Atlas **(plan)**.
-2. Shows where to face at 9pm (compass direction and height above the horizon) **(plan)**, plus a note when the pattern doesn't survive city skies **(plan)**.
-3. **(proposed)** A small horizon diagram: compass direction and height as "about 2 fists above the horizon".
-
-**Open:** v1 has no GPS or compass access, so "Go look" is a static diagram. Confirm that's enough for v1.
-
-## 7. Sharing
+## 6. Sharing
 
 1. Summary's share button copies the result grid as text, e.g. `✨ 🟩 · 🟨🟩 · 🟥🟥🟩 · 🌔★ 🪐☆ · 40°N` **(plan)**.
 2. **(proposed)** The copied text includes the game's URL.
@@ -84,14 +76,14 @@ Each step is marked:
 
 **Open:** if the friend is in a different latitude band, they get a different puzzle. Is that fine, or should the shared link offer "play the 40°N puzzle"?
 
-## 8. Changing location
+## 7. Changing location
 
 1. Settings lets the player change latitude band at any time **(proposed)**.
 2. **(proposed)** Streak and atlas carry over; the new band applies from the next puzzle, not today's.
 
 **Open:** travelers (e.g. a trip to the southern hemisphere) would see new constellations. Should the atlas track which band each find came from?
 
-## 9. Progression moments
+## 8. Progression moments
 
 | When | What changes | Player is told? |
 |---|---|---|
@@ -101,7 +93,7 @@ Each step is marked:
 | Hard mode unlock | Lines removed **(plan, after v1)** | Proposed: unlock moment on Summary |
 | New season | About a quarter of the pool changes **(plan)** | Proposed: Summary hook names arriving constellations |
 
-## 10. Edge paths
+## 9. Edge paths
 
 - **No Moon or planet up for weeks:** bonus slot shows "next appearance" **(plan)**.
 - **Bright high-latitude summer evenings:** sky computed for "1 hour after dark" instead of 9pm **(plan)**. **Open:** how is this time shown to the player? ("Tonight's sky at 22:40")
