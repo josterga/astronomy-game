@@ -1,3 +1,5 @@
+import { formatTime } from "./clock";
+
 /** Share-text marks for a right and a wrong answer. */
 export const MARK_RIGHT = "⭐";
 export const MARK_WRONG = "▫️";
@@ -23,13 +25,16 @@ export interface ShareInput {
   /** One list of tier results per constellation, in play order. */
   marks: readonly (readonly boolean[])[];
   url: string;
+  /** Answering time, milliseconds; shown as "⏱ 1:42" after the marks. */
+  ms?: number;
 }
 
 /**
- * The share text: night, place, and band; the guide and one mark per tier per constellation; the URL.
+ * The share text: night, place, and band; the guide, one mark per tier per constellation, and the time; the URL.
  * A star guide is marked ✦ so it doesn't read as a right answer.
  */
 export function shareText(s: ShareInput): string {
   const icon = s.guideKind === "body" ? "🪐" : "✦";
-  return `Noctle ${nightLabel(s.date)} · 📍 ${s.place}, ${s.band}\n${icon} ${s.guideName} · ${s.marks.map(marksText).join(" ")}\n${s.url}`;
+  const time = s.ms === undefined ? "" : ` · ⏱ ${formatTime(s.ms)}`;
+  return `Noctle ${nightLabel(s.date)} · 📍 ${s.place}, ${s.band}\n${icon} ${s.guideName} · ${s.marks.map(marksText).join(" ")}${time}\n${s.url}`;
 }

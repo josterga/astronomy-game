@@ -1,3 +1,4 @@
+import { formatTime } from "../game/clock";
 import { shareText } from "../game/score";
 import type { Tonight } from "../game/tonight";
 import { h, points, s } from "./dom";
@@ -38,6 +39,8 @@ export interface ScoreInput {
   tonight: Tonight;
   marks: boolean[][];
   place: string;
+  /** Answering time, milliseconds. */
+  ms: number;
   /** Where the player locked in each constellation, on the dome, in play order. */
   drops: readonly (readonly [number, number] | undefined)[];
   /** Scroll back to card k. */
@@ -51,11 +54,11 @@ export function scoreCard(parent: HTMLElement, x: ScoreInput, now = new Date()):
   const total = x.marks.flat().length;
   const sc = h("section", { class: "part", "aria-label": "Tonight's score" }, parent);
   h("div", { class: "step", text: "Tonight's score" }, sc);
-  h("div", { class: "score-total", text: `${right} of ${total}` }, sc);
+  h("div", { class: "score-total", text: `${right} of ${total} · ⏱ ${formatTime(x.ms)}` }, sc);
   if (t.next) h("div", { class: "next", text: `Next puzzle in ${until(t.next, now)}` }, sc);
   const text = shareText({
     date: t.date, place: x.place, band: t.bandShown, guideName: t.guide.name, guideKind: t.guide.kind,
-    marks: x.marks, url: `${location.origin}${location.pathname}`,
+    marks: x.marks, url: `${location.origin}${location.pathname}`, ms: x.ms,
   });
   h("button", { class: "primary", text: "Share", style: "margin-top:8px", onclick: () => openShare(text) }, sc);
   const toggle = h("button", { class: "toggle", text: "Show my guesses", "aria-pressed": "false" }, sc);

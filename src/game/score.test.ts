@@ -19,5 +19,6 @@ describe("share text", () => {
       "Noctle Dec 14–15 · 📍 Los Angeles, 35°N\n🪐 Saturn · ⭐⭐▫️ ⭐▫️▫️ ▫️⭐▫️\nhttps://noctle.app/",
     );
     expect(shareText({ ...base, guideName: "Alhena", guideKind: "star", marks })).toContain("✦ Alhena · ⭐⭐▫️");
+    expect(shareText({ ...base, guideName: "Alhena", guideKind: "star", marks, ms: 102_400 })).toContain("▫️⭐▫️ · ⏱ 1:42\n");
   });
 });

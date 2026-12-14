@@ -55,7 +55,7 @@ The streak comes with launch 2's backend: browser storage alone loses it when si
 
 ## 5. Sharing
 
-1. The score card's Share button opens a modal with the result grid as text, the phone's share sheet where available, and Copy. The text has the location, e.g. `Noctle Dec 14–15 · 📍 California, 35°N` / `🪐 Saturn · ⭐⭐▫️ ⭐▫️▫️ ▫️⭐▫️` **(plan)**.
+1. The score card's Share button opens a modal with the result grid as text, the phone's share sheet where available, and Copy. The text has the location, e.g. `Noctle Dec 14–15 · 📍 California, 35°N` / `🪐 Saturn · ⭐⭐▫️ ⭐▫️▫️ ▫️⭐▫️ · ⏱ 1:42` **(plan)**.
 2. **(proposed)** The copied text includes the game's URL.
 3. A friend opening that URL goes through First launch (section 1) and plays their own band's puzzle. Everyone in the same latitude band, anywhere in the world, plays the same puzzle **(plan)**.
 

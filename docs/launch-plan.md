@@ -50,7 +50,8 @@ The reference rules are `research/engine-spike/puzzles.py` (`run()`, `name_choic
 - location setup;
 - tonight's guide and three constellation cards;
 - the post-game sky;
-- share text.
+- share text;
+- the answering time: a clock that runs only while a question is open, shown while playing and in the share text.
 
 No accounts, no server, no analytics.
 
@@ -68,7 +69,7 @@ No accounts, no server, no analytics.
 
 **Adds:**
 - linked fact entries: names in a fact (constellations, stars, sights such as the Pleiades, terms) open their own fact card ([fact-cards.md](fact-cards.md));
-- an anonymous record of each finished puzzle (night, band, tier results, time), which enables the speed ranking ("faster than 72% of players tonight") and the success measures;
+- an anonymous record of each finished puzzle (night, band, tier results, and the answering time launch 1 already measures), which enables the speed ranking ("faster than 72% of players tonight") and the success measures;
 - the streak (nights finished in a row), kept with the backend so it survives cleared browser storage and a new device. It needs a way to recognize a returning player without an account, such as an anonymous player ID or a restore code;
 - optional backup or sync of progress later.
 

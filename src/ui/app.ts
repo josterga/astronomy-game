@@ -1,5 +1,6 @@
 import { marksText, nightLabel } from "../game/score";
 import { nightDate } from "../engine/night";
+import { Clock, formatTime } from "../game/clock";
 import { canChangeLocation, Store, type SavedLocation } from "../game/store";
 import { loadTonight, type Tonight, type TonightCard } from "../game/tonight";
 import { figureSvg } from "./card";
@@ -9,6 +10,10 @@ import { ProgressRow } from "./progress";
 import { scoreCard } from "./scorecard";
 import { renderSetup } from "./setup";
 import { ensureGlow } from "./stars";
+
+/** The running night's clock ticker and background listener, replaced when the night is drawn again. */
+let tick: number | undefined;
+let onVisibility: (() => void) | undefined;
 
 export function mountApp(root: HTMLElement, store = new Store()): void {
   ensureGlow();
@@ -47,6 +52,7 @@ function renderNight(root: HTMLElement, store: Store, loc: SavedLocation, t: Ton
   const header = h("header", {}, root);
   const top = h("div", { class: "top" }, header);
   h("h1", { class: "brand", html: "<i>✦</i> Noctle" }, top);
+  const timeEl = h("span", { class: "timer", "aria-label": "Answering time" }, top);
   const sub = h("div", { class: "sub" }, header);
   sub.append(`Tonight's sky from ${loc.place} · ${nightLabel(t.date)} · ${t.time} `);
   const change = h("button", { class: "link", text: "Change", "aria-label": "Change location", onclick: changeLocation }, sub);
@@ -61,6 +67,21 @@ function renderNight(root: HTMLElement, store: Store, loc: SavedLocation, t: Ton
     .querySelector("b")!.textContent = t.guide.name;
 
   const marks: boolean[][] = [];
+  // Answering time: runs while a question is open, paused while reading and in the background.
+  const clock = new Clock(saved.ms ?? 0);
+  const saveTime = () => { saved.ms = Math.round(clock.elapsed()); store.setProgress(saved); };
+  const timer = { run: () => clock.run(), pause: () => { clock.pause(); saveTime(); } };
+  const showTime = () => { timeEl.textContent = `⏱ ${formatTime(clock.elapsed())}`; };
+  showTime();
+  clearInterval(tick);
+  tick = window.setInterval(showTime, 250);
+  if (onVisibility) document.removeEventListener("visibilitychange", onVisibility);
+  let wasRunning = false;
+  onVisibility = () => {
+    if (document.hidden) { wasRunning = clock.running; timer.pause(); }
+    else if (wasRunning) clock.run();
+  };
+  document.addEventListener("visibilitychange", onVisibility);
   const placed: TonightCard[] = [];
   const resuming = saved.cards.length > 0;
   let i = 0;
@@ -92,9 +113,11 @@ function renderNight(root: HTMLElement, store: Store, loc: SavedLocation, t: Ton
       onAnswer: (m, answers) => {
         tick(m);
         saved.cards[k] = answers;
+        saved.ms = Math.round(clock.elapsed());
         store.setProgress(saved);
         lockChange();
       },
+      clock: timer,
       onDone: (box) => {
         placed.push(c);
         // Replaying a card finished earlier: carry straight on to the next one if it was started too, or to the score.
@@ -109,12 +132,15 @@ function renderNight(root: HTMLElement, store: Store, loc: SavedLocation, t: Ton
   const finishedBefore = saved.cards.length === t.cards.length && saved.cards.every((a) => a.drop);
 
   function finish() {
+    timer.pause();
+    showTime();
     h("hr", { class: "divider" }, main);
     const sc = scoreCard(main, {
       tonight: t,
       marks,
       place: loc.place,
       drops: t.cards.map((_, k) => saved.cards[k]?.drop),
+      ms: clock.elapsed(),
       goTo: (k) => progress.sections[k]?.scrollIntoView({ behavior: "smooth", block: "start" }),
     });
     progress.sections[t.cards.length] = sc;

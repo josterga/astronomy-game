@@ -23,6 +23,8 @@ export interface Progress {
   date: string;
   band: string;
   cards: CardAnswers[];
+  /** Answering time so far, milliseconds (src/game/clock.ts). */
+  ms?: number;
 }
 
 const KEYS = { location: "noctle.location", progress: "noctle.progress" } as const;

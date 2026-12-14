@@ -36,6 +36,8 @@ export interface PlayContext {
   onAnswer(marks: boolean[], answers: CardAnswers): void;
   /** Called once the location is locked in, with the box to put the next button in. */
   onDone(box: HTMLElement): void;
+  /** Tonight's answering clock: runs while a question is open. */
+  clock: { run(): void; pause(): void };
 }
 
 /** Remove the space-filling height left by the previous step. */
@@ -109,6 +111,7 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
     function chooseName(id: string) {
       if (answers.name) return;
       answers.name = id;
+      if (!replaying) ctx.clock.pause(); // reading the flipped card is free
       const ok = id === c.id;
       nameButtons.forEach((b) => {
         b.disabled = true;
@@ -121,7 +124,7 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
       card.flip(replaying);
       if (ctx.saved.drop) return locationStep();
       // Pause on the flipped card; the location tier starts when the player is ready.
-      const go = h("button", { class: "primary", text: "Find it in tonight's sky", style: "margin-top:4px", onclick: () => { go.remove(); locationStep(); } }, next);
+      const go = h("button", { class: "primary", text: "Find it in tonight's sky", style: "margin-top:4px", onclick: () => { go.remove(); ctx.clock.run(); locationStep(); } }, next);
       if (!replaying) setTimeout(() => showStep(scroller, next, pin), 750); // after the flip, once the card has grown to fit its back
     }
     if (ctx.saved.name) chooseName(ctx.saved.name);
@@ -155,6 +158,7 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
       if (locked || !pos) return;
       locked = true;
       bar.remove();
+      if (!replaying) ctx.clock.pause();
       answers.drop = [Math.round(pos[0] * 1e4) / 1e4, Math.round(pos[1] * 1e4) / 1e4];
       const miss = missDegrees(pos, [c.geo.alt, c.geo.az], t.guide.az);
       const ok = miss <= c.pass;
@@ -192,4 +196,6 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
   // Replay saved answers without animation or scrolling, then play on live.
   if (ctx.saved.type) chooseType(ctx.saved.type);
   replaying = false;
+  // The clock runs while the type or name question is open; it's paused on the flipped card and after a lock-in.
+  if (!answers.name) ctx.clock.run();
 }
