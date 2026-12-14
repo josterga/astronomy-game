@@ -1,0 +1,33 @@
+{
+  "note": "Draft card-back facts for the playtest demo. Not yet sourced or verified as docs/fact-cards.md requires.",
+  "facts": {
+    "Ori": {
+      "story": "A great hunter in Greek myth. The scorpion that killed him sits on the far side of the sky, so the two are never up together.",
+      "spot": "Three bright stars in a short, straight row make his belt, between red Betelgeuse and blue-white Rigel."
+    },
+    "UMa": {
+      "story": "In Greek myth, Callisto was turned into a bear, and Zeus placed her among the stars.",
+      "spot": "Seven bright stars make the Big Dipper, the bear's back and tail. The two stars at the end of the bowl point to the North Star."
+    },
+    "Cas": {
+      "story": "A proud queen in Greek myth who boasted of her beauty. She sits on her throne in the sky.",
+      "spot": "Five bright stars make a W (or an M), across the North Star from the Big Dipper."
+    },
+    "Tau": {
+      "story": "In Greek myth, Zeus became a white bull to carry the princess Europa across the sea.",
+      "spot": "A V of stars makes the bull's face, with orange Aldebaran as its eye. The Pleiades cluster rides on its shoulder."
+    },
+    "Psc": {
+      "story": "In Greek myth, Aphrodite and her son Eros became two fish to escape a monster, tied together by a cord so they wouldn't be lost.",
+      "spot": "A long, faint V of stars wraps around a corner of the Great Square of Pegasus, with a small ring of stars, the Circlet, on one arm."
+    },
+    "Gem": {
+      "story": "The twin brothers Castor and Pollux of Greek myth. When Castor died, Pollux shared his own life with him so they could stay together in the sky.",
+      "spot": "Two bright stars side by side, Castor and Pollux, are the twins' heads. Two lines of stars run from them toward Orion."
+    },
+    "CMi": {
+      "story": "The smaller of the two hunting dogs that follow Orion across the sky.",
+      "spot": "Mostly just two stars: bright Procyon and fainter Gomeisa. Procyon makes a big triangle with Betelgeuse and Sirius."
+    }
+  }
+}

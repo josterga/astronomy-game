@@ -64,13 +64,13 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **AR or camera features**: Status: dropped for v1
 - **Deep-sky objects**: Status: dropped for v1
 
-- **Glowing stars**: draw stars with a soft glow like real stars, then a subtle glimmer or flicker; possibly scale the dots down once they glow. Glow first. Status: idea, next for the demo
+- **Glowing stars**: draw stars with a soft glow like real stars, then a subtle glimmer or flicker; possibly scale the dots down once they glow. Glow first. Status: glow and glimmer done in the demo (2026-12-14); smaller dots still an idea
 - **Branding, colors, and UX direction**: decide the visual identity (palette, type, logo) and UX conventions before the app UI is built. Status: planned, before the UI build
-- **Clearer guide wording**: "Tonight's guide" doesn't say what it means; reshape it to something like "Tonight's constellations are near the star ___" (or planet). Status: idea
-- **Progress chips update per question**: each slot fills in as its questions are answered (a mark per tier as it happens), and the constellation's figure is drawn in the slot after question 2 rather than after the location. Status: idea
-- **Action buttons on the right**: move Next, Lock in, and similar buttons to the right side of the screen, within thumb reach. Status: idea
-- **Better-defined facts**: the card back shows three facts: how many stars make up the figure, its story (history or myth), and how to spot it, last as the lead-in to finding it on the sky; star to know and tonight move behind the optional "more" tap. Status: decided (2026-12-14), in `docs/fact-cards.md`
-- **Share modal**: the score screen's Share button opens a modal with the share text, the phone's share sheet (Web Share API) where available, and Copy, so sharing never needs scrolling. Status: decided (2026-12-14), in `docs/tonights-sky.md`
+- **Clearer guide wording**: "Tonight's guide" doesn't say what it means; reshape it to something like "Tonight's constellations are near the star ___" (or planet). Status: done in the demo ("Tonight's constellations are near the star Alhena…")
+- **Progress chips update per question**: each slot fills in as its questions are answered (a mark per tier as it happens), and the constellation's figure is drawn in the slot after question 2 rather than after the location. Status: done in the demo
+- **Action buttons on the right**: move Next, Lock in, and similar buttons to the right side of the screen, within thumb reach. Status: done in the demo (primary buttons right-aligned)
+- **Better-defined facts**: the card back shows three facts: how many stars make up the figure, its story (history or myth), and how to spot it, last as the lead-in to finding it on the sky; star to know and tonight move behind the optional "more" tap. Status: decided (2026-12-14), in `docs/fact-cards.md`; in the demo with unsourced drafts for 7 constellations (`research/playtest/facts-draft.json`)
+- **Share modal**: the score screen's Share button opens a modal with the share text, the phone's share sheet (Web Share API) where available, and Copy, so sharing never needs scrolling. Status: decided (2026-12-14), in `docs/tonights-sky.md`; done in the demo
 
 ## Done
 - 2026-12-14 Lines toggle dropped; `docs/user-journey.md`, `docs/competitors.md`, and the design doc's MVP and repeats brought up to date (no atlas, no per-player spaced repetition)

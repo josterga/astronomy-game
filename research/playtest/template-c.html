@@ -30,14 +30,14 @@
   button:disabled { opacity:.4; cursor:default; }
   button.ok { background:var(--ok); border-color:var(--ok); color:#04120a; opacity:1; }
   button.bad { background:var(--bad); border-color:var(--bad); color:#1a0505; opacity:1; }
-  button.primary { background:var(--line); border-color:var(--line); color:#fff; }
+  button.primary { background:var(--line); border-color:var(--line); color:#fff; display:block; margin-left:auto; }
   .msg { background:var(--panel); border-left:3px solid var(--line); padding:8px 12px; margin:8px 0; border-radius:4px; }
   .msg.ok { border-color:var(--ok); } .msg.bad { border-color:var(--bad); }
   .note { color:var(--dim); font-size:13px; }
   .share { white-space:pre-wrap; font-size:18px; background:var(--panel); padding:12px; border-radius:10px; }
   .divider { border:0; border-top:1px solid #161d30; margin:24px 0 0; }
   .progress { display:flex; gap:8px; padding:10px 0; background:var(--bg); }
-  .slot { flex:1; min-width:0; overflow-wrap:anywhere; border:1px solid #1d263d; border-radius:10px; padding:8px 6px; text-align:center; font-size:13px; color:var(--dim); background:#0a0f1c; transition:all .3s; }
+  .slot { flex:1; min-width:0; min-height:96px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow-wrap:anywhere; border:1px solid #1d263d; border-radius:10px; padding:8px 6px; text-align:center; font-size:13px; color:var(--dim); background:#0a0f1c; transition:all .3s; }
   .slot:not(:disabled) { cursor:pointer; }
   .slot.active { background:#16213d; border-color:var(--line); box-shadow:0 0 0 1px var(--line) inset; }
   .part { scroll-margin-top:8px; }
@@ -52,14 +52,26 @@
   .slot.current { border-color:var(--line); color:var(--text); opacity:1; }
   .slot.done { border-color:#2a3b2f; color:var(--text); opacity:1; }
   .flip { perspective:1200px; max-width:360px; margin:8px auto; }
-  .flip .inner { display:grid; transition:transform .7s; transform-style:preserve-3d; }
+  .flip .inner { display:grid; position:relative; transition:transform .7s, height .7s; transform-style:preserve-3d; }
   .flip.flipped .inner { transform:rotateY(180deg); }
   .face { grid-area:1/1; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:var(--panel); border:1px solid #1d263d; border-radius:14px; padding:10px; }
-  .face.back { transform:rotateY(180deg); }
+  /* The card takes the front's height; the back sits on top of it and the card grows to fit it on the flip. */
+  .face.back { transform:rotateY(180deg); position:absolute; top:0; left:0; right:0; }
   .face svg.card { margin:0 auto; border:0; }
   .back h3 { margin:6px 0 2px; font-size:18px; }
   .back .figure { color:var(--gold); font-size:14px; margin-bottom:6px; }
-  .back ul { margin:6px 0 0; padding-left:18px; font-size:13px; }
+  .back ul { margin:6px 0 0; padding-left:0; list-style:none; font-size:13px; }
+  .back li { margin-top:4px; }
+  .back li b { color:var(--gold); font-weight:600; }
+  /* Stars glow, and the brighter ones glimmer. */
+  .tw { animation:tw var(--d, 3s) ease-in-out var(--o, 0s) infinite alternate; }
+  @keyframes tw { from { opacity:.5; } to { opacity:1; } }
+  @media (prefers-reduced-motion: reduce) { .tw { animation:none; } }
+  .modal-bg { position:fixed; inset:0; z-index:20; display:flex; align-items:flex-end; justify-content:center; background:rgba(0,0,0,.6); }
+  .modal { width:100%; max-width:640px; background:var(--panel); border-radius:16px 16px 0 0; padding:16px 16px calc(16px + env(safe-area-inset-bottom)); }
+  .modal .share { background:var(--bg); }
+  .modal-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:12px; }
+  .modal-actions button.primary { margin-left:0; }
   .back .art-note { color:var(--dim); font-size:11px; text-align:center; }
 </style>
 </head>
@@ -69,6 +81,16 @@
   <div class="sub" id="sub"></div>
 </header>
 <main id="app"></main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#fff" stop-opacity=".85"/>
+      <stop offset=".22" stop-color="#cfe0ff" stop-opacity=".4"/>
+      <stop offset=".55" stop-color="#9fb8ff" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#9fb8ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
 <script>
 const D = /*DATA*/null;
 const NS = "http://www.w3.org/2000/svg";
@@ -90,6 +112,14 @@ function el(tag, attrs = {}, parent) {
   return e;
 }
 const starR = (mag, unit) => Math.max(unit * 0.22, unit * 0.3 * Math.pow(Math.max(5.6 - mag, 0.3), 1.25));
+// A star: a soft halo behind a bright core. Stars brighter than magnitude 3.5 glimmer at their own pace.
+function star(parent, x, y, r, mag, opacity = 1, glow = true) {
+  if (glow) {
+    const h = el("circle", { cx: x, cy: y, r: r * 3.4, fill: "url(#glow)", "fill-opacity": opacity }, parent);
+    if (mag < 3.5) { h.classList.add("tw"); h.style.setProperty("--d", `${(2 + Math.random() * 3).toFixed(2)}s`); h.style.setProperty("--o", `${(-Math.random() * 5).toFixed(2)}s`); }
+  }
+  return el("circle", { cx: x, cy: y, r, fill: "#fff", opacity }, parent);
+}
 const article = t => (t === "Object" || t === "Animal" ? "an " : "a ") + t.toLowerCase();
 const poly = seg => seg.map(p => p.join(",")).join(" ");
 // Bring the next thing to click into view: "end" for chips and buttons, "start" for a new section.
@@ -102,7 +132,7 @@ function showStep(node, cover = null) {
   const h = cover ? cover.offsetHeight : 0;
   node.style.minHeight = `${app.clientHeight - h}px`;
   node.setAttribute("data-fill", "");
-  setTimeout(() => app.scrollTo({ top: node.offsetTop - h, behavior: "smooth" }), 60);
+  setTimeout(() => { app.scrollTo({ top: node.offsetTop - h, behavior: "smooth" }); setTimeout(updateActive, 800); }, 60);
 }
 
 // ---------- card ----------
@@ -120,7 +150,7 @@ function figureSvg(parent, c, opts) {
   for (const seg of c.lines) el("polyline", { points: poly(seg) }, lines);
   for (const [x, y, mag, own] of c.stars) {
     if (!own && opts.ownOnly) continue;
-    el("circle", { cx: x, cy: y, r: starR(mag, unit), fill: "#fff", opacity: own ? 1 : 0.55 }, svg);
+    star(svg, x, y, starR(mag, unit), mag, own ? 1 : 0.55, !opts.noGlow);
   }
   return lines;
 }
@@ -138,8 +168,15 @@ function drawCard(parent, c) {
   el("h3", { text: c.name }, back);
   el("div", { class: "figure", text: `The ${c.figure.toLowerCase()} · ${c.type}` }, back);
   const ul = el("ul", {}, back);
-  for (const f of [c.hints.brightest, c.hints.count, c.hints.zodiac]) el("li", { text: f }, ul);
-  return { flip: () => flip.classList.add("flipped") };
+  const facts = c.story ? [["Stars", c.hints.count], ["Story", c.story], ["Spot it", c.spot]]
+    : [["Stars", c.hints.count], ["Brightest", c.hints.brightest], ["Zodiac", c.hints.zodiac]];
+  for (const [k, v] of facts) { const li = el("li", {}, ul); el("b", { text: `${k}: ` }, li); li.append(v); }
+  return { flip: () => {
+    inner.style.height = `${inner.offsetHeight}px`;
+    flip.classList.add("flipped");
+    void inner.offsetHeight;  // commit the starting height so the change below animates
+    inner.style.height = `${back.offsetHeight}px`;
+  } };
 }
 
 // ---------- sky dome ----------
@@ -149,7 +186,7 @@ function drawSky(parent) {
   el("rect", { x: zx, y: zy, width: zw, height: zw, fill: "#04060c" }, svg);
   el("circle", { cx: 0, cy: 0, r: R, fill: "#060a16", stroke: "#2b5a40", "stroke-width": unit * 0.35 }, svg);
   for (const [x, y, mag] of D.figureStars)
-    el("circle", { cx: x, cy: y, r: starR(mag, unit * 0.5), fill: "#cfd8f0", opacity: 0.85 }, svg);
+    star(svg, x, y, starR(mag, unit * 0.5), mag, 0.85);
   for (const [n, x, y] of D.cardinals) {
     if (n.length > 1) continue;
     const k = (R - unit * 3) / R;
@@ -183,7 +220,7 @@ function skySep([a1, z1], [a2, z2]) {
 }
 
 // ---------- one constellation, three tiers ----------
-function play(c, parent, marks, placed, done) {
+function play(c, parent, marks, placed, tick, done) {
   const stage = el("div", { class: "stage" }, parent);
   const pin = el("div", { class: "pin" }, stage);
   const card = drawCard(pin, c);
@@ -194,7 +231,7 @@ function play(c, parent, marks, placed, done) {
   el("h2", { text: "Is it an animal, a person, a creature, or an object?" }, flow);
   const t1 = el("div", { class: "chips" }, flow);
   for (const t of TYPES) el("button", { text: t, onclick: e => {
-    const ok = t === c.type; marks.push(ok);
+    const ok = t === c.type; marks.push(ok); tick();
     t1.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === c.type) x.className = "ok"; });
     if (!ok) e.target.className = "bad";
     const box = el("div", {}, flow);
@@ -209,7 +246,7 @@ function play(c, parent, marks, placed, done) {
     const opts = c.choices.slice();
     const t2 = el("div", { class: "chips" }, box);
     for (const u of opts.sort((a, b) => a.name.localeCompare(b.name))) el("button", { html: `${u.name}<small>${u.figure.toLowerCase()}</small>`, "data-name": u.name, onclick: e => {
-      const ok = u.name === c.name; marks.push(ok);
+      const ok = u.name === c.name; marks.push(ok); tick();
       t2.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.dataset.name === c.name) x.className = "ok"; });
       if (!ok) e.currentTarget.className = "bad";
       const box = el("div", {}, flow);
@@ -217,7 +254,7 @@ function play(c, parent, marks, placed, done) {
       card.flip();
       // Pause on the flipped card; the location tier starts when the player is ready.
       const go = el("button", { class: "primary", text: "Find it in tonight's sky", style: "margin-top:4px", onclick: () => { go.remove(); locationStep(); } }, box);
-      showStep(box, pin);
+      setTimeout(() => showStep(box, pin), 750);  // after the flip, once the card has grown to fit its back
     } }, t2);
   }
 
@@ -243,7 +280,7 @@ function play(c, parent, marks, placed, done) {
     const lock = el("button", { class: "primary", text: "Lock in", disabled: "", onclick: () => {
       if (locked || !pos) return; locked = true; lock.disabled = true;
       const dist = skySep(domeToAltAz(pos), [c.alt, c.az]);
-      const ok = dist <= PASS_DEG; marks.push(ok);
+      const ok = dist <= PASS_DEG; marks.push(ok); tick();
       tok.remove();
       const color = ok ? "#3fbf7f" : "#5b8cff";
       drawShape(svg, c, color, unit, true);
@@ -256,10 +293,24 @@ function play(c, parent, marks, placed, done) {
 }
 
 // ---------- share ----------
+function copyText(text) {
+  if (navigator.clipboard && isSecureContext) return navigator.clipboard.writeText(text);
+  const t = el("textarea", { readonly: "", style: "position:fixed;opacity:0" }, document.body);
+  t.value = text; t.select(); document.execCommand("copy"); t.remove();
+}
 function share(parent, text) {
-  el("div", { class: "step", text: "Share" }, parent);
-  el("div", { class: "share", text }, parent);
-  el("button", { class: "primary", text: "Copy", style: "margin-top:8px", onclick: e => { navigator.clipboard && navigator.clipboard.writeText(text); e.target.textContent = "Copied"; } }, parent);
+  el("button", { class: "primary", text: "Share", style: "margin-top:8px", onclick: () => openShare(text) }, parent);
+}
+// Share opens a sheet with the text, the phone's share menu where the browser has one, and Copy.
+function openShare(text) {
+  const bg = el("div", { class: "modal-bg", onclick: e => { if (e.target === bg) bg.remove(); } }, document.body);
+  const m = el("div", { class: "modal", role: "dialog", "aria-label": "Share tonight's result" }, bg);
+  el("h2", { text: "Share tonight's result" }, m);
+  el("div", { class: "share", text }, m);
+  const row = el("div", { class: "modal-actions" }, m);
+  el("button", { text: "Close", onclick: () => bg.remove() }, row);
+  el("button", { text: "Copy", onclick: e => { copyText(text); e.target.textContent = "Copied"; } }, row);
+  if (navigator.share) el("button", { class: "primary", text: "Share…", onclick: () => navigator.share({ text }).catch(() => {}) }, row);
 }
 
 // ---------- the night ----------
@@ -287,7 +338,7 @@ function updateActive() {
 app.addEventListener("scroll", updateActive, { passive: true });
 const marksText = m => m.map(x => x ? "🟩" : "🟥").join("");
 
-el("div", { class: "guide", html: `Tonight's guide: <b>${D.guide.name}</b>, ${D.guide.where} at ${D.time}. Three constellations around it.` }, app);
+el("div", { class: "guide", html: `Tonight's constellations are near the ${D.guide.kind === "body" ? "planet" : "star"} <b>${D.guide.name}</b>, ${D.guide.where} at ${D.time}.` }, app);
 let i = 0;
 function next() {
   unfill();
@@ -299,11 +350,15 @@ function next() {
   sections[k] = part;
   setSlot(k, "current", `<span class="big">✦</span>${k + 1}`);
   if (i > 1) showStep(part);
-  play(c, part, marks, placed.slice(), box => {
+  // The slot fills in as the card is played: a mark per answer, and the figure once it's named.
+  const tick = () => {
+    const named = marks.length >= 2;
+    setSlot(k, marks.length === 3 ? "done" : "current", `${named ? c.name : `<span class="big">✦</span>${k + 1}`}<br>${marksText(marks)}`);
+    if (named) figureSvg(slots[k], c, { lineColor: "#ffd479", lineWidth: 1.6, ownOnly: true, noGlow: true }).ownerSVGElement.classList.add("mini-fig");
+    if (named) slots[k].prepend(slots[k].lastChild);
+  };
+  play(c, part, marks, placed.slice(), tick, box => {
     placed.push(c);
-    setSlot(k, "done", `${c.name}<br>${marksText(marks)}`);
-    figureSvg(slots[k], c, { lineColor: "#ffd479", lineWidth: 1.6, ownOnly: true }).ownerSVGElement.classList.add("mini-fig");
-    slots[k].prepend(slots[k].lastChild);
     el("button", { class: "primary", text: i < N ? "Next constellation" : "See your score", style: "margin-top:8px", onclick: e => { e.target.remove(); next(); } }, box);
     reveal(box.lastChild, "nearest");
   });
@@ -317,7 +372,9 @@ function scoreCard() {
   setSlot(N, "done", `<span class="big">🏁</span>${right}/${total}`);
   el("div", { class: "step", text: "Tonight's score" }, sc);
   el("div", { class: "score-total", text: `${right} of ${total}` }, sc);
-  el("div", { class: "note", text: `Noctle · ${D.night} · ${D.band} · guide ${D.guide.name}` }, sc);
+  el("div", { class: "note", text: `Noctle · ${D.night} · ${D.band} · near ${D.guide.name}` }, sc);
+  const icon = D.guide.kind === "body" ? "🪐" : "⭐";
+  share(sc, `Noctle ${D.night} · 📍 ${D.place}, ${D.band}\n${icon} ${D.guide.name} · ${all.map(marksText).join(" ")}`);
   const svg = drawSky(sc);
   D.B.forEach((c, k) => {
     // Each constellation on the sky links back to its card; a wide invisible stroke makes it easy to tap.
@@ -328,8 +385,6 @@ function scoreCard() {
     labelShape(g, c, "#5b8cff");
   });
   el("div", { class: "note", text: "Tap a constellation to see its card again." }, sc);
-  const icon = D.guide.name === "Moon" ? "🌙" : D.guide.kind === "body" ? "🪐" : "⭐";
-  share(sc, `Noctle ${D.night} · 📍 ${D.place}, ${D.band}\n${icon} ${D.guide.name} · ${all.map(marksText).join(" ")}`);
   showStep(sc);
 }
 next();

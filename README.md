@@ -61,6 +61,8 @@ With no arguments it builds central California (36.75°N, 119.77°W) for the nig
 .venv/bin/python research/playtest/build.py 51.5 -0.13 2026-12-20 0 London
 ```
 
+Card backs show a constellation's star count, story, and how to spot it. The story and spot-it lines come from `research/playtest/facts-draft.json`, unsourced drafts for a few constellations; others show their brightest star and zodiac membership instead.
+
 The sky is drawn for the exact place at 9pm local solar time, shown in the place's clock time from the UTC offset. A build overwrites any earlier pages for the same date.
 
 The page is plain HTML, SVG, and JavaScript with the night's data inlined; no server is needed.

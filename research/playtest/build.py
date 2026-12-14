@@ -35,6 +35,7 @@ LST = (A.SiderealTime(T) * 15 + LON) % 360
 stars, info, lines, cons = sky.load_stars(), sky.load_star_info(), sky.load_lines(), sky.load_constellations()
 
 TYPES = sky.load_types()
+FACTS = json.load(open(os.path.join(HERE, "facts-draft.json")))["facts"]
 POOL = [c for c, v in cons.items() if v["rank"] <= 2 and c in TYPES]
 ZODIAC = {"Ari", "Tau", "Gem", "Cnc", "Leo", "Vir", "Lib", "Sco", "Sgr", "Cap", "Aqr", "Psc"}
 
@@ -204,10 +205,11 @@ def card(c):
         "skyCenter": dome(calt, caz),
         "skyOwn": [[*dome(*altaz(stars[h][0], stars[h][1])), stars[h][2]] for h in FIG[c]["hips"]],
         "alt": round(calt, 2), "az": round(caz, 2), "where": where(calt, caz),
+        "story": FACTS.get(c, {}).get("story"), "spot": FACTS.get(c, {}).get("spot"),
         "choices": [{"name": cons[x]["name"], "figure": TYPES[x]["figure"]} for x in TONIGHT["choices"].get(c, [])],
         "hints": {
             "brightest": f"Its brightest star is {bname}, {where(balt, baz)} tonight.",
-            "count": f"Its stick figure has {len(FIG[c]['hips'])} stars.",
+            "count": f"{len(FIG[c]['hips'])} stars make up its figure.",
             "zodiac": "It's one of the 12 zodiac constellations." if c in ZODIAC else "It's not a zodiac constellation.",
             "shape": f"It's {'an' if TYPES[c]['type'] in ('Animal', 'Object') else 'a'} {TYPES[c]['type'].lower()}: the {TYPES[c]['figure'].lower()}.",
         },
