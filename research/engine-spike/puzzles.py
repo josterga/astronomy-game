@@ -1,9 +1,13 @@
 """Generate one puzzle per night for several years and latitude bands, then measure variety.
 
-Puzzle = anchor (Moon, bright planet, or bright star) + 3 constellations around it + bonus bodies near it.
+Puzzle = guide (bright planet or bright star) + 3 constellations around it + bonus bodies near it.
+Each band's puzzle is computed at 9pm local solar time at longitude 0 (21:00 UT). At 9pm local
+solar time the stars and planets stand within about 1 degree of the same place at every longitude,
+so the puzzle holds for the whole band. Ties are broken with sky.fnv1a, so other implementations
+can reproduce the picks exactly.
 Usage: puzzles.py OUT.json
 """
-import sys, os, math, json, random
+import sys, os, math, json, datetime as dt
 from collections import Counter, defaultdict, deque
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -23,11 +27,14 @@ FIGURE_SHARE = 0.6  # share of stick-figure points within RADIUS and above CONST
 PLANET_MAX_MAG = 1.5
 STAR_ANCHOR_MAX_MAG = float(os.environ.get("GUIDE_MAG", "2.0"))
 PLANETS = [A.Body.Venus, A.Body.Mars, A.Body.Jupiter, A.Body.Saturn]
+SCHEDULE_START = dt.date(2026, 12, 1)  # first night of the schedule that build.py and schedule.py replay from
 
 cons = sky.load_constellations()
-POOL = {c for c, v in cons.items() if v["rank"] <= 2}
+POOL = sorted(c for c, v in cons.items() if v["rank"] <= 2)
+TYPES = sky.load_types()
 LINES = sky.load_lines()
-FIG = {c: list({v for seg in LINES[c] for v in seg}) for c in POOL if c in LINES}
+FIG = {c: sorted({v for seg in LINES[c] for v in seg}) for c in POOL if c in LINES}
+CENTRE = {c: sky.center_of(pts) for c, pts in FIG.items()}
 stars, info = sky.load_stars(), sky.load_star_info()
 BRIGHT = [(info.get(h, {}).get("name") or str(h), ra, dec, m)
           for h, (ra, dec, m) in stars.items() if m <= STAR_ANCHOR_MAX_MAG]
@@ -67,12 +74,26 @@ def around(ra, dec, lst, lat):
     return sorted(c for c, a in area.items() if a >= MIN_AREA)
 
 
+def up_tonight(lst, lat):
+    """Pool constellations with at least FIGURE_SHARE of their stick-figure points above CONST_MIN_ALT."""
+    return [c for c, pts in FIG.items()
+            if sum(1 for ra, dec in pts if alt_of(ra, dec, lst, lat) >= CONST_MIN_ALT) >= FIGURE_SHARE * len(pts)]
+
+
+def name_choices(c, up, tag):
+    """The answer plus 3 others of its type: first from tonight's sky, then from the rest of the pool."""
+    same = [x for x in POOL if x != c and TYPES[x]["type"] == TYPES[c]["type"]]
+    order = lambda x: (x not in up, sky.fnv1a(f"{tag}:{c}:{x}"))
+    return sorted([c] + sorted(same, key=order)[:3])
+
+
 def bodies_up(t, obs, lst, lat):
+    """Guide candidates: bright planets and bright stars. The Moon moves too fast along a band to be one."""
     out = []
-    for b in [A.Body.Moon] + PLANETS:
+    for b in PLANETS:
         eq = A.Equator(b, t, obs, True, True)
         alt = A.Horizon(t, obs, eq.ra, eq.dec, A.Refraction.Normal).altitude
-        mag = -12.7 if b == A.Body.Moon else A.Illumination(b, t).mag
+        mag = A.Illumination(b, t).mag
         if alt >= ANCHOR_MIN_ALT and mag <= PLANET_MAX_MAG:
             j = A.Equator(b, t, obs, False, True)
             out.append((b.name, j.ra * 15, j.dec, mag, "body"))
@@ -82,71 +103,80 @@ def bodies_up(t, obs, lst, lat):
     return out
 
 
-def run(lat):
+def run(lat, start=None, days=None):
+    """One puzzle per night for `days` nights from `start` (default: every night of YEARS)."""
+    start = start or dt.date(YEARS[0], 1, 1)
+    days = days if days is not None else (dt.date(YEARS[-1] + 1, 1, 1) - start).days
     obs = A.Observer(lat, 0.0)
     last_anchor, last_con = {}, {}
     recent = deque(maxlen=EXCLUDE_NIGHTS)
     nights = []
     n = 0
-    for year in YEARS:
-        t0 = A.Time.Make(year, 1, 1, 21, 0, 0)
-        days = 366 if year % 4 == 0 else 365
-        for d in range(days):
-            t = t0.AddDays(d)
-            lst = (A.SiderealTime(t) * 15) % 360
-            cands = bodies_up(t, obs, lst, lat)
-            # Moon always eligible (it moves); others: least recently used anchor wins, then brightness
-            def key(c):
-                if c[0] == "Moon":
-                    return (0, 0)
-                return (1, -(n - last_anchor.get(c[0], -10 ** 6)), c[3])
-            # prefer anchors that actually have >= 3 constellations around them
-            cands.sort(key=key)
-            anchor, pool = None, []
-            for c in cands:
-                pool = around(c[1], c[2], lst, lat)
-                if len(pool) >= PICKS:
-                    anchor = c
-                    break
-            if anchor is None:
-                nights.append({"n": n, "date": f"{year}-{d}", "anchor": None})
-                recent.append([])
-                n += 1
-                continue
-            last_anchor[anchor[0]] = n
-            rng = random.Random(f"{lat}:{year}:{d}")
-            banned = {c for day in recent for c in day}
-            fresh = [c for c in pool if c not in banned]
-            if len(fresh) < PICKS:
-                fresh = [c for c in pool if c not in (recent[-1] if recent else [])]
-            if len(fresh) < PICKS:
-                fresh = pool
-            fresh.sort(key=lambda c: (last_con.get(c, -10 ** 6), rng.random()))
-            pick = sorted(fresh[:PICKS])
-            for c in pick:
-                last_con[c] = n
-            bonus = [c[0] for c in cands if c[4] == "body" and c[0] != anchor[0]
-                     and sky.sep_deg(anchor[1], anchor[2], c[1], c[2]) <= RADIUS]
-            nights.append({"n": n, "date": f"{year}-{d}", "anchor": anchor[0], "kind": anchor[4],
-                           "pool": len(pool), "around": pool, "pick": pick, "bonus": bonus})
-            recent.append(pick)
+    t0 = A.Time.Make(start.year, start.month, start.day, 21, 0, 0)
+    for d in range(days):
+        date = (start + dt.timedelta(days=d)).isoformat()
+        t = t0.AddDays(d)
+        lst = (A.SiderealTime(t) * 15) % 360
+        cands = bodies_up(t, obs, lst, lat)
+        # least recently used guide first, then the brightest, then by name
+        cands.sort(key=lambda c: (-(n - last_anchor.get(c[0], -10 ** 6)), c[3], c[0]))
+        # prefer guides that actually have >= 3 constellations around them
+        anchor, pool = None, []
+        for c in cands:
+            pool = around(c[1], c[2], lst, lat)
+            if len(pool) >= PICKS:
+                anchor = c
+                break
+        if anchor is None:
+            nights.append({"n": n, "date": date, "anchor": None})
+            recent.append([])
             n += 1
+            continue
+        last_anchor[anchor[0]] = n
+        tag = f"{lat}:{date}"
+        banned = {c for day in recent for c in day}
+        fresh = [c for c in pool if c not in banned]
+        if len(fresh) < PICKS:
+            fresh = [c for c in pool if c not in (recent[-1] if recent else [])]
+        if len(fresh) < PICKS:
+            fresh = pool
+        fresh.sort(key=lambda c: (last_con.get(c, -10 ** 6), sky.fnv1a(f"{tag}:{c}")))
+        # played highest in the sky first
+        pick = sorted(fresh[:PICKS], key=lambda c: (-alt_of(*CENTRE[c], lst, lat), c))
+        up = set(up_tonight(lst, lat))
+        for c in pick:
+            last_con[c] = n
+        bonus = [c[0] for c in cands if c[4] == "body" and c[0] != anchor[0]
+                 and sky.sep_deg(anchor[1], anchor[2], c[1], c[2]) <= RADIUS]
+        nights.append({"n": n, "date": date, "anchor": anchor[0], "kind": anchor[4],
+                       "pool": len(pool), "around": pool, "pick": pick, "bonus": bonus,
+                       "choices": {c: name_choices(c, up, tag) for c in pick}})
+        recent.append(pick)
+        n += 1
     return nights
+
+
+def night(lat, date):
+    """The puzzle for one band and night, replayed from SCHEDULE_START."""
+    days = (date - SCHEDULE_START).days + 1
+    assert days > 0, f"{date} is before the schedule starts ({SCHEDULE_START})"
+    return run(lat, SCHEDULE_START, days)[-1]
 
 
 def stats(nights):
     ok = [x for x in nights if x["anchor"]]
     total = len(nights)
-    puzzles = [(x["anchor"], tuple(x["pick"])) for x in ok]
-    sets = [tuple(x["pick"]) for x in ok]
+    puzzles = [(x["anchor"], tuple(sorted(x["pick"]))) for x in ok]
+    sets = [tuple(sorted(x["pick"])) for x in ok]
     same_set_7 = same_puzzle_30 = 0
     hist = deque()
     for i, x in enumerate(nights):
         if not x["anchor"]:
             continue
-        s, p = tuple(x["pick"]), (x["anchor"], tuple(x["pick"]))
-        prev7 = [tuple(y["pick"]) for y in nights[max(0, i - 7):i] if y["anchor"]]
-        prev30 = [(y["anchor"], tuple(y["pick"])) for y in nights[max(0, i - 30):i] if y["anchor"]]
+        s = tuple(sorted(x["pick"]))
+        p = (x["anchor"], s)
+        prev7 = [tuple(sorted(y["pick"])) for y in nights[max(0, i - 7):i] if y["anchor"]]
+        prev30 = [(y["anchor"], tuple(sorted(y["pick"]))) for y in nights[max(0, i - 30):i] if y["anchor"]]
         same_set_7 += s in prev7
         same_puzzle_30 += p in prev30
     overlap_y = [len(set(a["pick"]) & set(b["pick"])) for a, b in zip(nights, nights[1:]) if a["anchor"] and b["anchor"]]

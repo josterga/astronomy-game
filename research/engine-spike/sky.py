@@ -1,5 +1,5 @@
 """Shared loaders and projection for the engine spike. Data: d3-celestial (BSD), in ./data."""
-import json, math, os
+import json, math, os, re
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
@@ -43,6 +43,21 @@ def load_constellations():
         p = f["properties"]
         out.setdefault(f["id"], {"name": p["name"], "rank": int(p["rank"])})
     return out
+
+
+def load_types():
+    """{id: {'figure', 'type'}} from the curated labels in docs/constellation-types.md."""
+    md = open(os.path.join(DATA, "..", "..", "..", "docs", "constellation-types.md")).read()
+    rows = re.findall(r"^\| (\w{3}) \| ([^|]+) \| ([^|]+) \| (Animal|Person|Creature|Object) \|", md, re.M)
+    return {r[0]: {"figure": r[2].strip(), "type": r[3]} for r in rows}
+
+
+def fnv1a(text):
+    """32-bit FNV-1a hash of a UTF-8 string: a tie-break that any language reproduces exactly."""
+    h = 0x811C9DC5
+    for b in text.encode("utf-8"):
+        h = ((h ^ b) * 0x01000193) & 0xFFFFFFFF
+    return h
 
 
 def sep_deg(ra1, dec1, ra2, dec2):

@@ -18,8 +18,7 @@
   .step { color:var(--dim); font-size:12px; text-transform:uppercase; letter-spacing:.08em; margin-top:18px; }
   h2 { font-size:18px; margin:4px 0 10px; }
   svg.card { width:100%; max-width:360px; aspect-ratio:1; display:block; margin:8px auto; background:var(--bg); border:1px solid #161d30; border-radius:10px; }
-  svg.sky { width:100%; aspect-ratio:1; display:block; touch-action:none; margin-top:6px; }
-  .controls { text-align:center; color:var(--dim); font-size:14px; }
+  svg.sky { width:100%; aspect-ratio:1; display:block; margin-top:6px; }
   .chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
   button { background:#151d33; color:var(--text); border:1px solid #27324f; border-radius:999px; padding:8px 14px; font:inherit; cursor:pointer; }
   button:hover:not(:disabled) { border-color:var(--line); }
@@ -73,7 +72,7 @@ const TYPES = ["Animal", "Person", "Creature", "Object"];
 const PASS_DEG = 12;       // location tier: degrees from the centre that count as correct
 
 document.getElementById("title").textContent = "Noctle";
-document.getElementById("sub").textContent = `Tonight's sky from ${D.place} · night of ${D.night} · 9pm`;
+document.getElementById("sub").textContent = `Tonight's sky from ${D.place} · night of ${D.night} · ${D.time}`;
 
 function el(tag, attrs = {}, parent) {
   const svgTags = ["svg", "g", "circle", "polyline", "text", "rect"];
@@ -116,13 +115,7 @@ function drawCard(parent, c) {
   const flip = el("div", { class: "flip" }, parent);
   const inner = el("div", { class: "inner" }, flip);
   const front = el("div", { class: "face front" }, inner);
-  const lines = figureSvg(front, c, { lineColor: "#5b8cff", lineWidth: 0.45 });
-  const box = el("div", { class: "controls" }, front);
-  const lab = el("label", {}, box);
-  const cb = el("input", { type: "checkbox" }, lab);
-  cb.checked = true;
-  lab.append(" Lines");
-  cb.onchange = () => { lines.style.display = cb.checked ? "" : "none"; };
+  figureSvg(front, c, { lineColor: "#5b8cff", lineWidth: 0.45 });
 
   const back = el("div", { class: "face back" }, inner);
   figureSvg(back, c, { lineColor: "#ffd479", lineWidth: 0.6, art: true, ownOnly: true });
@@ -195,8 +188,7 @@ function play(c, parent, marks, placed, done) {
   function nameStep() {
     el("div", { class: "step", text: "2 · Name" }, flow);
     el("h2", { text: `Which ${c.type.toLowerCase()} is it?` }, flow);
-    const opts = D.up.filter(u => u.type === c.type);
-    if (!opts.some(u => u.name === c.name)) opts.push({ name: c.name, figure: c.figure });
+    const opts = c.choices.slice();
     const t2 = el("div", { class: "chips" }, flow);
     reveal(t2);
     for (const u of opts.sort((a, b) => a.name.localeCompare(b.name))) el("button", { text: `${u.name} (${u.figure.toLowerCase()})`, "data-name": u.name, onclick: e => {
@@ -214,25 +206,24 @@ function play(c, parent, marks, placed, done) {
   function locationStep() {
     const flow = below;
     el("div", { class: "step", text: "3 · Location" }, flow);
-    el("h2", { text: `Drag ${c.name} onto tonight's sky.` }, flow);
-    el("div", { class: "note", text: `The sky around ${D.guide.name}, as if lying on your back with ${D.guide.name} toward your feet. Line up the circled stars with the real ones.` }, flow);
-    const svg = drawSky(flow), unit = svg.unit, R = D.dome;
+    el("h2", { text: `Where is ${c.name} in tonight's sky?` }, flow);
+    el("div", { class: "note", text: `The sky around ${D.guide.name}, facing ${D.guide.name} and looking up. Tap where ${c.name} sits; its outline drops there. Tap again to move it, then lock in.` }, flow);
+    const svg = drawSky(flow), unit = svg.unit;
     for (const p of placed) { drawShape(svg, p, "#34466e", unit, false); }
     const [cx0, cy0] = c.skyCenter;
-    const tok = el("g", { style: "cursor:grab" }, svg);
+    const tok = el("g", { style: "display:none", "pointer-events": "none" }, svg);
     drawShape(tok, c, "#ffb347", unit, true);
-    // start in the corner of the view farthest from the answer
-    const [zx, zy, zw] = D.zoom, inset = zw * 0.2;
-    let pos = [cx0 > zx + zw / 2 ? zx + inset : zx + zw - inset, cy0 > zy + zw / 2 ? zy + inset : zy + zw - inset];
-    const place = () => tok.setAttribute("transform", `translate(${pos[0] - cx0},${pos[1] - cy0})`);
-    place();
     const toSvg = ev => { const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); return [q.x, q.y]; };
-    let drag = null, locked = false;
-    tok.addEventListener("pointerdown", ev => { if (locked) return; const q = toSvg(ev); drag = [q[0] - pos[0], q[1] - pos[1]]; tok.setPointerCapture(ev.pointerId); });
-    tok.addEventListener("pointermove", ev => { if (!drag) return; const q = toSvg(ev); pos = [q[0] - drag[0], q[1] - drag[1]]; place(); });
-    tok.addEventListener("pointerup", () => { drag = null; });
-    const lock = el("button", { class: "primary", text: "Lock in", onclick: () => {
-      if (locked) return; locked = true; lock.disabled = true;
+    let pos = null, locked = false;
+    svg.addEventListener("click", ev => {
+      if (locked) return;
+      pos = toSvg(ev);
+      tok.style.display = "";
+      tok.setAttribute("transform", `translate(${pos[0] - cx0},${pos[1] - cy0})`);
+      lock.disabled = false;
+    });
+    const lock = el("button", { class: "primary", text: "Lock in", disabled: "", onclick: () => {
+      if (locked || !pos) return; locked = true; lock.disabled = true;
       const dist = skySep(domeToAltAz(pos), [c.alt, c.az]);
       const ok = dist <= PASS_DEG; marks.push(ok);
       tok.remove();
@@ -277,7 +268,7 @@ function updateActive() {
 addEventListener("scroll", updateActive, { passive: true });
 const marksText = m => m.map(x => x ? "🟩" : "🟥").join("");
 
-el("div", { class: "guide", html: `Tonight's guide: <b>${D.guide.name}</b>, ${D.guide.where} at 9pm. Three constellations around it.` }, app);
+el("div", { class: "guide", html: `Tonight's guide: <b>${D.guide.name}</b>, ${D.guide.where} at ${D.time}. Three constellations around it.` }, app);
 let i = 0;
 function next() {
   if (i >= N) return scoreCard();

@@ -2,13 +2,16 @@
 
 Usage: build.py [LAT LON YYYY-MM-DD UTC_OFFSET_HOURS PLACE]
 Defaults: central California (Fresno), tonight, PST.
+The guide and the three constellations come from the band's schedule (engine-spike/puzzles.py); the sky
+is drawn for the exact place at 9pm local solar time, shown in the place's clock time.
 Writes playtest-<date>.html (variants A, B, C) and demo-c-<date>.html (Variant C only) next to this script.
 """
-import sys, os, math, json, random, re, datetime as dt
+import sys, os, math, json, random, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "engine-spike"))
 import astronomy as A
 import sky
+import puzzles as P
 
 args = sys.argv[1:]
 LAT = float(args[0]) if args else 36.75
@@ -18,23 +21,20 @@ UTC_OFF = float(args[3]) if len(args) > 3 else -8.0
 PLACE = args[4] if len(args) > 4 else "California"
 
 RADIUS, CONST_MIN_ALT, UP_MIN_ALT = 45.0, 15.0, 15.0
-GUIDE_STAR_MAX_MAG = 2.0
 FIGURE_SHARE = 0.6
 DOME = math.degrees(2.0)  # horizon radius of the dome (r = 2·tan(zenith angle / 2)), in degree units
 
 y, m, d = map(int, DATE.split("-"))
-local9 = dt.datetime(y, m, d, 21, 0) - dt.timedelta(hours=UTC_OFF)
+BAND = int(round(LAT / 5) * 5)
+local9 = dt.datetime(y, m, d, 21, 0) - dt.timedelta(hours=LON / 15)  # 9pm local solar time, in UT
+CLOCK = (local9 + dt.timedelta(hours=UTC_OFF)).strftime("%-I:%M%p").lower()
 T = A.Time.Make(local9.year, local9.month, local9.day, local9.hour, local9.minute, 0)
 OBS = A.Observer(LAT, LON)
 LST = (A.SiderealTime(T) * 15 + LON) % 360
 
 stars, info, lines, cons = sky.load_stars(), sky.load_star_info(), sky.load_lines(), sky.load_constellations()
 
-# --- type labels from docs/constellation-types.md ---
-TYPES = {}
-md = open(os.path.join(HERE, "..", "..", "docs", "constellation-types.md")).read()
-for row in re.findall(r"^\| (\w{3}) \| ([^|]+) \| ([^|]+) \| (Animal|Person|Creature|Object) \|", md, re.M):
-    TYPES[row[0]] = {"figure": row[2].strip(), "type": row[3]}
+TYPES = sky.load_types()
 POOL = [c for c, v in cons.items() if v["rank"] <= 2 and c in TYPES]
 ZODIAC = {"Ari", "Tau", "Gem", "Cnc", "Leo", "Vir", "Lib", "Sco", "Sgr", "Cap", "Aqr", "Psc"}
 
@@ -139,38 +139,24 @@ for b in [A.Body.Moon] + PLANETS:
             r = A.SearchRiseSet(b, OBS, A.Direction.Rise, T, 2)
             absent.append({"name": b.name, "rises": local_time(r) if r else None})
 
-bright = []
-for hip, (ra, dec, mag) in stars.items():
-    if mag <= GUIDE_STAR_MAX_MAG:
-        alt, az = altaz(ra, dec)
-        if alt >= 20:
-            bright.append({"name": info.get(hip, {}).get("name") or str(hip), "ra": ra, "dec": dec, "alt": alt, "az": az, "mag": mag, "kind": "star"})
-
-
-def around(g):
-    out = []
-    for c in POOL:
-        pts = FIG[c]["pts"]
-        ok = sum(1 for (ra, dec), (alt, az) in zip(pts, FIG[c]["altaz"])
-                 if sky.sep_deg(g["ra"], g["dec"], ra, dec) <= RADIUS and alt >= CONST_MIN_ALT)
-        if ok >= FIGURE_SHARE * len(pts):
-            out.append(c)
-    return sorted(out)
-
-
-cands = sorted([b for b in bodies if b["name"] == "Moon"]) + sorted([b for b in bodies if b["name"] != "Moon"], key=lambda b: b["mag"]) + sorted(bright, key=lambda b: b["mag"])
-guide, near = None, []
-for g in cands:
-    near = around(g)
-    if len(near) >= 3:
-        guide = g
-        break
-assert guide, "no guide with 3 constellations tonight"
+TONIGHT = P.night(BAND, dt.date(y, m, d))
+assert TONIGHT["anchor"], f"no puzzle for band {BAND} on {DATE}"
+if TONIGHT["kind"] == "body":
+    body = A.Body[TONIGHT["anchor"]]
+    j = A.Equator(body, T, OBS, False, True)
+    alt, az = altaz(j.ra * 15, j.dec)
+    guide = {"name": body.name, "ra": j.ra * 15, "dec": j.dec, "alt": alt, "az": az, "mag": A.Illumination(body, T).mag, "kind": "body"}
+else:
+    hip = next(h for h in stars if (info.get(h, {}).get("name") or str(h)) == TONIGHT["anchor"])
+    ra, dec, mag = stars[hip]
+    alt, az = altaz(ra, dec)
+    guide = {"name": TONIGHT["anchor"], "ra": ra, "dec": dec, "alt": alt, "az": az, "mag": mag, "kind": "star"}
+near = TONIGHT["around"]
 
 rng = random.Random(DATE + PLACE)
 easy = [c for c in near if cons[c]["rank"] == 1] or near
 pick_a = rng.choice(easy)
-pick_b = sorted(rng.sample(near, 3), key=lambda c: -centroid_altaz(c)[0])
+pick_b = TONIGHT["pick"]
 
 bonus = []
 for b in bodies:
@@ -218,6 +204,7 @@ def card(c):
         "skyCenter": dome(calt, caz),
         "skyOwn": [[*dome(*altaz(stars[h][0], stars[h][1])), stars[h][2]] for h in FIG[c]["hips"]],
         "alt": round(calt, 2), "az": round(caz, 2), "where": where(calt, caz),
+        "choices": [{"name": cons[x]["name"], "figure": TYPES[x]["figure"]} for x in TONIGHT["choices"].get(c, [])],
         "hints": {
             "brightest": f"Its brightest star is {bname}, {where(balt, baz)} tonight.",
             "count": f"Its stick figure has {len(FIG[c]['hips'])} stars.",
@@ -260,9 +247,9 @@ def zoom_box(reach=40.0, pad=0.06, include=()):
 cardinals = [[n, *dome(0, az)] for n, az in [("N", 0), ("NE", 45), ("E", 90), ("SE", 135), ("S", 180), ("SW", 225), ("W", 270), ("NW", 315)]]
 
 data = {
-    "place": PLACE, "lat": LAT, "lon": LON,
+    "place": PLACE, "lat": LAT, "lon": LON, "time": CLOCK,
     "night": f"{dt.date(y, m, d).strftime('%b %-d')}–{(dt.date(y, m, d) + dt.timedelta(days=1)).strftime('%-d')}",
-    "band": f"{round(abs(LAT) / 5) * 5}°{'N' if LAT >= 0 else 'S'}",
+    "band": f"{abs(BAND)}°{'N' if BAND >= 0 else 'S'}",
     "guide": {"name": guide["name"], "kind": guide["kind"], "where": where(g_alt, g_az), "mag": round(guide["mag"], 1),
               "alt": round(g_alt, 2), "az": round(g_az, 2), "xy": dome(g_alt, g_az)},
     "dome": round(DOME, 3), "skyStars": sky_stars, "figureStars": figure_stars, "zoom": zoom_box(float(os.environ.get("ZOOM_REACH", "40")), include=[p for c in pick_b for seg in lines[c] for p in (dome(*altaz(ra, dec)) for ra, dec in seg)]), "cardinals": cardinals,
