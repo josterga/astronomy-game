@@ -1,6 +1,6 @@
 # Proposal: celestial-body anchor
 
-Status: idea, backed by the anchor study below. Alternative to the anchor/neighbor/stretch loop in [tonights-sky.md](tonights-sky.md).
+Status: adopted as the core loop in [tonights-sky.md](tonights-sky.md) on 2026-12-13, after the anchor study below and the [engine spike](engine-spike.md). It replaced an earlier anchor/neighbor/stretch loop (an easy constellation, one hop away, then a harder one).
 
 ## Idea
 

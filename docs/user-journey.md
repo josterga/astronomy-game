@@ -11,31 +11,31 @@ Each step is marked:
 
 | Screen | Purpose |
 |---|---|
-| Setup | Choose latitude band (first launch, or from settings) |
+| Setup | Share location (first launch, or from settings) |
 | Card | One constellation, Moon, or planet card with guess chips and hints |
 | Reveal | Answer, shown in place on the sky |
 | Sky dome | Tonight's answers in place on the sky, after the last card |
 | Summary | Result grid, share button, streak, atlas progress, seasonal hook |
 | Atlas | Every constellation in the pool: found, not yet found, out of season |
-| Settings | Latitude band, about and credits |
+| Settings | Location, about and credits |
 
 ## 1. First launch
 
 1. Player opens the link and sees the title plus one line: "Learn the sky above you tonight, 3 stars at a time." **(proposed)**
-2. Setup: choose a latitude band **(plan)**. The band is stored on the device, and longitude is estimated from the time zone **(plan)**.
-   - **(proposed)** Preselect a best guess from the time zone, so most players confirm with one tap.
-   - **(proposed)** Show a small sky preview for the chosen band ("Tonight from 40°N you can see Orion, Taurus, Gemini…").
-3. **(proposed)** No tutorial screen. Card 1 explains itself: a one-line prompt "Which constellation is this?" and the chips. The first miss shows the direction-feedback hint with a short label explaining it, once only.
-4. Day 1 uses the guided tier: anchor from the easiest tier, Neighbor clue names the anchor **(plan)**.
+2. Setup: the browser asks for location **(plan)**. It is stored on the device, and latitude is rounded to a band for the shared puzzle **(plan)**.
+   - If declined, location is estimated from the time zone **(plan)**, shown as "Tonight's sky from New York" with a city picker to correct it **(proposed)**.
+   - **(proposed)** Show a small sky preview ("Tonight you can see Orion, Taurus, Gemini…").
+3. **(proposed)** No tutorial screen. The first card explains itself: tonight's guide shown on the sky, a one-line prompt "Which constellation is this?", and the chips. The first miss shows the direction-feedback hint with a short label explaining it, once only.
+4. Day 1 uses the guided tier: cards show only the constellation's own stars, and picks favor the easiest tier **(plan)**.
 5. Ends at Summary (section 3).
 
 **Open:** should the first-ever game be a fixed, hand-picked "lesson" (e.g. always Orion or the Big Dipper, whichever is up), rather than the regular daily puzzle?
 
 ## 2. Daily play (returning, not yet played today)
 
-1. Player opens the app and goes straight to Card 1 **(proposed)**. Streak and atlas count are visible in the header.
-2. Card 1 Anchor → Reveal → Card 2 Neighbor → Reveal → Card 3 Stretch → Reveal **(plan)**.
-3. Bonus cards appear only if the Moon or a planet is up at 9pm **(plan)**. If not, the slot is shown empty with its reason ("The Moon rises at 1am tonight") **(plan)**.
+1. Player opens the app and goes straight to tonight's guide and the first card **(proposed)**. Streak and atlas count are visible in the header.
+2. Tonight's guide → constellation 1 → Reveal → constellation 2 → Reveal → constellation 3 → Reveal **(plan)**.
+3. Bonus cards appear only if another Moon or planet is up near the guide **(plan)**. If not, the slot is shown empty with its reason ("The Moon rises at 1am tonight") **(plan)**.
 4. Sky dome shows all answers in place **(plan)**, then Summary.
 
 **Open:** if the player closes the app mid-game, do they resume on the same card with the same hints used? (Proposed: yes, progress saved after every guess.)
@@ -47,7 +47,9 @@ Each step is marked:
    - a countdown to the next puzzle,
    - the sky dome with tonight's answers.
 
-**Open:** when does "today" roll over? Local midnight splits the night in two: someone playing at 00:30 is still under the same sky. Options: local midnight, local noon, or a fixed early-morning hour.
+A puzzle covers one night, sunset to sunrise, labeled with both dates ("Dec 13–14") **(plan)**. The next puzzle appears at local sunrise **(plan)**.
+
+**Open:** above the polar circles there are weeks with no sunset or no sunrise. Which fixed time replaces sunrise there?
 
 ## 4. Missed days and the streak
 
@@ -66,7 +68,9 @@ Each step is marked:
    - **Out of season:** dimmed, with "Arrives in your evening sky in about N weeks" **(plan)**.
 3. Bonus ★ slots for the Moon and planets are tracked here too **(plan)**.
 
-**Open:** does "found" mean guessed correctly, or also revealed after 4 misses?
+Every card ends with the answer shown, guessed or not **(plan)**.
+
+A constellation counts as found only when guessed correctly **(plan)**. One revealed after 4 misses stays "not yet found" and comes back sooner through spaced repetition **(plan)**.
 
 ## 6. Sharing
 
@@ -78,8 +82,8 @@ Each step is marked:
 
 ## 7. Changing location
 
-1. Settings lets the player change latitude band at any time **(proposed)**.
-2. **(proposed)** Streak and atlas carry over; the new band applies from the next puzzle, not today's.
+1. **(proposed)** With location permission granted, location is re-read on each visit, so travel is picked up automatically. Without it, Settings offers the city picker.
+2. **(proposed)** Streak and atlas carry over; a new band applies from the next puzzle, not today's.
 
 **Open:** travelers (e.g. a trip to the southern hemisphere) would see new constellations. Should the atlas track which band each find came from?
 
@@ -87,9 +91,9 @@ Each step is marked:
 
 | When | What changes | Player is told? |
 |---|---|---|
-| Week 1 | Guided: easiest anchors, Neighbor names the anchor **(plan)** | Proposed: no message, it's the default |
-| Weeks 2–4 | Hints fade **(plan)** | **Open:** one-line notice ("Neighbor cards no longer highlight the anchor") or silent? |
-| Month 2 | Stretch cards from harder tier **(plan)** | Proposed: one-time notice |
+| Week 1 | Guided: own stars only, easiest tier favored **(plan)** | Proposed: no message, it's the default |
+| Weeks 2–4 | Background stars added, hints fade **(plan)** | **Open:** one-line notice ("Cards now show the stars around each pattern") or silent? |
+| Month 2 | Harder tier joins the pool **(plan)** | Proposed: one-time notice |
 | Hard mode unlock | Lines removed **(plan, after v1)** | Proposed: unlock moment on Summary |
 | New season | About a quarter of the pool changes **(plan)** | Proposed: Summary hook names arriving constellations |
 

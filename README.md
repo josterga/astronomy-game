@@ -1,6 +1,34 @@
 # Tonight's Sky (working title)
 
-A daily browser game that teaches beginners to recognize the constellations above them tonight. Each day brings three constellation cards (anchor, neighbor, stretch) drawn from the real 9pm sky for the player's latitude, plus bonus cards for the Moon and planets when they are up. Everything runs on the device: no accounts, no backend.
+A daily browser game that teaches beginners to recognize the constellations above them tonight. Each night starts from tonight's guide, the Moon, a planet, or a bright star in the real 9pm sky at the player's location, with three constellation cards from the sky around it and bonus cards for any Moon or planet nearby. Everything runs on the device: no accounts, no backend.
+
+## Research spike
+
+Python scripts in `research/engine-spike/` test puzzle variety and constellation drawing. Results are in [docs/engine-spike.md](docs/engine-spike.md).
+
+Prerequisites: Python 3.10 or later.
+
+Setup (once):
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install astronomy-engine numpy matplotlib
+```
+
+The star and constellation data in `research/engine-spike/data/` is copied from [d3-celestial](https://github.com/ofrohn/d3-celestial/tree/master/data), with its BSD license alongside.
+
+Run:
+
+```sh
+.venv/bin/python research/engine-spike/accuracy.py
+.venv/bin/python research/engine-spike/render.py research/engine-spike/out
+.venv/bin/python research/engine-spike/puzzles.py research/engine-spike/out/puzzles.json
+```
+
+`render.py` takes optional constellation IDs after the output folder (e.g. `Ori UMa Cas`). `puzzles.py` reads two environment variables:
+
+- `EXCLUDE_NIGHTS`: how many previous nights' picks to avoid (default `1`).
+- `FIGURE_MODE`: `1` counts a constellation as near the guide by its stick figure, `0` by its area (default `1`).
 
 ## Project docs
 
