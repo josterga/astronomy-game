@@ -41,7 +41,7 @@ Each step is marked:
 
 A puzzle covers one night, sunset to sunrise, labeled with both dates ("Dec 13–14") **(plan)**. The next puzzle appears at local sunrise **(plan)**.
 
-**Open:** above the polar circles there are weeks with no sunset or no sunrise. Which fixed time replaces sunrise there?
+**Open:** above the polar circles there are weeks with no sunset or no sunrise. Which fixed time replaces sunrise there? The engine uses 6am local solar time on days with no sunrise.
 
 ## 4. Missed days and the streak
 

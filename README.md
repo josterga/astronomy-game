@@ -36,6 +36,19 @@ The build uses relative asset paths, so `dist/` works from any folder on a stati
 
 The script stops with an error if a pool constellation has no row in the type table, or a row names a constellation outside the pool. It lists stick-figure vertices with no catalogue star within 0.05°.
 
+### Engine
+
+- `puzzles.ts`: the nightly rules (guide, constellations around it, three picks in play order, name chips) for a latitude band.
+- `night.ts`: which evening's puzzle is being played. A new puzzle starts at local sunrise; where the sun doesn't rise or set that day, at 6am local solar time.
+- `geometry.ts`: the sky at 9pm local solar time for an exact place: guide position, card drawings, and the whole-sky dome.
+- `band.ts`: latitude bands and their labels.
+
+The tests compare the engine with the Python reference using fixtures in `src/engine/fixtures/`: every night of the 400-night schedule for five bands (`picks.json`), and `build.py`'s sky data for five places (`geometry.json`). After a rule change in the Python, regenerate them:
+
+```sh
+.venv/bin/python research/engine-spike/fixtures.py src/engine/fixtures
+```
+
 ## Research spike
 
 Python scripts in `research/engine-spike/` test puzzle variety and constellation drawing. Results are in [docs/engine-spike.md](docs/engine-spike.md).

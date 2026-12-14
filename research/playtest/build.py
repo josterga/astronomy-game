@@ -5,6 +5,7 @@ Defaults: central California (Fresno), tonight, PST.
 The guide and the three constellations come from the band's schedule (engine-spike/puzzles.py); the sky
 is drawn for the exact place at 9pm local solar time, shown in the place's clock time.
 Writes playtest-<date>.html (variants A, B, C) and demo-c-<date>.html (Variant C only) next to this script.
+With DATA_ONLY=1 it prints the page data as JSON instead.
 """
 import sys, os, math, json, random, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -93,13 +94,16 @@ for hip, (ra, dec, mag) in stars.items():
 
 
 def star_at(ra, dec):
+    """The nearest catalogued star within 0.05 degrees, or None."""
+    best, best_sep = None, 0.05
     for dra in (-1, 0, 1):
         for ddec in (-1, 0, 1):
             for hip in grid.get(((int(ra) + dra) % 360, int(dec + 90) + ddec), []):
                 s = stars[hip]
-                if sky.sep_deg(ra, dec, s[0], s[1]) < 0.05:
-                    return hip
-    return None
+                d = sky.sep_deg(ra, dec, s[0], s[1])
+                if d < best_sep:
+                    best, best_sep = hip, d
+    return best
 
 
 FIG = {}
@@ -268,6 +272,9 @@ data = {
     "bonus": bonus, "absent": absent,
 }
 payload = json.dumps(data, separators=(",", ":"))
+if os.environ.get("DATA_ONLY") == "1":
+    print(payload)
+    sys.exit()
 for template, name in [("template.html", "playtest"), ("template-c.html", "demo-c")]:
     tpl = open(os.path.join(HERE, template)).read()
     out = os.path.join(HERE, f"{name}-{DATE}.html")
