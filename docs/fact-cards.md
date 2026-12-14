@@ -123,8 +123,8 @@ Approved 2026-12-14. Rules for every written line. The build script checks the o
 - **True everywhere it's played.** A constellation appears in every band where it clears the 15° altitude floor ([constellation-pool.md](constellation-pool.md)), so a line must hold in all of them:
   - no compass directions or heights ("low in the south"); the computed Tonight line gives those;
   - no "above", "below", "left of", or "right of" between separate figures, because the sky turns and the view flips between hemispheres. Within a figure, use the figure's own parts ("on the bull's shoulder");
-  - a hop target has to be up whenever the constellation is, in every band where it's played. Polaris is below the horizon south of the equator, so a hop to it needs a latitude range.
-  - A line that only holds for some latitudes gets a `lat` range in the content file and is shown only in those bands.
+  - a hop target has to be up whenever the constellation is, in every band where it's played. Polaris is below the horizon south of the equator, so a hop to it fails for any constellation played in southern bands.
+  - A line that only holds for some latitudes is rewritten until it holds for all of them. Every line is shown in every band.
 - **No "always" or "never" about what's up.** These fail at some latitude (the Orion and Scorpius line, [data-accuracy.md](data-accuracy.md) row 5). Say how things sit relative to each other instead: "on opposite sides of the sky".
 - **No claims that fail in city light.** "Bright", not "easy to see". "Faint", not "hard to see".
 
@@ -235,5 +235,3 @@ Names that appear in a fact can be tapped to open their own fact card, so a play
 - **Distances:** worth adding a second star catalog (license to check), or skip them?
 - **Binocular sights ("more"):** these are deep-sky objects, which are out of scope for the puzzle. Are they fine as facts?
 - **Does the guide get a fact card too?** E.g. Saturn's rings, or the Moon's phase.
-- **Color bands:** the `bv` bands in the style guide are our own, tuned to how familiar stars are usually described. Keep them, or take bands from a published source?
-- **`lat` ranges:** keep latitude-limited lines (shown only in some bands), or rewrite every line to hold in all bands?
