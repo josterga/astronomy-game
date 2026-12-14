@@ -1,0 +1,253 @@
+"""Build a one-file HTML playtest of both puzzle variants for one night and place.
+
+Usage: build.py [LAT LON YYYY-MM-DD UTC_OFFSET_HOURS PLACE]
+Defaults: central California (Fresno), tonight, PST.
+Writes playtest-<date>.html next to this script.
+"""
+import sys, os, math, json, random, re, datetime as dt
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "engine-spike"))
+import astronomy as A
+import sky
+
+args = sys.argv[1:]
+LAT = float(args[0]) if args else 36.75
+LON = float(args[1]) if args else -119.77
+DATE = args[2] if len(args) > 2 else "2026-12-13"
+UTC_OFF = float(args[3]) if len(args) > 3 else -8.0
+PLACE = args[4] if len(args) > 4 else "California"
+
+RADIUS, CONST_MIN_ALT, UP_MIN_ALT = 45.0, 25.0, 15.0
+FIGURE_SHARE = 0.6
+DOME = math.degrees(2.0)  # horizon radius of the dome (r = 2·tan(zenith angle / 2)), in degree units
+
+y, m, d = map(int, DATE.split("-"))
+local9 = dt.datetime(y, m, d, 21, 0) - dt.timedelta(hours=UTC_OFF)
+T = A.Time.Make(local9.year, local9.month, local9.day, local9.hour, local9.minute, 0)
+OBS = A.Observer(LAT, LON)
+LST = (A.SiderealTime(T) * 15 + LON) % 360
+
+stars, info, lines, cons = sky.load_stars(), sky.load_star_info(), sky.load_lines(), sky.load_constellations()
+
+# --- type labels from docs/constellation-types.md ---
+TYPES = {}
+md = open(os.path.join(HERE, "..", "..", "docs", "constellation-types.md")).read()
+for row in re.findall(r"^\| (\w{3}) \| ([^|]+) \| ([^|]+) \| (Animal|Person|Creature|Object) \|", md, re.M):
+    TYPES[row[0]] = {"figure": row[2].strip(), "type": row[3]}
+POOL = [c for c, v in cons.items() if v["rank"] <= 2 and c in TYPES]
+ZODIAC = {"Ari", "Tau", "Gem", "Cnc", "Leo", "Vir", "Lib", "Sco", "Sgr", "Cap", "Aqr", "Psc"}
+
+
+def altaz(ra, dec):
+    H, p, dd = map(math.radians, (LST - ra, LAT, dec))
+    alt = math.asin(math.sin(p) * math.sin(dd) + math.cos(p) * math.cos(dd) * math.cos(H))
+    az = math.atan2(-math.cos(dd) * math.sin(H), math.sin(dd) * math.cos(p) - math.cos(dd) * math.sin(p) * math.cos(H))
+    return math.degrees(alt), math.degrees(az) % 360
+
+
+def proj(alt, az, alt0, az0):
+    """Stereographic, centred on (alt0, az0), zenith up; larger azimuth to the right."""
+    a, z, a0, z0 = map(math.radians, (alt, az, alt0, az0))
+    cosc = math.sin(a0) * math.sin(a) + math.cos(a0) * math.cos(a) * math.cos(z - z0)
+    k = 2 / (1 + cosc)
+    x = k * math.cos(a) * math.sin(z - z0)
+    yy = k * (math.cos(a0) * math.sin(a) - math.sin(a0) * math.cos(a) * math.cos(z - z0))
+    return round(math.degrees(x), 3), round(-math.degrees(yy), 3)  # SVG y points down
+
+
+def dome(alt, az):
+    """Whole sky as seen lying on your back: zenith in the centre, horizon on the rim,
+    the guide's direction at the bottom and, facing it, its right-hand side on the right."""
+    r = math.degrees(2 * math.tan(math.radians(90 - alt) / 2))
+    t = math.radians(az - g_az)
+    return round(r * math.sin(t), 3), round(r * math.cos(t), 3)
+
+
+def sep(alt1, az1, alt2, az2):
+    return sky.sep_deg(az1, alt1, az2, alt2)
+
+
+COMPASS = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"]
+
+
+def where(alt, az):
+    height = "high in the" if alt >= 55 else "halfway up in the" if alt >= 30 else "low in the"
+    return f"{height} {COMPASS[int((az + 22.5) // 45) % 8]}"
+
+
+def local_time(t):
+    """Local clock time; 'tomorrow' once it is past 6am the next day."""
+    u = t.Utc() + dt.timedelta(hours=UTC_OFF)
+    text = u.strftime("%-I:%M%p").lower()
+    if u.date() > dt.date(y, m, d) and u.hour >= 6:
+        text += " tomorrow"
+    return text
+
+
+# --- figure stars per constellation ---
+grid = {}
+for hip, (ra, dec, mag) in stars.items():
+    grid.setdefault((int(ra), int(dec + 90)), []).append(hip)
+
+
+def star_at(ra, dec):
+    for dra in (-1, 0, 1):
+        for ddec in (-1, 0, 1):
+            for hip in grid.get(((int(ra) + dra) % 360, int(dec + 90) + ddec), []):
+                s = stars[hip]
+                if sky.sep_deg(ra, dec, s[0], s[1]) < 0.05:
+                    return hip
+    return None
+
+
+FIG = {}
+for c in POOL:
+    pts = list({v for seg in lines[c] for v in seg})
+    hips = {h for h in (star_at(ra, dec) for ra, dec in pts) if h}
+    aa = [altaz(ra, dec) for ra, dec in pts]
+    FIG[c] = {"pts": pts, "hips": hips, "altaz": aa}
+
+
+def share_above(c, min_alt):
+    aa = FIG[c]["altaz"]
+    return sum(1 for a, _ in aa if a >= min_alt) / len(aa)
+
+
+def centroid_altaz(c):
+    ra, dec = sky.center_of(FIG[c]["pts"])
+    return altaz(ra, dec)
+
+
+UP = [c for c in POOL if share_above(c, UP_MIN_ALT) >= FIGURE_SHARE]
+
+# --- bodies ---
+PLANETS = [A.Body.Venus, A.Body.Mars, A.Body.Jupiter, A.Body.Saturn]
+bodies, absent = [], []
+for b in [A.Body.Moon] + PLANETS:
+    j = A.Equator(b, T, OBS, False, True)
+    ra, dec = j.ra * 15, j.dec
+    alt, az = altaz(ra, dec)
+    mag = -12.7 if b == A.Body.Moon else A.Illumination(b, T).mag
+    con = A.Constellation(j.ra, j.dec)
+    if alt >= 10 and mag <= 1.5:
+        bodies.append({"name": b.name, "ra": ra, "dec": dec, "alt": alt, "az": az, "mag": mag, "con": con.symbol, "conName": con.name, "kind": "body"})
+    else:
+        if alt > 0:
+            absent.append({"name": b.name, "low": where(alt, az)})
+        else:
+            r = A.SearchRiseSet(b, OBS, A.Direction.Rise, T, 2)
+            absent.append({"name": b.name, "rises": local_time(r) if r else None})
+
+bright = []
+for hip, (ra, dec, mag) in stars.items():
+    if mag <= 1.5:
+        alt, az = altaz(ra, dec)
+        if alt >= 20:
+            bright.append({"name": info.get(hip, {}).get("name") or str(hip), "ra": ra, "dec": dec, "alt": alt, "az": az, "mag": mag, "kind": "star"})
+
+
+def around(g):
+    out = []
+    for c in POOL:
+        pts = FIG[c]["pts"]
+        ok = sum(1 for (ra, dec), (alt, az) in zip(pts, FIG[c]["altaz"])
+                 if sky.sep_deg(g["ra"], g["dec"], ra, dec) <= RADIUS and alt >= CONST_MIN_ALT)
+        if ok >= FIGURE_SHARE * len(pts):
+            out.append(c)
+    return sorted(out)
+
+
+cands = sorted([b for b in bodies if b["name"] == "Moon"]) + sorted([b for b in bodies if b["name"] != "Moon"], key=lambda b: b["mag"]) + sorted(bright, key=lambda b: b["mag"])
+guide, near = None, []
+for g in cands:
+    near = around(g)
+    if len(near) >= 3:
+        guide = g
+        break
+assert guide, "no guide with 3 constellations tonight"
+
+rng = random.Random(DATE + PLACE)
+easy = [c for c in near if cons[c]["rank"] == 1] or near
+pick_a = rng.choice(easy)
+pick_b = sorted(rng.sample(near, 3), key=lambda c: -centroid_altaz(c)[0])
+
+bonus = []
+for b in bodies:
+    if b["name"] == guide["name"] or sky.sep_deg(guide["ra"], guide["dec"], b["ra"], b["dec"]) > RADIUS:
+        continue
+    if b["name"] == "Moon":
+        zod = ["Psc", "Ari", "Tau", "Gem", "Cnc", "Leo", "Vir", "Lib", "Sco", "Sgr", "Cap", "Aqr"]
+        i = zod.index(b["con"]) if b["con"] in zod else 0
+        choices = sorted({b["con"], zod[(i - 1) % 12], zod[(i + 1) % 12]})
+        bonus.append({"kind": "moon", "question": "Which constellation is the Moon in?", "choices": [cons[c]["name"] for c in choices], "answer": b["conName"]})
+    else:
+        others = [p.name for p in PLANETS if p.name != b["name"]]
+        choices = sorted([b["name"]] + rng.sample(others, 2))
+        bonus.append({"kind": "planet", "question": f"A bright 'star' in {b['conName']} that isn't on star charts. Which planet?", "choices": choices, "answer": b["name"]})
+
+# --- geometry for the client ---
+g_alt, g_az = guide["alt"], guide["az"]
+
+
+def card(c):
+    """Card drawing in tonight's orientation (zenith up), centred on the figure."""
+    calt, caz = centroid_altaz(c)
+    segs = [[proj(*altaz(ra, dec), calt, caz) for ra, dec in seg] for seg in lines[c]]
+    xs = [p[0] for s in segs for p in s]; ys = [p[1] for s in segs for p in s]
+    half = max(max(xs) - min(xs), max(ys) - min(ys)) / 2 * 1.3 + 2
+    cx, cy = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
+    pts = []
+    ra0, dec0 = sky.center_of(FIG[c]["pts"])
+    for hip, (ra, dec, mag) in stars.items():
+        if mag > 5.0 or sky.sep_deg(ra, dec, ra0, dec0) > half * 1.6 + 3:
+            continue
+        x, yy = proj(*altaz(ra, dec), calt, caz)
+        if abs(x - cx) <= half and abs(yy - cy) <= half:
+            pts.append([x, yy, mag, 1 if hip in FIG[c]["hips"] else 0])
+    brightest = min(FIG[c]["hips"], key=lambda h: stars[h][2])
+    bi = info.get(brightest, {})
+    bname = bi.get("name") or f"{bi.get('desig', '')} {cons[c]['name']}".strip()
+    balt, baz = altaz(stars[brightest][0], stars[brightest][1])
+    return {
+        "id": c, "name": cons[c]["name"], "type": TYPES[c]["type"], "figure": TYPES[c]["figure"],
+        "box": [round(cx - half, 2), round(cy - half, 2), round(2 * half, 2)],
+        "lines": segs, "stars": pts,
+        "skyLines": [[dome(*altaz(ra, dec)) for ra, dec in seg] for seg in lines[c]],
+        "skyCenter": dome(calt, caz),
+        "alt": round(calt, 2), "az": round(caz, 2), "where": where(calt, caz),
+        "hints": {
+            "brightest": f"Its brightest star is {bname}, {where(balt, baz)} tonight.",
+            "count": f"Its stick figure has {len(FIG[c]['hips'])} stars.",
+            "zodiac": "It's one of the 12 zodiac constellations." if c in ZODIAC else "It's not a zodiac constellation.",
+            "shape": f"It's {'an' if TYPES[c]['type'] in ('Animal', 'Object') else 'a'} {TYPES[c]['type'].lower()}: the {TYPES[c]['figure'].lower()}.",
+        },
+    }
+
+
+sky_stars = []
+for hip, (ra, dec, mag) in stars.items():
+    if mag > 4.5:
+        continue
+    alt, az = altaz(ra, dec)
+    if alt >= 0:
+        sky_stars.append([*dome(alt, az), mag])
+cardinals = [[n, *dome(0, az)] for n, az in [("N", 0), ("NE", 45), ("E", 90), ("SE", 135), ("S", 180), ("SW", 225), ("W", 270), ("NW", 315)]]
+
+data = {
+    "place": PLACE, "lat": LAT, "lon": LON,
+    "night": f"{dt.date(y, m, d).strftime('%b %-d')}–{(dt.date(y, m, d) + dt.timedelta(days=1)).strftime('%-d')}",
+    "band": f"{round(abs(LAT) / 5) * 5}°{'N' if LAT >= 0 else 'S'}",
+    "guide": {"name": guide["name"], "kind": guide["kind"], "where": where(g_alt, g_az), "mag": round(guide["mag"], 1),
+              "alt": round(g_alt, 2), "az": round(g_az, 2), "xy": dome(g_alt, g_az)},
+    "dome": round(DOME, 3), "skyStars": sky_stars, "cardinals": cardinals,
+    "A": card(pick_a),
+    "B": [card(c) for c in pick_b],
+    "up": [{"id": c, "name": cons[c]["name"], "type": TYPES[c]["type"], "alt": round(centroid_altaz(c)[0], 1), "az": round(centroid_altaz(c)[1], 1)} for c in sorted(UP, key=lambda c: cons[c]["name"])],
+    "bonus": bonus, "absent": absent,
+}
+tpl = open(os.path.join(HERE, "template.html")).read()
+out = os.path.join(HERE, f"playtest-{DATE}.html")
+open(out, "w").write(tpl.replace("/*DATA*/null", json.dumps(data, separators=(",", ":"))))
+print(out)
+print(f"guide: {guide['name']} ({where(g_alt, g_az)}); near: {near}")
+print(f"A: {pick_a}  B: {pick_b}  up tonight: {len(UP)}  bonus: {[b['kind'] for b in bonus]}  absent: {absent}")

@@ -10,7 +10,7 @@ Core loop set: tonight's guide (Moon, planet, or bright star) plus one constella
 1. Review the type labels in `docs/constellation-types.md`, especially the judgment calls (centaurs, sea creatures, Big Dipper).
 2. Tune the drawing: a star-size scale that makes the brightest stars dominate, and the own → mixed → field progression.
 3. Curate the pool per band: start from d3-celestial ranks 1–2 and check which constellations never appear near a guide.
-4. Mock up the tiered loop (type → name → location around the guide) and Variant B (three constellations per night) for a side-by-side playtest.
+4. Playtest the mockup (`research/playtest/`): Variant A (one constellation, 3 tiers) vs C (three constellations, 3 tiers each) vs B (three, name only) on real nights; log findings in `docs/playtest-notes.md`.
 5. Pick the web stack and build tooling (browser-only, static hosting).
 6. Port the engine to the browser: puzzle generator (astronomy-engine JS) and card renderer (d3-celestial data).
 7. Then remaining mechanics and UX: the design doc's open questions (tries per tier, hint cost, location scoring) and the user journey's (first-game lesson, streak freeze, share link behavior, progress export, polar sunrise fallback).
@@ -21,7 +21,11 @@ Core loop set: tonight's guide (Moon, planet, or bright star) plus one constella
 - **Drag onto the sky**: tonight's guide in the middle of a sky view with empty outlines around it; drag each constellation to where it really sits relative to the guide. Teaches position, not just names. Status: idea
 - **Staged mechanics**: drag to name early on, drag onto the sky later, both in hard mode. Status: idea
 - **Tiered identification** (type → name → location around the guide): Status: done, adopted as the core loop (`docs/tonights-sky.md`)
-- **Three constellations per night** (Variant B): Status: planned, playtest against the one-constellation loop (`docs/tonights-sky.md`)
+- **Three constellations per night, name only** (Variant B): Status: in playtest; found very challenging (`docs/playtest-notes.md`)
+- **Three constellations per night, three tiers each** (Variant C): Status: in playtest; favorite so far (`docs/playtest-notes.md`)
+- **Constellation facts**: after each constellation, a short card of facts and detail (myth, brightest stars, what's notable, when it's best seen). Status: idea
+- **Tonight's sky overview**: general detail about tonight's sky in the game (Moon phase, which planets are up or rising, notable sights, what's coming into season). Status: idea
+- **Clean sky view and starred drag outline**: a sky view with minimal clutter, and a drag outline that shows its stars as well as its lines, for dot-for-dot alignment. Status: planned (`docs/playtest-notes.md`)
 - **Final name**: "Tonight's Sky" is used as a feature name by Almagest, Star Hunter, and Skyfarer, and "TonightSky" is a desktop game. Status: open question
 - **Hard mode** (no line drawings, possibly typed answers): Status: planned for after v1 (`docs/tonights-sky.md`)
 - **Southern hemisphere easy tier** (Crux, Scorpius, Carina): Status: planned (`docs/tonights-sky.md`)
@@ -35,6 +39,8 @@ Core loop set: tonight's guide (Moon, planet, or bright star) plus one constella
 - **Deep-sky objects**: Status: dropped for v1
 
 ## Done
+- 2026-12-13 Playtest 1 (California, guide Saturn): tier 3 rebuilt as a full-sky dome with a to-scale outline; Variant B found very challenging (`docs/playtest-notes.md`)
+- 2026-12-13 Playtest mockup of both variants for central California, night of Dec 13–14 (guide: Saturn)
 - 2026-12-13 Core loop: one constellation per night in three tiers (type, name, location), lines on with a toggle; three-per-night kept as Variant B. Type labels drafted (`docs/constellation-types.md`)
 - 2026-12-13 Core loop switched to tonight's guide + 3 constellations; anchor/neighbor/stretch and the 6-day no-repeat rule retired
 - 2026-12-13 Engine spike: line data 99.9% matched to the star catalog; card renders in own/mixed/field styles; 3 years × 6 bands of generated puzzles with no empty nights (`docs/engine-spike.md`)

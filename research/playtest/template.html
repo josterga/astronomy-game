@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tonight's Sky playtest</title>
+<style>
+  :root { --bg:#05070f; --panel:#0e1424; --line:#5b8cff; --ok:#3fbf7f; --bad:#e0605e; --dim:#8a93a8; --text:#e8ecf4; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.45 system-ui, -apple-system, sans-serif; }
+  header { padding:14px 16px 6px; max-width:720px; margin:auto; }
+  header h1 { font-size:18px; margin:0 0 4px; }
+  header .sub { color:var(--dim); font-size:14px; }
+  nav { display:flex; gap:8px; max-width:720px; margin:8px auto; padding:0 16px; }
+  nav button { flex:1; }
+  main { max-width:720px; margin:auto; padding:0 16px 40px; }
+  .guide { background:var(--panel); border-radius:10px; padding:10px 12px; margin:8px 0 12px; }
+  .guide b { color:#ffd479; }
+  .tier { color:var(--dim); font-size:13px; text-transform:uppercase; letter-spacing:.06em; margin-top:14px; }
+  h2 { font-size:18px; margin:4px 0 10px; }
+  svg.card { width:100%; max-width:420px; aspect-ratio:1; display:block; margin:auto; background:var(--bg); border:1px solid #1c2438; border-radius:10px; }
+  svg.sky { width:100%; aspect-ratio:1; display:block; background:radial-gradient(circle at 50% 40%, #0b1430, #04060c); border:1px solid #1c2438; border-radius:10px; touch-action:none; }
+  .controls { display:flex; gap:14px; justify-content:center; align-items:center; margin:8px 0; color:var(--dim); font-size:14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  button { background:#18213a; color:var(--text); border:1px solid #2a3556; border-radius:999px; padding:8px 14px; font:inherit; cursor:pointer; }
+  button:hover:not(:disabled) { border-color:var(--line); }
+  button:disabled { opacity:.45; cursor:default; }
+  button.ok { background:var(--ok); border-color:var(--ok); color:#04120a; opacity:1; }
+  button.bad { background:var(--bad); border-color:var(--bad); color:#1a0505; opacity:1; }
+  button.primary { background:var(--line); border-color:var(--line); color:#fff; }
+  nav button.on { background:var(--line); border-color:var(--line); }
+  .msg { background:var(--panel); border-left:3px solid var(--line); padding:8px 12px; margin:8px 0; border-radius:4px; }
+  .msg.ok { border-color:var(--ok); } .msg.bad { border-color:var(--bad); }
+  .share { white-space:pre; font-size:20px; background:var(--panel); padding:12px; border-radius:10px; }
+  .row { display:flex; gap:8px; align-items:center; justify-content:space-between; }
+  .note { color:var(--dim); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div class="sub" id="sub"></div>
+</header>
+<nav>
+  <button id="tabA" class="on">A · one constellation, 3 tiers</button>
+  <button id="tabB">B · three, guess the name</button>
+  <button id="tabC">C · three, 3 tiers each</button>
+</nav>
+<main id="app"></main>
+<script>
+const D = /*DATA*/null;
+const NS = "http://www.w3.org/2000/svg";
+const app = document.getElementById("app");
+const TYPES = ["Animal", "Person", "Creature", "Object"];
+const ARROWS = ["→ right", "↗ up and right", "↑ up", "↖ up and left", "← left", "↙ down and left", "↓ down", "↘ down and right"];
+
+document.getElementById("title").textContent = `Tonight's sky from ${D.place}`;
+document.getElementById("sub").textContent = `Night of ${D.night} · 9pm · ${D.band}`;
+
+function el(tag, attrs = {}, parent) {
+  const e = tag === "svg" || ["g","circle","line","polyline","text","rect","path"].includes(tag) ? document.createElementNS(NS, tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "text") e.textContent = v; else if (k === "html") e.innerHTML = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const starR = (mag, unit) => Math.max(unit * 0.25, unit * 0.32 * Math.pow(Math.max(5.6 - mag, 0.3), 1.25));
+
+function guideBox(parent) {
+  const g = D.guide;
+  el("div", { class: "guide", html: `Tonight's guide: <b>${g.name}</b>, ${g.where} at 9pm.` }, parent);
+}
+
+// ---------- constellation card ----------
+function drawCard(parent, c, opts) {
+  const [x0, y0, w] = c.box;
+  const svg = el("svg", { class: "card", viewBox: `${x0} ${y0} ${w} ${w}` }, parent);
+  const unit = w / 100;
+  const linesG = el("g", { stroke: "#5b8cff", "stroke-width": unit * 0.45, fill: "none", opacity: 0.85 }, svg);
+  for (const seg of c.lines) el("polyline", { points: seg.map(p => p.join(",")).join(" ") }, linesG);
+  const starsG = el("g", {}, svg);
+  function render() {
+    starsG.innerHTML = "";
+    const style = opts.style();
+    for (const [x, y, mag, own] of c.stars) {
+      if (style === "own" && !own) continue;
+      if (style === "mixed" && !own && mag > 4.0) continue;
+      el("circle", { cx: x, cy: y, r: starR(mag, unit), fill: "#fff" }, starsG);
+    }
+    linesG.style.display = opts.lines() ? "" : "none";
+  }
+  render();
+  return render;
+}
+
+function cardControls(parent, defaults, showLinesToggle = true) {
+  const box = el("div", { class: "controls" }, parent);
+  const sel = el("select", {}, box);
+  for (const [v, t] of [["own", "Own stars"], ["mixed", "Mixed"], ["field", "Full field"]]) el("option", { value: v, text: t }, sel);
+  sel.value = defaults.style;
+  let linesOn = defaults.lines;
+  let cb = null;
+  if (showLinesToggle) {
+    const lab = el("label", {}, box);
+    cb = el("input", { type: "checkbox" }, lab);
+    cb.checked = linesOn;
+    lab.append(" Lines");
+  }
+  const api = { style: () => sel.value, lines: () => (cb ? cb.checked : linesOn), setLines: v => { linesOn = v; if (cb) cb.checked = v; }, onChange: f => { sel.onchange = f; if (cb) cb.onchange = f; } };
+  return api;
+}
+
+// ---------- sky view ----------
+function drawSky(parent) {
+  const R = D.dome, V = R * 1.08;
+  const svg = el("svg", { class: "sky", viewBox: `${-V} ${-V} ${2 * V} ${2 * V}` }, parent);
+  const unit = (2 * V) / 100;
+  el("circle", { cx: 0, cy: 0, r: R, fill: "#070c1c", stroke: "#2e7d4f", "stroke-width": unit * 0.4 }, svg);
+  for (const [x, y, mag] of D.skyStars) el("circle", { cx: x, cy: y, r: starR(mag, unit * 0.55), fill: "#dfe6ff" }, svg);
+  for (const [n, x, y] of D.cardinals) {
+    const k = (R + unit * 3.5) / R;
+    el("text", { x: x * k, y: y * k + unit * 1.2, fill: "#5fbf8a", "font-size": unit * 3, "text-anchor": "middle", text: n }, svg);
+  }
+  el("circle", { cx: 0, cy: 0, r: unit * 0.5, fill: "#5fbf8a" }, svg);
+  const [gx, gy] = D.guide.xy;
+  el("circle", { cx: gx, cy: gy, r: unit * 2, fill: "none", stroke: "#ffd479", "stroke-width": unit * 0.5 }, svg);
+  el("text", { x: gx + unit * 2.8, y: gy - unit * 2.4, fill: "#ffd479", "font-size": unit * 3, text: D.guide.name }, svg);
+  return svg;
+}
+function drawSkyAnswer(svg, c, color = "#5b8cff") {
+  const unit = (2 * D.dome * 1.08) / 100;
+  const g = el("g", { stroke: color, "stroke-width": unit * 0.4, fill: "none" }, svg);
+  for (const seg of c.skyLines) el("polyline", { points: seg.map(p => p.join(",")).join(" ") }, g);
+  el("text", { x: c.skyCenter[0], y: c.skyCenter[1], fill: color, "font-size": unit * 3, "text-anchor": "middle", text: c.name }, svg);
+}
+// dome (x, y) back to altitude/azimuth, then angle between two sky points
+function domeToAltAz([x, y]) {
+  const r = Math.hypot(x, y) * Math.PI / 180;
+  const alt = 90 - 2 * Math.atan(r / 2) * 180 / Math.PI;
+  const az = (D.guide.az + Math.atan2(x, y) * 180 / Math.PI + 360) % 360;
+  return [alt, az];
+}
+function skySep([a1, z1], [a2, z2]) {
+  const d = Math.PI / 180;
+  return Math.acos(Math.min(1, Math.sin(a1 * d) * Math.sin(a2 * d) + Math.cos(a1 * d) * Math.cos(a2 * d) * Math.cos((z1 - z2) * d))) / d;
+}
+
+function bonusSection(parent, results, done) {
+  el("div", { class: "tier", text: "Bonus" }, parent);
+  if (!D.bonus.length) {
+    const lines = D.absent.map(a => a.low ? `${a.name} is too low, ${a.low}` : `${a.name}${a.rises ? " rises at " + a.rises : " doesn't rise tonight"}`);
+    el("div", { class: "msg", html: `No bonus tonight: no Moon or planet near ${D.guide.name}.<br>${lines.join(" · ")}` }, parent);
+    done();
+    return;
+  }
+  let i = 0;
+  const next = () => {
+    if (i >= D.bonus.length) return done();
+    const b = D.bonus[i++];
+    el("h2", { text: b.question }, parent);
+    const chips = el("div", { class: "chips" }, parent);
+    for (const ch of b.choices) {
+      el("button", { text: ch, onclick: e => {
+        const ok = ch === b.answer;
+        results.push({ kind: b.kind, ok });
+        chips.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === b.answer) x.className = "ok"; });
+        if (!ok) e.target.className = "bad";
+        el("div", { class: "msg " + (ok ? "ok" : ""), text: ok ? "★ Got it." : `It's ${b.answer}. No penalty.` }, parent);
+        next();
+      } }, chips);
+    }
+  };
+  next();
+}
+
+function summary(parent, lines) {
+  el("div", { class: "tier", text: "Share" }, parent);
+  const text = lines.join("\n");
+  el("div", { class: "share", text }, parent);
+  el("button", { class: "primary", text: "Copy", style: "margin-top:8px", onclick: e => { navigator.clipboard && navigator.clipboard.writeText(text); e.target.textContent = "Copied"; } }, parent);
+}
+
+// ---------- Variant A ----------
+const article = t => (t === "Object" || t === "Animal" ? "an " : "a ") + t.toLowerCase();
+
+// One constellation through the three tiers. `placed` are earlier answers to show on the sky.
+function playTiers(c, parent, marks, placed, done) {
+  const ctl = cardControls(parent, { style: "mixed", lines: true });
+  const rerender = drawCard(parent, c, ctl);
+  ctl.onChange(rerender);
+  const flow = el("div", {}, parent);
+
+  el("div", { class: "tier", text: "Tier 1 · Type" }, flow);
+  el("h2", { text: "Is it an animal, a person, a creature, or an object?" }, flow);
+  const t1 = el("div", { class: "chips" }, flow);
+  for (const t of TYPES) el("button", { text: t, onclick: e => {
+    const ok = t === c.type; marks.push(ok);
+    t1.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === c.type) x.className = "ok"; });
+    if (!ok) e.target.className = "bad";
+    el("div", { class: "msg " + (ok ? "ok" : "bad"), text: `${ok ? "Yes" : "Not quite"}: it's ${article(c.type)}.` }, flow);
+    tier2();
+  } }, t1);
+
+  function tier2() {
+    el("div", { class: "tier", text: "Tier 2 · Name" }, flow);
+    el("h2", { text: `Which ${c.type.toLowerCase()} is it?` }, flow);
+    const names = D.up.filter(u => u.type === c.type).map(u => u.name);
+    if (!names.includes(c.name)) names.push(c.name);
+    const t2 = el("div", { class: "chips" }, flow);
+    const hint = el("div", { class: "note" }, flow);
+    const hb = el("div", { class: "chips" }, flow);
+    for (const [k, label] of [["count", "Star count"], ["zodiac", "Zodiac?"], ["brightest", "Brightest star"]])
+      el("button", { text: "Hint: " + label, onclick: e => { e.target.disabled = true; hint.innerHTML += c.hints[k] + "<br>"; } }, hb);
+    for (const n of names.sort()) el("button", { text: n, onclick: e => {
+      const ok = n === c.name; marks.push(ok);
+      t2.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === c.name) x.className = "ok"; });
+      hb.querySelectorAll("button").forEach(x => x.disabled = true);
+      if (!ok) e.target.className = "bad";
+      el("div", { class: "msg " + (ok ? "ok" : "bad"), text: `${ok ? "Yes:" : "It's"} ${c.name}, the ${c.figure.toLowerCase()}.` }, flow);
+      tier3();
+    } }, t2);
+  }
+
+  function tier3() {
+    el("div", { class: "tier", text: "Tier 3 · Location" }, flow);
+    el("h2", { text: `Drag ${c.name} onto tonight's sky.` }, flow);
+    el("div", { class: "note", text: `The whole sky above you: zenith in the middle, horizon on the rim, facing ${D.guide.name} (${D.guide.where}) at the bottom. The shape fits its real stars in exactly one place.` }, flow);
+    const svg = drawSky(flow);
+    for (const p of placed) drawSkyAnswer(svg, p, "#3d4f7a");
+    const R = D.dome, unit = (2 * R * 1.08) / 100;
+    const [cx0, cy0] = c.skyCenter;
+    const tok = el("g", { style: "cursor:grab" }, svg);
+    const pts = c.skyLines.flat();
+    const pad = unit * 2;
+    const minX = Math.min(...pts.map(p => p[0])) - pad, maxX = Math.max(...pts.map(p => p[0])) + pad;
+    const minY = Math.min(...pts.map(p => p[1])) - pad, maxY = Math.max(...pts.map(p => p[1])) + pad;
+    el("rect", { x: minX, y: minY, width: maxX - minX, height: maxY - minY, fill: "rgba(255,179,71,.06)", stroke: "rgba(255,179,71,.35)", "stroke-dasharray": unit, "stroke-width": unit * 0.25 }, tok);
+    const lg = el("g", { stroke: "#ffb347", "stroke-width": unit * 0.45, fill: "none" }, tok);
+    for (const seg of c.skyLines) el("polyline", { points: seg.map(p => p.join(",")).join(" ") }, lg);
+    let pos = [cx0 > 0 ? -R * 0.75 : R * 0.75, cy0 > 0 ? -R * 0.75 : R * 0.75];
+    const place = () => tok.setAttribute("transform", `translate(${pos[0] - cx0},${pos[1] - cy0})`);
+    place();
+    const toSvg = ev => { const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); return [q.x, q.y]; };
+    let drag = null, locked = false;
+    tok.addEventListener("pointerdown", ev => { if (locked) return; const q = toSvg(ev); drag = [q[0] - pos[0], q[1] - pos[1]]; tok.setPointerCapture(ev.pointerId); });
+    tok.addEventListener("pointermove", ev => { if (!drag) return; const q = toSvg(ev); pos = [q[0] - drag[0], q[1] - drag[1]]; place(); });
+    tok.addEventListener("pointerup", () => { drag = null; });
+    const check = el("button", { class: "primary", text: "Lock in", onclick: () => {
+      if (locked) return; locked = true; check.disabled = true;
+      const dist = skySep(domeToAltAz(pos), [c.alt, c.az]);
+      const ok = dist <= 12; marks.push(ok);
+      tok.remove();
+      drawSkyAnswer(svg, c, ok ? "#3fbf7f" : "#5b8cff");
+      el("div", { class: "msg " + (ok ? "ok" : "bad"), text: `${ok ? "Yes" : "Not quite"}: you were ${Math.round(dist)}° from its center. ${c.name} is ${c.where} tonight.` }, flow);
+      done();
+    } }, flow);
+  }
+}
+
+const guideIcon = () => D.guide.name === "Moon" ? "🌙" : D.guide.kind === "body" ? "🪐" : "⭐";
+const tierGrid = m => m.map(x => x ? "🟩" : "🟥").join("");
+
+// ---------- Variant A ----------
+function variantA() {
+  app.innerHTML = "";
+  const marks = [], bonus = [];
+  guideBox(app);
+  el("div", { class: "tier", text: "Tonight's constellation" }, app);
+  const flow = el("div", {}, app);
+  playTiers(D.A, flow, marks, [], () => {
+    bonusSection(flow, bonus, () => {
+      const b = D.bonus.length ? " · " + bonus.map(x => x.ok ? "★" : "☆").join("") : "";
+      summary(flow, [`Tonight's Sky ${D.night}`, `${guideIcon()} ${D.guide.name} · ${tierGrid(marks)}${b} · ${D.band}`]);
+    });
+  });
+}
+
+// ---------- Variant C: Variant A's tiers, three constellations ----------
+function variantC() {
+  app.innerHTML = "";
+  const all = [], bonus = [], placed = [];
+  guideBox(app);
+  const flow = el("div", {}, app);
+  let i = 0;
+  const next = () => {
+    if (i >= D.B.length) return finish();
+    const c = D.B[i++], marks = [];
+    all.push(marks);
+    el("div", { class: "tier", text: `Constellation ${i} of ${D.B.length}` }, flow);
+    const part = el("div", {}, flow);
+    playTiers(c, part, marks, placed.slice(), () => {
+      placed.push(c);
+      el("button", { class: "primary", text: i < D.B.length ? "Next constellation" : "See tonight's sky", onclick: e => { e.target.remove(); next(); } }, part);
+    });
+  };
+  const finish = () => {
+    el("div", { class: "tier", text: "Tonight's sky" }, flow);
+    const svg = drawSky(flow);
+    for (const c of D.B) drawSkyAnswer(svg, c);
+    bonusSection(flow, bonus, () => {
+      const b = D.bonus.length ? " · " + bonus.map(x => x.ok ? "★" : "☆").join("") : "";
+      summary(flow, [`Tonight's Sky ${D.night}`, `${guideIcon()} ${D.guide.name} · ${all.map(tierGrid).join(" ")}${b} · ${D.band}`]);
+    });
+  };
+  next();
+}
+
+// ---------- Variant B ----------
+function variantB() {
+  app.innerHTML = "";
+  guideBox(app);
+  const rows = [], bonus = [];
+  let idx = 0;
+  const flow = el("div", {}, app);
+  next();
+
+  function next() {
+    if (idx >= D.B.length) return finish();
+    const c = D.B[idx++], n = idx;
+    el("div", { class: "tier", text: `Constellation ${n} of 3` }, flow);
+    const ctl = cardControls(flow, { style: "mixed", lines: false }, false);
+    const rerender = drawCard(flow, c, ctl);
+    ctl.onChange(rerender);
+    el("h2", { text: "Which constellation is this?" }, flow);
+    const chips = el("div", { class: "chips" }, flow);
+    const log = el("div", {}, flow);
+    let misses = 0, done = false;
+    const answer = D.up.find(u => u.id === c.id) || { name: c.name, alt: c.alt, az: c.az };
+    const names = D.up.map(u => u.name); if (!names.includes(c.name)) names.push(c.name);
+    for (const nm of names.sort()) el("button", { text: nm, onclick: e => {
+      if (done) return;
+      e.target.disabled = true;
+      if (nm === c.name) {
+        e.target.className = "ok"; done = true;
+        rows.push("🟥".repeat(misses) + "🟩");
+        el("div", { class: "msg ok", text: `Yes: ${c.name}, the ${c.figure.toLowerCase()}.` }, log);
+        return end();
+      }
+      e.target.className = "bad"; misses++;
+      if (misses === 1) {
+        ctl.setLines(true); rerender();
+        el("div", { class: "msg bad", text: `Not ${nm}. Lines added. ${direction(nm, answer)}` }, log);
+      } else if (misses === 2) el("div", { class: "msg bad", text: `Not ${nm}. ${c.hints.brightest}` }, log);
+      else if (misses === 3) el("div", { class: "msg bad", text: `Not ${nm}. ${c.hints.shape}` }, log);
+      else {
+        done = true; rows.push("🟥🟥🟥🟥");
+        chips.querySelectorAll("button").forEach(x => { if (x.textContent === c.name) x.className = "ok"; });
+        el("div", { class: "msg", text: `It's ${c.name}, the ${c.figure.toLowerCase()}.` }, log);
+        end();
+      }
+    } }, chips);
+    function end() { chips.querySelectorAll("button").forEach(x => x.disabled = true); el("button", { class: "primary", text: idx < D.B.length ? "Next constellation" : "See tonight's sky", onclick: e => { e.target.remove(); next(); } }, flow); }
+  }
+
+  function direction(guessName, ans) {
+    const g = D.up.find(u => u.name === guessName);
+    if (!g) return "";
+    const r = Math.PI / 180;
+    const sep = Math.acos(Math.min(1, Math.sin(g.alt * r) * Math.sin(ans.alt * r) + Math.cos(g.alt * r) * Math.cos(ans.alt * r) * Math.cos((ans.az - g.az) * r))) / r;
+    let daz = ((ans.az - g.az + 540) % 360) - 180;
+    const ang = Math.atan2(ans.alt - g.alt, daz * Math.cos(((g.alt + ans.alt) / 2) * r));
+    const k = Math.round(((ang / r) + 360) % 360 / 45) % 8;
+    return `${guessName} is ${Math.round(sep)}° from the answer; look ${ARROWS[k]} of it.`;
+  }
+
+  function finish() {
+    el("div", { class: "tier", text: "Tonight's sky" }, flow);
+    const svg = drawSky(flow);
+    for (const c of D.B) drawSkyAnswer(svg, c);
+    bonusSection(flow, bonus, () => {
+      const b = D.bonus.length ? " · " + bonus.map(x => x.ok ? "★" : "☆").join("") : "";
+      summary(flow, [`Tonight's Sky ${D.night}`, `${rows.join(" · ")}${b} · ${D.band}`]);
+    });
+  }
+}
+
+const tabs = { tabA: variantA, tabB: variantB, tabC: variantC };
+for (const [id, fn] of Object.entries(tabs)) document.getElementById(id).onclick = () => {
+  for (const other of Object.keys(tabs)) document.getElementById(other).className = other === id ? "on" : "";
+  fn();
+};
+variantA();
+</script>
+</body>
+</html>

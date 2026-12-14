@@ -31,6 +31,23 @@ Run:
 - `PICKS`: constellations per night (default `3`).
 - `FIGURE_MODE`: `1` counts a constellation as near the guide by its stick figure, `0` by its area (default `1`).
 
+## Playtest mockup
+
+`research/playtest/build.py` computes one night's puzzle and writes a self-contained HTML file with three variants: A, one constellation in three tiers (type, name, location); B, three constellations guessed by name with a hint ladder; C, three constellations in three tiers each. It uses the spike's data and Python setup above.
+
+```sh
+.venv/bin/python research/playtest/build.py
+open research/playtest/playtest-2026-12-13.html
+```
+
+With no arguments it builds central California (36.75°N, 119.77°W) for 9pm PST on 2026-12-13. For another night or place, pass latitude, longitude, date, UTC offset in hours, and a place name:
+
+```sh
+.venv/bin/python research/playtest/build.py 51.5 -0.13 2026-12-20 0 London
+```
+
+The page is plain HTML, SVG, and JavaScript with the night's data inlined; no server is needed.
+
 ## Project docs
 
 - [roadmap.md](roadmap.md): progress, next steps, ideas

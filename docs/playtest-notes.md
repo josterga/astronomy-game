@@ -1,0 +1,38 @@
+# Playtest notes
+
+Findings from playing the mockup in [`research/playtest/`](../research/playtest/). Each entry gives the night and place played.
+
+## 2026-12-13, central California (36.75°N), guide Saturn
+
+Variant A: Pegasus. Variant B: Aries, Pisces, Cetus. No bonus (Moon set; Jupiter and Mars rise after 9pm).
+
+### Tier 3 (location) needs the whole sky, to scale
+
+- **Window too small.** The first build showed a 150° window around the guide.
+- **Outline didn't fit.** The drag outline came from the card drawing, which is centered on the constellation. Against the window centered on the guide, Pegasus came out 11–15% too small and rotated 29°. It couldn't be lined up with its real stars.
+- **Rule:** tier 3 shows everything visible, the whole sky above the horizon. The drag outline is the constellation exactly as drawn at its real spot in that same view, so its size and rotation fit the real stars in one place only.
+- **Built:** a full-sky dome, the sky as seen lying on your back. The zenith is in the middle and the horizon on the rim, with the guide's direction at the bottom. The outline comes from the dome's own drawing of the answer. Scoring converts the drop point back to a position on the sky and measures the true angle to the answer's center (12° counts as correct).
+
+### Variant B is very challenging
+
+- **What happened:** three constellations each started from star dots alone, with 18 name choices and no narrowing step.
+- **Likely causes:**
+  - Tonight's three are all faint, spread-out patterns. Pisces is among the hardest in the sky.
+  - Dots without lines rarely suggest a name to a beginner.
+  - Nothing narrows 18 choices before the hint ladder starts.
+- **Variant C** was added in response: Variant A's three tiers applied to the same three constellations, with earlier answers left on the sky as landmarks.
+- **If B is kept for further testing,** levers to try:
+  - lines on from the start;
+  - fewer choices;
+  - favoring rank-1 constellations;
+  - a type step first, which turns it into Variant A three times over.
+
+### Variant C is the favorite so far
+
+- Of the three, Variant C (three constellations, three tiers each) plays best.
+
+### The sky view needs to be very clean
+
+- **A clean sky view.** The location tier works only if the sky is easy to read: minimal clutter, so the real star patterns stand out.
+- **Stars on the drag outline.** The outline should carry its own stars, not just its lines, so the player can line it up dot for dot with the real stars.
+

@@ -16,9 +16,10 @@ Each night's puzzle starts from **tonight's guide**: one bright body the player 
 |---|---|---|
 | 1. Type | Is it an animal, a person, a creature, or an object? | Pick one of 4 chips |
 | 2. Name | Which constellation is it? | Pick from name chips of that type only (about 4–16) |
-| 3. Location | Where does it sit around tonight's guide? | Drag it onto the sky view around the guide |
+| 3. Location | Where does it sit around tonight's guide? | Drag its outline onto the whole visible sky, where it fits its real stars |
 
 - **Lines on by default**, with a toggle to hide them. Card stars follow the progression below (own stars, then mixed, then full field).
+- **Location tier:** the sky view shows everything above the horizon, to scale, with the guide marked. The drag outline is the constellation exactly as drawn at its real spot in that view (same size and rotation), so it fits the real stars in one place only.
 - **Each tier ends with its answer shown**, so a miss on tier 1 still leads into tier 2 with the right type.
 - **Type labels** are curated in [constellation-types.md](constellation-types.md).
 - **Hints** available alongside the tiers: the brightest star's name, the number of stick-figure stars ("5 stars in a W"), whether it's in the zodiac, and a one-line myth or shape hint.
@@ -41,9 +42,13 @@ Each night's puzzle starts from **tonight's guide**: one bright body the player 
 
 Tested in [engine-spike.md](engine-spike.md): every night of 2027–2029 has a puzzle in every latitude band. With one constellation per night, a typical week shows 6–7 different constellations, and the same one recurs within a week on 23–29% of nights. Background in [moon-anchor.md](moon-anchor.md).
 
-## Variant B (to test): three constellations per night
+## Variant C (to test): three constellations, three tiers each
 
-A competing loop to playtest against the one above. Same guide and selection rules, but three constellations from around the guide, each as its own card with 4 guesses and a hint ladder:
+The main loop's three tiers (type, name, location) applied to three constellations from around the guide, one after another. On the location tier, constellations already placed stay on the sky as landmarks. Share grid: one set of tier marks per constellation, e.g. `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥 · 35°N`.
+
+## Variant B (to test): three constellations per night, name only
+
+A competing loop to playtest against the main one. Same guide and selection rules, but three constellations from around the guide, each as its own card with 4 guesses and a hint ladder:
 
 1. **Start:** star dots only, sized by brightness.
 2. **Miss 1:** lines drawn, plus direction feedback ("Your guess, Leo, is 60° west ↙ of the answer").
