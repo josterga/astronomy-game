@@ -7,7 +7,8 @@ A nightly star hop: a daily browser game that teaches beginners to recognize the
 The game is a Vite + TypeScript web app, mobile-first, in `src/`:
 
 - `src/engine/`: night date, guide, picks, and sky geometry; no DOM.
-- `src/data/`: loads the compact sky assets; no DOM.
+- `src/data/`: loads the compact sky assets, facts, and time-zone cities; no DOM.
+- `src/game/`: tonight's puzzle for a place, location scoring, share text, and what's saved on the device; no DOM.
 - `src/ui/`: everything drawn on screen.
 - `scripts/`: build-time data conversion, run by Node.
 
@@ -25,6 +26,26 @@ npm run preview    # serve dist/ locally
 
 The build uses relative asset paths, so `dist/` works from any folder on a static host.
 
+### How the app plays
+
+1. **Setup** (first visit, or "Change" in the header): the browser's location, or the nearest time-zone city picked from a list, preset from the browser's time zone. The puzzle uses the latitude rounded to a 5° band; the place name shown and shared is the nearest time-zone city.
+2. **Night:** tonight's guide, a progress row, and three cards. Each card asks the type, then the name, flips to its facts, then asks the player to tap where the constellation sits on the sky around the guide. A placement counts if it's within half the figure's radius of its center, kept between 4° and 12° (`src/engine/figure.ts`).
+3. **Score card:** the score out of 9, the streak, when the next puzzle starts (local sunrise), tonight's sky with all three constellations, and Share (text, the phone's share menu, Copy).
+
+The design direction (palette, dark only, scoring, share marks) is in `docs/design-direction.md`.
+
+### Saved on the device
+
+`localStorage`, nothing sent anywhere:
+
+| Key | Holds |
+|---|---|
+| `noctle.location` | latitude, longitude, source (`gps` or `zone`), and the place name |
+| `noctle.progress` | tonight's date, band, and the answers given on each card, saved after every answer; reopening resumes there, and a finished night reopens on its score card |
+| `noctle.streak` | the last finished night and the count; a missed night resets it |
+
+Clearing site data resets all three.
+
 ### Sky assets
 
 `scripts/build-data.ts` reads the d3-celestial copy and `IAU-CSN.txt` in `research/engine-spike/data/` and the type table in `docs/constellation-types.md`, and writes `src/data/generated/sky.json` (gitignored, about 116 KB, 50 KB gzipped):
@@ -35,6 +56,8 @@ The build uses relative asset paths, so `dist/` works from any folder on a stati
 - the pool (d3-celestial ranks 1 and 2, 46 constellations) with each one's type, figure, difficulty, and brightest star.
 
 The script stops with an error if a pool constellation has no row in the type table, or a row names a constellation outside the pool. It lists stick-figure vertices with no catalogue star within 0.05°.
+
+It also writes `src/data/generated/places.json`: the 418 time-zone cities in tzdb's `zone.tab` (public domain, copied from `/usr/share/zoneinfo/zone.tab` into `research/engine-spike/data/`), each with its zone ID, city name, country, and coordinates.
 
 The same script checks the written card-back facts in `content/facts.yaml` against the style guide in `docs/fact-cards.md` (length, reading grade, color words, a source, verified status, and a checked date on every line) and writes `src/data/generated/facts.json`. It stops with every problem listed if a line breaks a rule. `research/playtest/build.py` uses these facts in place of the drafts when the file exists, so run `npm run data` before building a demo.
 
@@ -138,3 +161,5 @@ The page is plain HTML, SVG, and JavaScript with the night's data inlined; no se
 - Star patterns: [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD license)
 - Star names: [IAU Catalog of Star Names](https://www.iau.org/public/themes/naming_stars/), IAU Working Group on Star Names (CC BY)
 - Sky positions, Moon, and planets: [astronomy-engine](https://github.com/cosinekitty/astronomy)
+- Time-zone cities: [tzdb](https://www.iana.org/time-zones) `zone.tab` (public domain)
+- Constellation facts: written in our own words and checked against Ian Ridpath's [Star Tales](http://www.ianridpath.com/startales/contents.html)

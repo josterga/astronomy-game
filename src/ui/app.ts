@@ -122,13 +122,11 @@ function renderNight(root: HTMLElement, store: Store, loc: SavedLocation, t: Ton
     progress.sections[t.cards.length] = sc;
     const right = marks.flat().filter(Boolean).length;
     progress.set(t.cards.length, "done", `<span class="big">🏁</span>${right}/${marks.flat().length}`);
-    if (finishedBefore) sc.scrollIntoView({ block: "start" });
-    else showStep(main, sc);
+    showStep(main, sc, null, finishedBefore);
   }
 
   next();
-  if (resuming && !finishedBefore) {
-    const last = progress.sections.at(-1);
-    setTimeout(() => last?.scrollIntoView({ block: "start" }), 0);
-  }
+  // Resuming mid-night: open on the card in play.
+  const last = progress.sections.at(-1);
+  if (resuming && !finishedBefore && last) showStep(main, last, null, true);
 }

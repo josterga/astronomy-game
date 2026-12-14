@@ -34,12 +34,13 @@ export function unfill(scroller: HTMLElement): void {
  * One question at a time: the newest step fills the space it scrolls into, so it sits at the top
  * (just under the pinned card, if any) with the previous step scrolled out of view.
  */
-export function showStep(scroller: HTMLElement, node: HTMLElement, cover: HTMLElement | null = null): void {
+export function showStep(scroller: HTMLElement, node: HTMLElement, cover: HTMLElement | null = null, instant = false): void {
   unfill(scroller);
   const covered = cover ? cover.offsetHeight : 0;
   node.style.minHeight = `${scroller.clientHeight - covered}px`;
   node.setAttribute("data-fill", "");
-  setTimeout(() => scroller.scrollTo({ top: node.offsetTop - covered, behavior: "smooth" }), 60);
+  if (instant) scroller.scrollTo({ top: node.offsetTop - covered });
+  else setTimeout(() => scroller.scrollTo({ top: node.offsetTop - covered, behavior: "smooth" }), 60);
 }
 
 /** Play one card: type → name → flip to facts → location. */
@@ -150,13 +151,10 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
     if (ctx.saved.drop) {
       moveTo(ctx.saved.drop);
       lockIn();
-      replaying = false;
-    } else {
-      replaying = false;
-      step(below);
-    }
+    } else step(below);
   }
 
+  // Replay saved answers without animation or scrolling, then play on live.
   if (ctx.saved.type) chooseType(ctx.saved.type);
-  if (!ctx.saved.drop) replaying = false;
+  replaying = false;
 }

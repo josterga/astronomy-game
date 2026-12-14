@@ -1,5 +1,7 @@
 # Plan: app UI (branch `feat/app-ui`)
 
+Status 2026-12-14: built. Steps 1–4 below are done; see "Result" at the end.
+
 Build the v1 game in the app (`src/`) from the Variant C demo (`research/playtest/template-c.html`), in the decided direction ([design-direction.md](../design-direction.md)). The demo is the reference for behavior; the app computes everything at play time from the engine instead of baking one night into the page.
 
 ## Scope
@@ -52,3 +54,11 @@ Styles in `src/style.css` use the Observatory tokens from the design doc.
 2. UI modules, app wiring, styles.
 3. Check: tests, typecheck, and a headless run through one night to the score card.
 4. Docs: README runbook (what the app does, storage keys), roadmap.
+
+## Result
+
+- Logic modules and tests as planned (`src/engine/figure.ts`, `src/game/`), plus `src/game/locate.ts`: a drop on the dome back to altitude and azimuth, and its miss in degrees.
+- The UI modules as planned; the score card module is `src/ui/scorecard.ts`.
+- Checked in headless Chrome on a 390 × 844 phone viewport against the built app (`dist/`, opened as a file with `--allow-file-access-from-files`, driven over the DevTools pipe): setup, a full night of three cards, a reload mid-card, the score card, the share text, and reopening a finished night. A drop on a figure's own center scores "Yes, 0°". No page errors.
+- Bugs found that way and fixed: on resume, replaying a finished card ended replay mode too early, so the restored page scrolled back to card 1 and a finished night didn't reopen on its score card.
+- The night's guide in the share text is ✦ for a star (⭐ is a right answer).
