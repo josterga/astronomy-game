@@ -49,6 +49,7 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Rename card steps or difficulty levels**: both were called "tiers" (type → name → location steps on a card, and constellation difficulty). Status: idea
 - **Push reminders**: Status: idea, after v1
 - **Friends or leaderboards**: Status: idea, after v1
+- **Bonus cards** (Moon and planet questions after the three cards, ★ in the share grid): Status: idea, set aside from the core loop 2026-12-14: felt unrelated to the cards and inferable (`docs/bonus-cards.md`)
 - **More than 2 bonus types**: Status: idea, after v1
 - **Light backend**: anonymous puzzle records, success measures, speed ranking. Status: planned for launch 2 (`docs/launch-plan.md`)
 - **Accounts**: Status: dropped for v1
@@ -56,6 +57,7 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Deep-sky objects**: Status: dropped for v1
 
 ## Done
+- 2026-12-14 Bonus cards moved out of the core loop and the demo into an idea (`docs/bonus-cards.md`)
 - 2026-12-14 Variant C demo: progress row as navigation (Score slot, highlights the section on screen), score card, auto-scroll to the next question, card pinned during type and name; Isolate hint dropped
 - 2026-12-14 Variant C demo updated (`research/playtest/demo-c-2026-12-14.html`): Noctle name, full star field with lines on, free Isolate constellation hint, magnitude 2.0 guides and 15° floor
 - 2026-12-14 Renamed the project to Noctle in the README and docs

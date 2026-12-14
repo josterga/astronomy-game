@@ -66,3 +66,7 @@ Variant C demo (`demo-c-2026-12-14.html`): Aries, Pegasus, Aquarius, with a Moon
 - **Pause on the flipped card:** the card back should be seen before the drag; a "Find it in tonight's sky" button starts the location tier.
 - **Built** in `demo-c-2026-12-14.html`, checked at phone width (390×844) in headless Chrome.
 - **Open:** whether to keep the "Lines" toggle at all.
+
+### Bonus question
+
+- **Finding:** the Moon bonus felt unrelated to the three cards, and its answer could be inferred. Set aside as an idea (`bonus-cards.md`); the demo goes straight from the third card to the score card.

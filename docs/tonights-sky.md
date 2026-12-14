@@ -26,20 +26,10 @@ Each night's puzzle starts from **tonight's guide**: one bright body the player 
 - **Card flip:** once type and name are answered, right or wrong, the card flips. The back shows the figure drawn around its stars, the name and meaning, and facts: the brightest star and where it is tonight, the number of stars, and whether it's in the zodiac.
 - **Location tier:** the sky view is zoomed to the sky around the guide (everything within 40°, widened if a constellation reaches farther), to scale, with the guide marked. It draws only stars that belong to a constellation stick figure, so it stays clean. The drag outline is the constellation exactly as drawn at its real spot in that view (same size and rotation), with its stars circled, so it fits the real stars in one place only. Constellations already placed tonight stay on the sky as landmarks.
 - **Each tier ends with its answer shown**, so a miss on tier 1 still leads into tier 2 with the right type. No hints.
-- **After the third card:** bonus cards, then the **score card**: tiers correct and bonus stars, tonight's sky with all three constellations in place, the three cards (tap one to return to it), and the share grid.
+- **After the third card:** the **score card**: tiers correct, tonight's sky with all three constellations in place, the three cards (tap one to return to it), and the share grid.
 - **Type labels** are curated in [constellation-types.md](constellation-types.md).
 
-Share grid: the guide, then one set of tier marks per constellation, plus bonuses: `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥 · 35°N`.
-
-### Bonus cards
-
-| Card | Clue | Guesses |
-|---|---|---|
-| ★ Moon (when it isn't the guide) | "Which constellation is the Moon in?" (3 choices) | 1 |
-| ★ Planet | "A bright 'star' in Taurus that isn't on charts. Which planet?" | 1 |
-
-- Bonus cards appear only when another Moon or planet is up within 45° of the guide. Their absence is the lesson ("The Moon rises at 1am tonight").
-- Bonus cards can't be failed. A miss leaves the ★ empty, so there's no penalty for not knowing.
+Share grid: the guide, then one set of tier marks per constellation: `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥 · 35°N`.
 
 ### Puzzle selection
 
@@ -60,11 +50,11 @@ Played in the mockup ([playtest-notes.md](playtest-notes.md)); the core loop abo
 
 | Principle | Mechanic |
 |---|---|
-| Goal-oriented | Nightly: three constellation cards, three tiers each, plus bonuses. Seasonal: fill your sky atlas. |
+| Goal-oriented | Nightly: three constellation cards, three tiers each. Seasonal: fill your sky atlas. |
 | Progress over time and intensification | Cards show the full star field from the start, with lines on. Hard mode removes line drawings. |
 | Feedback | Every tier ends with its answer shown, and the location tier places the constellation on the real sky around the guide, which teaches the map. The post-game sky shows all three in place. |
-| Social | Same puzzle for everyone in a latitude band. Share grid, one mark per tier per constellation plus bonuses: `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥 · 35°N` |
-| Loop of incompleteness | (a) Atlas: "17/23 found, 3 still in tonight's sky". (b) Seasonal: "Leo arrives in your evening sky in about 3 weeks". (c) Bonus ★ slots stay empty until the Moon or a planet comes back. |
+| Social | Same puzzle for everyone in a latitude band. Share grid, one mark per tier per constellation: `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥 · 35°N` |
+| Loop of incompleteness | (a) Atlas: "17/23 found, 3 still in tonight's sky". (b) Seasonal: "Leo arrives in your evening sky in about 3 weeks". |
 
 ## Progression
 
@@ -92,7 +82,6 @@ All open-source.
 - **Bright summer evenings at high latitude:** use "1 hour after dark" instead of a fixed 9pm.
 - **Southern hemisphere:** needs its own easy tier (Crux, Scorpius, Carina).
 - **No Moon or planet up:** a bright star is the guide.
-- **No planet up for weeks:** the bonus slot shows "next appearance" instead.
 
 ## MVP scope (v1)
 
@@ -100,12 +89,11 @@ All open-source.
 - Tonight's guide plus three constellation cards, each in three tiers (type, name, location), with a lines toggle, a flip to facts, and a progress row.
 - Clean, zoomed sky view for the location tier, with a to-scale drag outline.
 - Mobile-first layout and touch dragging.
-- Moon and planet bonus cards.
 - Post-game sky with all three constellations.
 - Share text with a copy button.
 - Atlas and streak, stored on the device.
 
-Not in v1: hard mode, push reminders, friends or leaderboards, more than 2 bonus types.
+Not in v1: hard mode, push reminders, friends or leaderboards, bonus cards ([bonus-cards.md](bonus-cards.md)).
 
 ## Success measures
 

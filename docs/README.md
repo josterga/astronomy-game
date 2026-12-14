@@ -12,5 +12,6 @@ Plans, designs, proposals, and decisions. One file per topic; branch plans live 
 | [competitors.md](competitors.md) | Similar astronomy and daily-guessing games, and where Noctle differs | research, 2026-12-13 |
 | [engine-spike.md](engine-spike.md) | Proof that the sky data supports varied daily puzzles and accurate constellation drawings | done, 2026-12-13 |
 | [constellation-pool.md](constellation-pool.md) | Picks per constellation per latitude band; guide star limit, altitude floor, and difficulty tiers | decided, 2026-12-14 |
+| [bonus-cards.md](bonus-cards.md) | Moon and planet bonus cards, set aside from the core loop | idea, 2026-12-14 |
 | [playtest-notes.md](playtest-notes.md) | Findings from playing the mockup, by night and place | ongoing |
 | [moon-anchor.md](moon-anchor.md) | Celestial-body guide model and the 2027 anchor study | adopted |

@@ -1,6 +1,6 @@
 # Noctle
 
-A nightly star hop: a daily browser game that teaches beginners to recognize the constellations above them tonight. Each night starts from tonight's guide, the Moon, a planet, or a bright star in the real 9pm sky at the player's location, with three constellation cards from the sky around it, each identified by type, name, and location, and bonus cards for any Moon or planet nearby. Everything runs on the device: no accounts, no backend.
+A nightly star hop: a daily browser game that teaches beginners to recognize the constellations above them tonight. Each night starts from tonight's guide, the Moon, a planet, or a bright star in the real 9pm sky at the player's location, with three constellation cards from the sky around it, each identified by type, name, and location. Everything runs on the device: no accounts, no backend.
 
 ## Research spike
 

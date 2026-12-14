@@ -26,10 +26,10 @@ Game design is in [tonights-sky.md](tonights-sky.md). Each item below is marked 
 
 | Module | Job | Touches the DOM? |
 |---|---|---|
-| `engine/` | Night date (sunset to sunrise), guide choice, picking three constellations, bonus bodies, sky geometry (altitude/azimuth, sky-view projection, card projection) | No |
+| `engine/` | Night date (sunset to sunrise), guide choice, picking three constellations, sky geometry (altitude/azimuth, sky-view projection, card projection) | No |
 | `data/` | Loads the compact star and constellation assets | No |
 | `store/` | Atlas, streak, and history behind one interface; browser storage in launch 1, backend sync added in launch 2 | No |
-| `ui/` | Progress row, cards and flip, tiers, sky view and drag, bonus, share | Yes |
+| `ui/` | Progress row, cards and flip, tiers, sky view and drag, share | Yes |
 | `scripts/` | Build-time data conversion from d3-celestial | No |
 
 ### Same puzzle for everyone, without a server
@@ -41,7 +41,6 @@ Everyone in a latitude band gets the same guide and the same three constellation
 **Scope:** the MVP in [tonights-sky.md](tonights-sky.md):
 - location setup;
 - tonight's guide and three constellation cards;
-- bonus cards;
 - the post-game sky;
 - share text;
 - atlas and streak in browser storage.

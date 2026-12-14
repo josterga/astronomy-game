@@ -247,32 +247,7 @@ function play(c, parent, marks, placed, done) {
   }
 }
 
-// ---------- bonus and share ----------
-function bonusStep(parent, results, done) {
-  el("div", { class: "step", text: "Bonus" }, parent);
-  if (!D.bonus.length) {
-    const lines = D.absent.map(a => a.low ? `${a.name} is too low, ${a.low}` : `${a.name}${a.rises ? " rises at " + a.rises : " doesn't rise tonight"}`);
-    el("div", { class: "msg", html: `No bonus tonight: no Moon or planet near ${D.guide.name}.<br>${lines.join(" · ")}` }, parent);
-    return done();
-  }
-  let i = 0;
-  const next = () => {
-    if (i >= D.bonus.length) return done();
-    const b = D.bonus[i++];
-    el("h2", { text: b.question }, parent);
-    const chips = el("div", { class: "chips" }, parent);
-    reveal(chips);
-    for (const ch of b.choices) el("button", { text: ch, onclick: e => {
-      const ok = ch === b.answer; results.push(ok);
-      chips.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === b.answer) x.className = "ok"; });
-      if (!ok) e.target.className = "bad";
-      el("div", { class: "msg " + (ok ? "ok" : ""), text: ok ? "★ Got it." : `It's ${b.answer}. No penalty.` }, parent);
-      next();
-    } }, chips);
-  };
-  next();
-}
-
+// ---------- share ----------
 function share(parent, text) {
   el("div", { class: "step", text: "Share" }, parent);
   el("div", { class: "share", text }, parent);
@@ -280,7 +255,7 @@ function share(parent, text) {
 }
 
 // ---------- the night ----------
-const all = [], bonus = [], placed = [], sections = [];
+const all = [], placed = [], sections = [];
 const N = D.B.length;
 const progress = el("nav", { class: "progress" }, app);
 const slots = [...D.B.map((c, k) => `${k + 1}`), "Score"].map((label, k) =>
@@ -306,7 +281,7 @@ const marksText = m => m.map(x => x ? "🟩" : "🟥").join("");
 el("div", { class: "guide", html: `Tonight's guide: <b>${D.guide.name}</b>, ${D.guide.where} at 9pm. Three constellations around it.` }, app);
 let i = 0;
 function next() {
-  if (i >= N) return finish();
+  if (i >= N) return scoreCard();
   const k = i, c = D.B[i++], marks = [];
   all.push(marks);
   if (i > 1) el("hr", { class: "divider" }, app);
@@ -317,26 +292,19 @@ function next() {
   play(c, part, marks, placed.slice(), () => {
     placed.push(c);
     setSlot(k, "done", `<span class="big">${ART[c.id] || ART_BY_TYPE[c.type]}</span>${c.name}<br>${marksText(marks)}`);
-    const btn = el("button", { class: "primary", text: i < N ? "Next constellation" : "Bonus and score", style: "margin-top:8px", onclick: e => { e.target.remove(); next(); } }, part);
+    const btn = el("button", { class: "primary", text: i < N ? "Next constellation" : "See your score", style: "margin-top:8px", onclick: e => { e.target.remove(); next(); } }, part);
     reveal(btn);
   });
-}
-function finish() {
-  el("hr", { class: "divider" }, app);
-  const part = el("section", { class: "part" }, app);
-  reveal(part, "start");
-  bonusStep(part, bonus, scoreCard);
 }
 // Final card: the score, tonight's sky with all three in place, and the three cards.
 function scoreCard() {
   const right = all.flat().filter(Boolean).length, total = all.flat().length;
-  const stars = D.bonus.length ? " · " + bonus.map(x => x ? "★" : "☆").join("") : "";
   el("hr", { class: "divider" }, app);
   const sc = el("section", { class: "part" }, app);
   sections[N] = sc;
-  setSlot(N, "done", `<span class="big">🏁</span>${right}/${total}${stars}`);
+  setSlot(N, "done", `<span class="big">🏁</span>${right}/${total}`);
   el("div", { class: "step", text: "Tonight's score" }, sc);
-  el("div", { class: "score-total", text: `${right} of ${total}${stars}` }, sc);
+  el("div", { class: "score-total", text: `${right} of ${total}` }, sc);
   el("div", { class: "note", text: `Noctle · ${D.night} · ${D.band} · guide ${D.guide.name}` }, sc);
   const svg = drawSky(sc);
   for (const c of D.B) { drawShape(svg, c, "#5b8cff", svg.unit, true); labelShape(svg, c, "#5b8cff"); }
@@ -348,7 +316,7 @@ function scoreCard() {
     el("div", { text: marksText(all[k]) }, m);
   });
   const icon = D.guide.name === "Moon" ? "🌙" : D.guide.kind === "body" ? "🪐" : "⭐";
-  share(sc, `Noctle ${D.night}\n${icon} ${D.guide.name} · ${all.map(marksText).join(" ")}${stars} · ${D.band}`);
+  share(sc, `Noctle ${D.night}\n${icon} ${D.guide.name} · ${all.map(marksText).join(" ")} · ${D.band}`);
   reveal(sc, "start");
 }
 next();
