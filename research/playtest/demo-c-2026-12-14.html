@@ -30,10 +30,21 @@
   .msg { background:var(--panel); border-left:3px solid var(--line); padding:8px 12px; margin:8px 0; border-radius:4px; }
   .msg.ok { border-color:var(--ok); } .msg.bad { border-color:var(--bad); }
   .note { color:var(--dim); font-size:13px; }
-  .share { white-space:pre; font-size:20px; background:var(--panel); padding:12px; border-radius:10px; }
+  .share { white-space:pre-wrap; font-size:18px; background:var(--panel); padding:12px; border-radius:10px; }
   .divider { border:0; border-top:1px solid #161d30; margin:24px 0 0; }
   .progress { position:sticky; top:0; z-index:5; display:flex; gap:8px; padding:10px 0; background:var(--bg); }
-  .slot { flex:1; border:1px solid #1d263d; border-radius:10px; padding:8px 6px; text-align:center; font-size:13px; color:var(--dim); background:#0a0f1c; transition:all .3s; }
+  .slot { flex:1; min-width:0; overflow-wrap:anywhere; border:1px solid #1d263d; border-radius:10px; padding:8px 6px; text-align:center; font-size:13px; color:var(--dim); background:#0a0f1c; transition:all .3s; }
+  .slot:not(:disabled) { cursor:pointer; }
+  .slot.active { background:#16213d; border-color:var(--line); box-shadow:0 0 0 1px var(--line) inset; }
+  .part { scroll-margin-top:84px; }
+  /* Questions 1-2 scroll under the card, which stays pinned below the progress row. */
+  .pin { position:sticky; top:78px; z-index:4; background:var(--bg); padding-bottom:6px; }
+  .pin .flip { margin-top:0; width:min(360px, 34vh); }
+  .back svg.card { width:64%; }
+  .minis { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:10px 0; }
+  .mini { border-radius:12px; padding:6px; text-align:center; font-size:13px; }
+  .mini svg.card { max-width:none; margin:0 0 4px; border:0; }
+  .score-total { font-size:28px; margin:4px 0; }
   .slot .big { font-size:20px; line-height:1.2; display:block; }
   .slot.locked { opacity:.35; }
   .slot.current { border-color:var(--line); color:var(--text); opacity:1; }
@@ -46,7 +57,7 @@
   .face svg.card { margin:0 auto; border:0; }
   .back h3 { margin:6px 0 2px; font-size:18px; }
   .back .figure { color:var(--gold); font-size:14px; margin-bottom:6px; }
-  .back ul { margin:6px 0 0; padding-left:18px; font-size:14px; }
+  .back ul { margin:6px 0 0; padding-left:18px; font-size:13px; }
   .back .art-note { color:var(--dim); font-size:11px; text-align:center; }
 </style>
 </head>
@@ -79,6 +90,8 @@ function el(tag, attrs = {}, parent) {
 const starR = (mag, unit) => Math.max(unit * 0.22, unit * 0.3 * Math.pow(Math.max(5.6 - mag, 0.3), 1.25));
 const article = t => (t === "Object" || t === "Animal" ? "an " : "a ") + t.toLowerCase();
 const poly = seg => seg.map(p => p.join(",")).join(" ");
+// Bring the next thing to click into view: "end" for chips and buttons, "start" for a new section.
+const reveal = (node, block = "end") => setTimeout(() => node.scrollIntoView({ behavior: "smooth", block }), 60);
 
 // ---------- card ----------
 const ART = { Ari:"🐏", Tau:"🐂", Psc:"🐟", PsA:"🐟", Cet:"🐋", Leo:"🦁", Cnc:"🦀", Sco:"🦂", Cyg:"🦢", Aql:"🦅", Pav:"🦚",
@@ -93,12 +106,11 @@ function figureSvg(parent, c, opts) {
   if (opts.art) el("text", { x: x0 + w / 2, y: y0 + w * 0.62, "font-size": w * 0.55, "text-anchor": "middle", opacity: 0.14, text: ART[c.id] || ART_BY_TYPE[c.type] }, svg);
   const lines = el("g", { stroke: opts.lineColor, "stroke-width": unit * opts.lineWidth, fill: "none", opacity: 0.9, "stroke-linecap": "round" }, svg);
   for (const seg of c.lines) el("polyline", { points: poly(seg) }, lines);
-  const field = el("g", {}, svg);
   for (const [x, y, mag, own] of c.stars) {
     if (!own && opts.ownOnly) continue;
-    el("circle", { cx: x, cy: y, r: starR(mag, unit), fill: "#fff", opacity: own ? 1 : 0.55 }, own ? svg : field);
+    el("circle", { cx: x, cy: y, r: starR(mag, unit), fill: "#fff", opacity: own ? 1 : 0.55 }, svg);
   }
-  return { lines, field };
+  return lines;
 }
 
 // Front: the puzzle. Back: the identified constellation with its figure and facts.
@@ -106,7 +118,7 @@ function drawCard(parent, c) {
   const flip = el("div", { class: "flip" }, parent);
   const inner = el("div", { class: "inner" }, flip);
   const front = el("div", { class: "face front" }, inner);
-  const { lines, field } = figureSvg(front, c, { lineColor: "#5b8cff", lineWidth: 0.45 });
+  const lines = figureSvg(front, c, { lineColor: "#5b8cff", lineWidth: 0.45 });
   const box = el("div", { class: "controls" }, front);
   const lab = el("label", {}, box);
   const cb = el("input", { type: "checkbox" }, lab);
@@ -121,7 +133,7 @@ function drawCard(parent, c) {
   el("div", { class: "figure", text: `The ${c.figure.toLowerCase()} · ${c.type}` }, back);
   const ul = el("ul", {}, back);
   for (const f of [c.hints.brightest, c.hints.count, c.hints.zodiac]) el("li", { text: f }, ul);
-  return { flip: () => flip.classList.add("flipped"), isolate: () => { field.style.display = "none"; } };
+  return { flip: () => flip.classList.add("flipped") };
 }
 
 // ---------- sky dome ----------
@@ -165,24 +177,21 @@ function skySep([a1, z1], [a2, z2]) {
 
 // ---------- one constellation, three tiers ----------
 function play(c, parent, marks, placed, done) {
-  const card = drawCard(parent, c);
-  const flow = el("div", {}, parent);
+  const stage = el("div", { class: "stage" }, parent);
+  const card = drawCard(el("div", { class: "pin" }, stage), c);
+  const flow = el("div", {}, stage);
+  const below = el("div", {}, parent);
 
   el("div", { class: "step", text: "1 · Type" }, flow);
   el("h2", { text: "Is it an animal, a person, a creature, or an object?" }, flow);
   const t1 = el("div", { class: "chips" }, flow);
-  const hint = el("button", { text: "💡 Isolate constellation", onclick: () => { card.isolate(); hint.disabled = true; hint.textContent = "Isolated: background stars hidden"; } });
   for (const t of TYPES) el("button", { text: t, onclick: e => {
     const ok = t === c.type; marks.push(ok);
-    hint.disabled = true;
     t1.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === c.type) x.className = "ok"; });
     if (!ok) e.target.className = "bad";
     el("div", { class: "msg " + (ok ? "ok" : "bad"), text: `${ok ? "Yes" : "Not quite"}: it's ${article(c.type)}.` }, flow);
     nameStep();
   } }, t1);
-  const hintRow = el("div", { class: "chips" }, flow);
-  hintRow.appendChild(hint);
-  el("div", { class: "note", text: "Free hint: hides the background stars for the rest of this card. It doesn't change your score." }, flow);
 
   function nameStep() {
     el("div", { class: "step", text: "2 · Name" }, flow);
@@ -190,6 +199,7 @@ function play(c, parent, marks, placed, done) {
     const opts = D.up.filter(u => u.type === c.type);
     if (!opts.some(u => u.name === c.name)) opts.push({ name: c.name, figure: c.figure });
     const t2 = el("div", { class: "chips" }, flow);
+    reveal(t2);
     for (const u of opts.sort((a, b) => a.name.localeCompare(b.name))) el("button", { text: `${u.name} (${u.figure.toLowerCase()})`, "data-name": u.name, onclick: e => {
       const ok = u.name === c.name; marks.push(ok);
       t2.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.dataset.name === c.name) x.className = "ok"; });
@@ -201,6 +211,7 @@ function play(c, parent, marks, placed, done) {
   }
 
   function locationStep() {
+    const flow = below;
     el("div", { class: "step", text: "3 · Location" }, flow);
     el("h2", { text: `Drag ${c.name} onto tonight's sky.` }, flow);
     el("div", { class: "note", text: `The sky around ${D.guide.name}, as if lying on your back with ${D.guide.name} toward your feet. Line up the circled stars with the real ones.` }, flow);
@@ -230,6 +241,7 @@ function play(c, parent, marks, placed, done) {
       el("div", { class: "msg " + (ok ? "ok" : "bad"), text: `${ok ? "Yes" : "Not quite"}: you were ${Math.round(dist)}° from its center. ${c.name} is ${c.where} tonight.` }, flow);
       done();
     } }, flow);
+    reveal(lock);
   }
 }
 
@@ -247,6 +259,7 @@ function bonusStep(parent, results, done) {
     const b = D.bonus[i++];
     el("h2", { text: b.question }, parent);
     const chips = el("div", { class: "chips" }, parent);
+    reveal(chips);
     for (const ch of b.choices) el("button", { text: ch, onclick: e => {
       const ok = ch === b.answer; results.push(ok);
       chips.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === b.answer) x.className = "ok"; });
@@ -265,42 +278,76 @@ function share(parent, text) {
 }
 
 // ---------- the night ----------
-const all = [], bonus = [], placed = [];
-const progress = el("div", { class: "progress" }, app);
-const slots = D.B.map((c, k) => el("div", { class: "slot locked", html: `<span class="big">?</span>Constellation ${k + 1}` }, progress));
-function setSlot(k, state, c, marks) {
+const all = [], bonus = [], placed = [], sections = [];
+const N = D.B.length;
+const progress = el("nav", { class: "progress" }, app);
+const slots = [...D.B.map((c, k) => `${k + 1}`), "Score"].map((label, k) =>
+  el("button", { class: "slot locked", disabled: "", html: `<span class="big">${k < N ? "?" : "🏁"}</span>${label}`,
+    onclick: () => sections[k] && sections[k].scrollIntoView({ behavior: "smooth", block: "start" }) }, progress));
+function setSlot(k, state, html) {
   const s = slots[k];
-  s.className = "slot " + state;
-  if (state === "current") s.innerHTML = `<span class="big">✦</span>Constellation ${k + 1}`;
-  if (state === "done") s.innerHTML = `<span class="big">${ART[c.id] || ART_BY_TYPE[c.type]}</span>${c.name}<br>${marks.map(x => x ? "🟩" : "🟥").join("")}`;
+  s.classList.remove("locked", "current", "done");
+  s.classList.add(state);
+  s.disabled = state === "locked";
+  if (html) s.innerHTML = html;
+  updateActive();
 }
+// Highlight the slot for the section being read: the last one whose top is above 40% of the screen.
+function updateActive() {
+  let k = sections.length ? 0 : -1;
+  sections.forEach((sec, j) => { if (sec && sec.getBoundingClientRect().top <= innerHeight * 0.4) k = j; });
+  slots.forEach((s, j) => s.classList.toggle("active", j === k));
+}
+addEventListener("scroll", updateActive, { passive: true });
+const marksText = m => m.map(x => x ? "🟩" : "🟥").join("");
+
 el("div", { class: "guide", html: `Tonight's guide: <b>${D.guide.name}</b>, ${D.guide.where} at 9pm. Three constellations around it.` }, app);
 let i = 0;
 function next() {
-  if (i >= D.B.length) return finish();
+  if (i >= N) return finish();
   const k = i, c = D.B[i++], marks = [];
   all.push(marks);
-  setSlot(k, "current");
   if (i > 1) el("hr", { class: "divider" }, app);
-  const part = el("div", {}, app);
-  part.scrollIntoView && i > 1 && part.scrollIntoView({ behavior: "smooth" });
+  const part = el("section", { class: "part" }, app);
+  sections[k] = part;
+  setSlot(k, "current", `<span class="big">✦</span>${k + 1}`);
+  if (i > 1) reveal(part, "start");
   play(c, part, marks, placed.slice(), () => {
     placed.push(c);
-    setSlot(k, "done", c, marks);
-    el("button", { class: "primary", text: i < D.B.length ? "Next constellation" : "See tonight's sky", style: "margin-top:8px", onclick: e => { e.target.remove(); next(); } }, part);
+    setSlot(k, "done", `<span class="big">${ART[c.id] || ART_BY_TYPE[c.type]}</span>${c.name}<br>${marksText(marks)}`);
+    const btn = el("button", { class: "primary", text: i < N ? "Next constellation" : "Bonus and score", style: "margin-top:8px", onclick: e => { e.target.remove(); next(); } }, part);
+    reveal(btn);
   });
 }
 function finish() {
   el("hr", { class: "divider" }, app);
-  el("div", { class: "step", text: "Tonight's sky" }, app);
-  const svg = drawSky(app);
+  const part = el("section", { class: "part" }, app);
+  reveal(part, "start");
+  bonusStep(part, bonus, scoreCard);
+}
+// Final card: the score, tonight's sky with all three in place, and the three cards.
+function scoreCard() {
+  const right = all.flat().filter(Boolean).length, total = all.flat().length;
+  const stars = D.bonus.length ? " · " + bonus.map(x => x ? "★" : "☆").join("") : "";
+  el("hr", { class: "divider" }, app);
+  const sc = el("section", { class: "part" }, app);
+  sections[N] = sc;
+  setSlot(N, "done", `<span class="big">🏁</span>${right}/${total}${stars}`);
+  el("div", { class: "step", text: "Tonight's score" }, sc);
+  el("div", { class: "score-total", text: `${right} of ${total}${stars}` }, sc);
+  el("div", { class: "note", text: `Noctle · ${D.night} · ${D.band} · guide ${D.guide.name}` }, sc);
+  const svg = drawSky(sc);
   for (const c of D.B) { drawShape(svg, c, "#5b8cff", svg.unit, true); labelShape(svg, c, "#5b8cff"); }
-  bonusStep(app, bonus, () => {
-    const grid = all.map(m => m.map(x => x ? "🟩" : "🟥").join("")).join(" ");
-    const icon = D.guide.name === "Moon" ? "🌙" : D.guide.kind === "body" ? "🪐" : "⭐";
-    const b = D.bonus.length ? " · " + bonus.map(x => x ? "★" : "☆").join("") : "";
-    share(app, `Noctle ${D.night}\n${icon} ${D.guide.name} · ${grid}${b} · ${D.band}`);
+  const row = el("div", { class: "minis" }, sc);
+  D.B.forEach((c, k) => {
+    const m = el("button", { class: "mini", onclick: () => sections[k].scrollIntoView({ behavior: "smooth", block: "start" }) }, row);
+    figureSvg(m, c, { lineColor: "#ffd479", lineWidth: 0.6, art: true, ownOnly: true });
+    el("div", { text: c.name }, m);
+    el("div", { text: marksText(all[k]) }, m);
   });
+  const icon = D.guide.name === "Moon" ? "🌙" : D.guide.kind === "body" ? "🪐" : "⭐";
+  share(sc, `Noctle ${D.night}\n${icon} ${D.guide.name} · ${all.map(marksText).join(" ")}${stars} · ${D.band}`);
+  reveal(sc, "start");
 }
 next();
 </script>

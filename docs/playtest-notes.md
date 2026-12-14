@@ -46,3 +46,22 @@ Variant A: Pegasus. Variant B: Aries, Pisces, Cetus. No bonus (Moon set; Jupiter
 - **Flip cards.** Each constellation is a card. Once type and name are answered, it flips to its back: the figure drawn around its stars, its name and meaning, and facts (brightest star and where it is tonight, star count, zodiac or not). The back uses placeholder art (a large faint emoji) until real constellation art is sourced.
 - **Progress row.** The three constellations sit as slots at the top of the page: locked (greyed), current, then done (figure, name, and tier marks).
 
+
+## 2026-12-14, central California (36.75°N), guide Saturn
+
+Variant C demo (`demo-c-2026-12-14.html`): Aries, Pegasus, Aquarius, with a Moon bonus. First build with the full star field on the card front and the Isolate constellation hint on the type tier.
+
+### With lines on, background stars don't get in the way
+
+- **Finding:** the lines carry the shape, so the full star field adds realism without making the type question harder. The Isolate hint had nothing to fix.
+- **Decision:** Isolate constellation dropped; cards show the full field with lines on.
+- **Small figures:** the card frame is cropped tightly around the figure, so Aries showed only 13 stars in all; Pegasus and Aquarius showed 81–95.
+
+### Navigation and pacing
+
+- **Progress row as navigation:** the 1-2-3 row should highlight the section on screen and jump to each card when tapped.
+- **Score card:** the night needs a final card with the score, tonight's sky with all three constellations, and the three cards.
+- **Auto-scroll:** answering a chip should bring the next question into view.
+- **Pinned card:** the card should stay on screen while answering type and name; the location tier, a different shape, goes below.
+- **Built** in `demo-c-2026-12-14.html`, checked at phone width (390×844) in headless Chrome.
+- **Open:** whether to keep the "Lines" toggle at all.

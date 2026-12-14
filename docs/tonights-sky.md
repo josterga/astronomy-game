@@ -20,13 +20,13 @@ Each night's puzzle starts from **tonight's guide**: one bright body the player 
 | 2. Name | Which constellation is it? | Pick from name chips of that type, each with its English meaning, e.g. "Pisces (two fish)" |
 | 3. Location | Where is it in tonight's sky? | Drag its outline onto the sky view until it fits its real stars |
 
-- **Progress row:** the three cards sit as slots at the top of the screen: locked (greyed), current, then done (figure, name, and tier marks).
+- **Progress row:** three card slots and a Score slot stay at the top of the screen: locked (greyed), current, then done (figure, name, and tier marks; the score). The row is the navigation: tapping an unlocked slot scrolls to that card or the score card, and the slot for the section on screen is highlighted as the player scrolls.
 - **Card front:** the constellation's stars in the full background star field (to magnitude 5), with lines on by default and a toggle to hide them.
-- **Isolate constellation:** a hint on the type tier that removes the background stars, leaving only the constellation's own stars for the rest of the card. It is free: using it doesn't change the score.
+- **Answering:** the card stays pinned below the progress row while the type and name questions scroll beneath it. Each answer scrolls the next question into view, ready to tap. The location tier sits below the card at full width, and the card scrolls away when it starts.
 - **Card flip:** once type and name are answered, right or wrong, the card flips. The back shows the figure drawn around its stars, the name and meaning, and facts: the brightest star and where it is tonight, the number of stars, and whether it's in the zodiac.
 - **Location tier:** the sky view is zoomed to the sky around the guide (everything within 40°, widened if a constellation reaches farther), to scale, with the guide marked. It draws only stars that belong to a constellation stick figure, so it stays clean. The drag outline is the constellation exactly as drawn at its real spot in that view (same size and rotation), with its stars circled, so it fits the real stars in one place only. Constellations already placed tonight stay on the sky as landmarks.
-- **Each tier ends with its answer shown**, so a miss on tier 1 still leads into tier 2 with the right type. Isolate constellation is the only hint.
-- **After the third card:** tonight's sky with all three in place, then bonus cards, then the share grid.
+- **Each tier ends with its answer shown**, so a miss on tier 1 still leads into tier 2 with the right type. No hints.
+- **After the third card:** bonus cards, then the **score card**: tiers correct and bonus stars, tonight's sky with all three constellations in place, the three cards (tap one to return to it), and the share grid.
 - **Type labels** are curated in [constellation-types.md](constellation-types.md).
 
 Share grid: the guide, then one set of tier marks per constellation, plus bonuses: `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥 · 35°N`.
@@ -61,16 +61,16 @@ Played in the mockup ([playtest-notes.md](playtest-notes.md)); the core loop abo
 | Principle | Mechanic |
 |---|---|
 | Goal-oriented | Nightly: three constellation cards, three tiers each, plus bonuses. Seasonal: fill your sky atlas. |
-| Progress over time and intensification | Cards show the full star field from the start, and each player decides when to use the free Isolate hint. Hard mode removes line drawings. |
+| Progress over time and intensification | Cards show the full star field from the start, with lines on. Hard mode removes line drawings. |
 | Feedback | Every tier ends with its answer shown, and the location tier places the constellation on the real sky around the guide, which teaches the map. The post-game sky shows all three in place. |
 | Social | Same puzzle for everyone in a latitude band. Share grid, one mark per tier per constellation plus bonuses: `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥 · 35°N` |
 | Loop of incompleteness | (a) Atlas: "17/23 found, 3 still in tonight's sky". (b) Seasonal: "Leo arrives in your evening sky in about 3 weeks". (c) Bonus ★ slots stay empty until the Moon or a planet comes back. |
 
 ## Progression
 
-- **Week 1:** target about 85% wins, with Isolate constellation available on every card.
+- **Week 1:** target about 85% wins.
 - **Month 2 and on:** hard mode (lines off) unlocks.
-- **Same puzzle for everyone:** every player sees the same cards; the Isolate hint and hard mode are each player's choice, and progression never changes which constellations are picked. Everyone in a band gets the same guide and the same three constellations.
+- **Same puzzle for everyone:** every player sees the same cards; hard mode is each player's choice, and progression never changes which constellations are picked. Everyone in a band gets the same guide and the same three constellations.
 - **Difficulty levels** label each constellation by how bright and distinctive its figure is ([constellation-pool.md](constellation-pool.md)):
   - **Starter** (19): Orion, Ursa Major, Ursa Minor, Cassiopeia, Cygnus, Lyra, Aquila, Leo, Gemini, Taurus, Auriga, Boötes, Pegasus, Canis Major, Scorpius, Sagittarius, Crux, Centaurus, Carina.
   - **Core** (19): Perseus, Andromeda, Aries, Canis Minor, Virgo, Corona Borealis, Hercules, Draco, Cepheus, Ophiuchus, Libra, Capricornus, Aquarius, Cetus, Hydra, Eridanus, Piscis Austrinus, Vela, Triangulum Australe.
@@ -130,7 +130,7 @@ Not in v1: hard mode, push reminders, friends or leaderboards, more than 2 bonus
 | What do players call the anchor body? | "Tonight's guide" (e.g. "Tonight's guide: Jupiter") | "Anchor" is internal jargon. |
 | How are constellation names shown? | Latin name with the English meaning, e.g. "Pisces (two fish)" | Most names are Latin or Greek; the meaning helps beginners connect name and shape. |
 | What counts as found in the atlas? | Only a correct guess | A revealed answer is a lesson, not a find; it stays open and comes back sooner. |
-| Which stars appear on a card? | The full star field to magnitude 5, lines on; the free Isolate constellation hint on the type tier removes the background | Matches the real sky, keeps one card for everyone, and lets each player choose their own help instead of a timed schedule. |
+| Which stars appear on a card? | The full star field to magnitude 5, lines on | Matches the real sky and keeps one card for everyone. With lines on, background stars don't get in the way, so no hint is needed to clear them (`playtest-notes.md`). |
 | When does a new puzzle start? | At local sunrise. A puzzle covers one night, sunset to sunrise, labeled with both dates ("Dec 13–14") | Someone playing at 1am is still under the same night's sky. |
 | Hints on the name tier? | None | The type tier already narrows the choices; the facts belong on the card back. |
 | Which platform? | Mobile-first web app, built with Vite and TypeScript | Plays in any phone browser with no install; see [launch-plan.md](launch-plan.md). |
