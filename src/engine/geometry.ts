@@ -214,7 +214,7 @@ export function nightGeometry(lat: number, lon: number, date: string, guideId: s
 }
 
 /** Distinct stick-figure points, in first-seen order. */
-function distinctPoints(lines: readonly Point[][]): Point[] {
+export function distinctPoints(lines: readonly Point[][]): Point[] {
   const seen = new Map<string, Point>();
   for (const p of lines.flat()) if (!seen.has(`${p[0]},${p[1]}`)) seen.set(`${p[0]},${p[1]}`, p);
   return [...seen.values()];

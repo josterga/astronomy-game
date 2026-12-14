@@ -47,15 +47,15 @@ One dark theme: the game is played at night, often outside, and one theme halves
 
 A placement is correct if the distance from the drop point to the figure's true center is at most `clamp(radius / 2, 4°, 12°)`, where `radius` is the angle from the figure's center to its farthest stick-figure star.
 
-Pool figure radii run from 2.1° (Canis Minor) to 67.6° (Hydra), median 15.8°. Under a flat 12°, a drop can miss every star of 16 of the 46 figures and still count. With the scaled rule:
+Pool figure radii run from 2.1° (Canis Minor) to 66.0° (Hydra), median 16.7°, measured from the center the engine uses (the mean direction of the figure's distinct stick-figure points). Under a flat 12°, a drop can miss every star of 15 of the 46 figures and still count. With the scaled rule:
 
 | Figure | Radius | Allowed miss |
 |---|---|---|
 | Canis Minor | 2.1° | 4° |
-| Lyra | 4.7° | 4° |
-| Orion | 17.0° | 8.5° |
-| Ursa Major | 26.2° | 12° |
-| Hydra | 67.6° | 12° |
+| Lyra | 4.4° | 4° |
+| Orion | 17.5° | 8.8° |
+| Ursa Major | 27.0° | 12° |
+| Hydra | 66.0° | 12° |
 
 The 4° floor is about 18 px on a phone sky view 80° across. A fingertip covers about 9° there, but the player sees the outline before locking it in and can tap again to move it.
 

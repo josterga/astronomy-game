@@ -1,9 +1,15 @@
+import facts from "./generated/facts.json";
+import places from "./generated/places.json";
 import sky from "./generated/sky.json";
-import type { Constellation, PoolConstellation, SkyData, Star } from "./types";
+import type { Constellation, Facts, Place, PoolConstellation, SkyData, Star } from "./types";
 
 export type * from "./types";
 
 export const skyData = sky as unknown as SkyData;
+/** Verified card-back facts for every pool constellation, from content/facts.yaml. */
+export const factsData = facts as Facts;
+/** Time-zone cities, sorted by name. */
+export const placesData = places as Place[];
 
 const starByHip = new Map<number, Star>(skyData.stars.map((s) => [s[0], s]));
 const poolById = new Map<string, PoolConstellation>(skyData.pool.map((c) => [c.id, c]));

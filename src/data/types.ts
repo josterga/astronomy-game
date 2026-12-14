@@ -46,3 +46,18 @@ export interface SkyData {
   /** All other constellations, sorted by ID. */
   others: Constellation[];
 }
+
+/** A time-zone city from tzdb's zone.tab. */
+export interface Place {
+  /** IANA time zone, e.g. "America/Los_Angeles". */
+  tz: string;
+  /** The zone's principal city, e.g. "Los Angeles". */
+  name: string;
+  /** ISO 3166 country code. */
+  country: string;
+  lat: number;
+  lon: number;
+}
+
+/** Written card-back facts: constellation ID → slot → lines. */
+export type Facts = Record<string, { story: string[]; spot: string[] }>;
