@@ -62,6 +62,8 @@ describe("lineProblems", () => {
 
   it("flags a color word that doesn't match the star's color index", () => {
     expect(lineProblems("The bull's eye is orange Aldebaran.", bv)).toEqual([]);
+    expect(lineProblems("Blue-white Rigel marks a foot.", bv)).toEqual([]);
+    expect(lineProblems("White Rigel marks a foot.", bv)).toEqual(['"White Rigel": color index -0.03 reads as blue-white']);
     expect(lineProblems("The dog's eye is red Procyon.", bv)).toEqual([
       '"red Procyon": color index 0.432 reads as yellow-white',
     ]);

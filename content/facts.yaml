@@ -62,3 +62,185 @@ Psc:
       source: "Ridpath, Star Tales (Pisces: stars of Pisces and the connecting cord)"
       status: verified
       checked: 2026-12-14
+
+# Starter batch
+
+Aql:
+  story:
+    - text: "In Greek myth, the eagle carried the thunderbolts that Zeus hurled at his enemies."
+      source: "Ridpath, Star Tales (Aquila)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "White Altair, with a fainter star on each side in a short row, marks the eagle's neck."
+      source: "Ridpath, Star Tales (Aquila: Altair and the stars of Aquila); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Aur:
+  story:
+    - text: "In one Greek telling, the charioteer is a king of Athens. He was the first to drive a chariot with 4 horses."
+      source: "Ridpath, Star Tales (Auriga: Erichthonius)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "5 bright stars make a lopsided ring. Yellow Capella, the goat he carries, is at one corner."
+      source: "Ridpath, Star Tales (Auriga: the she-goat and kids); shape from the stick figure (d3-celestial); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Boo:
+  story:
+    - text: "The Greeks also called him the Bear Watcher. He seems to drive the great bear around the sky."
+      source: "Ridpath, Star Tales (Boötes: Arctophylax, Aratus)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "A long kite of stars, with orange Arcturus at its point."
+      source: "Ridpath, Star Tales (Boötes); shape from the stick figure (d3-celestial); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Car:
+  story:
+    - text: "In Greek myth, the ship Argo carried Jason and his heroes. In 1756 a French astronomer split it into 3 parts."
+      source: "Ridpath, Star Tales (Argo Navis: voyage of the Argo; Carina: Lacaille)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "White Canopus, the second-brightest star in the night sky, marks one of the ship's steering oars."
+      source: "Ridpath, Star Tales (Carina: Canopus); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Cen:
+  story:
+    - text: "In Greek myth, this is Chiron, a wise centaur. He taught heroes such as Jason and Achilles."
+      source: "Ridpath, Star Tales (Centaurus)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "Its 2 brightest stars sit close together, marking the centaur's front foot and knee."
+      source: "Ridpath, Star Tales (Centaurus: stars; Alpha and Beta Centauri)"
+      status: verified
+      checked: 2026-12-14
+
+CMa:
+  story:
+    - text: "In one Greek telling, this is Laelaps, a dog so fast that no animal could outrun it."
+      source: "Ridpath, Star Tales (Canis Major: Laelaps, after Eratosthenes and Hyginus)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "White Sirius, the brightest star in the night sky, sits in the dog's jaws."
+      source: "Ridpath, Star Tales (Canis Major); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Cru:
+  story:
+    - text: "The Greeks counted its stars as part of the centaur. Sailors in the 1500s named it the Cross."
+      source: "Ridpath, Star Tales (Crux: early drawings of the Southern Cross)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "4 bright stars make a small cross. It's the smallest of all 88 constellations."
+      source: "Ridpath, Star Tales (Crux)"
+      status: verified
+      checked: 2026-12-14
+
+Cyg:
+  story:
+    - text: "In Greek myth, the swan is the god Zeus in disguise. Tellings differ on whom he was going to see."
+      source: "Ridpath, Star Tales (Cygnus)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "Its stars make a big cross, the Northern Cross, with white Deneb at the swan's tail."
+      source: "Ridpath, Star Tales (Cygnus); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Gem:
+  story:
+    - text: "In Greek myth, when Castor died, his twin Pollux asked Zeus to share his own endless life with him."
+      source: "Ridpath, Star Tales (Gemini)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "2 bright stars side by side, white Castor and orange Pollux, mark the twins' heads."
+      source: "Ridpath, Star Tales (Gemini); colors from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Leo:
+  story:
+    - text: "In Greek myth, the hero Heracles beat this lion, whose skin no weapon could cut."
+      source: "Ridpath, Star Tales (Leo: the Nemean lion)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "6 stars in a curve called the Sickle make the lion's head and chest, with blue-white Regulus at its base."
+      source: "Ridpath, Star Tales (Leo: Regulus, the little king); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Lyr:
+  story:
+    - text: "In Greek myth, Hermes made the first lyre from a tortoise shell. Later it belonged to the musician Orpheus."
+      source: "Ridpath, Star Tales (Lyra)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "Blue-white Vega sits beside a small box of 4 fainter stars."
+      source: "Shape from the stick figure (d3-celestial); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Peg:
+  story:
+    - text: "In Greek myth, the winged horse struck a rock with his hoof, and a spring of water gushed out."
+      source: "Ridpath, Star Tales (Pegasus: Hippocrene)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "4 stars make the Great Square, the horse's body. One corner star also belongs to Andromeda."
+      source: "Ridpath, Star Tales (Pegasus); stick figure (d3-celestial)"
+      status: verified
+      checked: 2026-12-14
+
+Sco:
+  story:
+    - text: "In Greek myth, this is the scorpion that killed Orion. The two sit on opposite sides of the sky."
+      source: "Ridpath, Star Tales (Scorpius)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "A long curve of stars makes the scorpion's body and raised tail, with red Antares at its heart."
+      source: "Ridpath, Star Tales (Scorpius: Antares, 'scorpion's heart'); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Sgr:
+  story:
+    - text: "The Sumerians drew the archer as a centaur with wings. The Greeks kept the archer but dropped the wings."
+      source: "Ridpath, Star Tales (Sagittarius: a confusion of identity)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "Its brightest stars make a teapot shape, which is the archer's bow and arrow."
+      source: "Ridpath, Star Tales (Sagittarius: the Teapot)"
+      status: verified
+      checked: 2026-12-14
+
+UMi:
+  story:
+    - text: "In one Greek telling, Zeus put 2 bears in the sky to honor the nymphs who cared for him as a baby."
+      source: "Ridpath, Star Tales (Ursa Minor, after Aratus)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "7 stars make the Little Dipper. Polaris, the North Star, is at the end of the bear's tail."
+      source: "Ridpath, Star Tales (Ursa Minor; Ursa Major page 2: the little dipper)"
+      status: verified
+      checked: 2026-12-14

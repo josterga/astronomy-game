@@ -38,7 +38,7 @@ export function colorWords(bv: number): string[] {
   return words;
 }
 
-const COLOR_RE = /\b(blue-white|yellow-white|white|yellow|orange|red)\s+([A-Z][a-z]+)/g;
+const COLOR_RE = /(?<![\w-])(blue-white|yellow-white|white|yellow|orange|red)\s+([A-Z][a-z]+)/gi;
 
 /** Syllables in one word, by vowel groups; good enough for a reading-level gate. */
 export function syllables(word: string): number {
@@ -73,7 +73,7 @@ export function lineProblems(text: string, bvByName: Map<string, number>): strin
     const bv = bvByName.get(name);
     if (bv === undefined) continue;
     const ok = colorWords(bv);
-    if (!ok.includes(color)) out.push(`"${color} ${name}": color index ${bv} reads as ${ok.join(" or ")}`);
+    if (!ok.includes(color.toLowerCase())) out.push(`"${color} ${name}": color index ${bv} reads as ${ok.join(" or ")}`);
   }
   return out;
 }

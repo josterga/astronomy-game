@@ -4,10 +4,10 @@ How the facts on each constellation card's back are designed, written, checked, 
 
 ## Current state
 
-The card back in the Variant C demo (`research/playtest/demo-c-2026-12-15.html`) shows three facts in the layout below: stars, story, and spot it. Story and spot it are written for 7 constellations:
+The card back in the Variant C demo (`research/playtest/demo-c-2026-12-15.html`) shows three facts in the layout below: stars, story, and spot it. Story and spot it are written for 21 constellations:
 
-- **Verified** for the five pilot constellations (Orion, Ursa Major, Cassiopeia, Taurus, Pisces), in `content/facts.yaml` (see "Pilot results").
-- **Unsourced drafts** for Gemini and Canis Minor, in `research/playtest/facts-draft.json`.
+- **Verified** for 20, in `content/facts.yaml`: the five pilot constellations (see "Pilot results") and every other Starter constellation (see "Starter batch").
+- **An unsourced draft** for Canis Minor, in `research/playtest/facts-draft.json`.
 
 Every other constellation falls back to three facts generated from the data:
 
@@ -216,6 +216,16 @@ Pilot of five constellations, written and verified 2026-12-14 against Ridpath's 
 To judge on a phone: `research/playtest/demo-c-2026-12-15.html` (Taurus), `-2026-12-16` (Cassiopeia), `-2026-12-17` (Orion), `-2026-12-20` (Pisces), and `-2027-01-09` (Ursa Major), all for central California.
 
 Judged on a phone 2026-12-14: the layout (stars, story, spot it) and line style stand as piloted, with no changes before writing the rest.
+
+## Starter batch
+
+The other 15 Starter constellations (Aquila, Auriga, Boötes, Carina, Centaurus, Canis Major, Crux, Cygnus, Gemini, Leo, Lyra, Pegasus, Scorpius, Sagittarius, Ursa Minor), written and verified 2026-12-14 against Ridpath's *Star Tales*. Shapes in spot-it lines were checked against the stick figures the player sees (d3-celestial), and no spot-it line hops to another constellation.
+
+- **Gemini:** the draft's hop ("two lines of stars run toward Orion") is gone; the story follows Ridpath's version (Pollux asks Zeus to share his immortality with Castor).
+- **Myths told around:** Boötes as Arcas (a cannibal feast in the myth) and Cygnus's affairs don't meet the family-friendly rule; Boötes uses his other Greek name, the Bear Watcher, and Cygnus says only that tellings differ on whom Zeus was going to see.
+- **History instead of myth:** Crux (Greek stars of the centaur, named the Cross by sailors in the 1500s), Carina (split from the Argo in 1756), and Sagittarius (a Sumerian winged archer).
+- **Centaurus:** d3-celestial's vertex for α Centauri sits on Toliman (α Cen B, 1.35), not Rigil Kentaurus (α Cen A, −0.01), so the spot-it line describes the pair without naming them.
+- **Checks:** the color check matched "white Vega" inside "blue-white Vega"; it now matches whole color words only. Three lines over grade 7 were split into two sentences.
 
 ## Order of work
 
