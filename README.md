@@ -29,6 +29,12 @@ The build uses relative asset paths, so `dist/` works from any folder on a stati
 
 To try the app on a phone, run `npm run dev:phone` and open the **Network** URL it prints (`https://<your computer's address>:5173/`) on a phone on the same Wi-Fi. The certificate is self-signed, so the browser shows a warning first: on iOS Safari tap "Show Details", then "visit this website". HTTPS matters because browsers allow location and the share sheet only on secure pages; over plain `http://` on the network, "Use my location" can't work and Share falls back to Copy.
 
+### Deploy
+
+The live site is GitHub Pages at https://josterga.github.io/astronomy-game/. Every push to `main` runs `.github/workflows/deploy.yml`: install, `npm test`, `npm run build`, then publish `dist/` to Pages. A failing test stops the run, so nothing broken is published. To redeploy without a push: Actions → "Test and deploy" → "Run workflow". The repository's Pages source is set to "GitHub Actions" (Settings → Pages).
+
+`main` is protected: force-pushes and deleting it are blocked, admins included.
+
 ### How the app plays
 
 1. **Setup** (first visit): the browser's location, or the nearest time-zone city picked from a list, preset from the browser's time zone. The location is saved as the default and can be changed ("Change" in the header) only on a later puzzle day, before that day's puzzle is started. The puzzle uses the latitude rounded to a 5° band; the place name shown and shared is the nearest time-zone city.
