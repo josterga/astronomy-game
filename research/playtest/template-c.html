@@ -206,7 +206,9 @@ function play(c, parent, marks, placed, done) {
       if (!ok) e.target.className = "bad";
       el("div", { class: "msg " + (ok ? "ok" : "bad"), text: `${ok ? "Yes:" : "It's"} ${c.name}, the ${c.figure.toLowerCase()}.` }, flow);
       card.flip();
-      locationStep();
+      // Pause on the flipped card; the location tier starts when the player is ready.
+      const go = el("button", { class: "primary", text: "Find it in tonight's sky", style: "margin-top:4px", onclick: () => { go.remove(); locationStep(); } }, flow);
+      reveal(go);
     } }, t2);
   }
 

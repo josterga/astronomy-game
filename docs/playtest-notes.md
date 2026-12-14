@@ -63,5 +63,6 @@ Variant C demo (`demo-c-2026-12-14.html`): Aries, Pegasus, Aquarius, with a Moon
 - **Score card:** the night needs a final card with the score, tonight's sky with all three constellations, and the three cards.
 - **Auto-scroll:** answering a chip should bring the next question into view.
 - **Pinned card:** the card should stay on screen while answering type and name; the location tier, a different shape, goes below.
+- **Pause on the flipped card:** the card back should be seen before the drag; a "Find it in tonight's sky" button starts the location tier.
 - **Built** in `demo-c-2026-12-14.html`, checked at phone width (390×844) in headless Chrome.
 - **Open:** whether to keep the "Lines" toggle at all.
