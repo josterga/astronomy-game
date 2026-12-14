@@ -7,9 +7,12 @@
 <style>
   :root { --bg:#04060c; --panel:#0d1322; --line:#5b8cff; --gold:#ffd479; --drag:#ffb347; --ok:#3fbf7f; --bad:#e0605e; --dim:#7f88a0; --text:#e8ecf4; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.45 system-ui, -apple-system, sans-serif; }
-  header, main { max-width:640px; margin:auto; padding:0 16px; }
-  header { padding-top:16px; }
+  /* The page itself never scrolls: the header and progress row stay put and only main scrolls. */
+  html, body { height:100%; overflow:hidden; overscroll-behavior:none; }
+  body { margin:0; height:100dvh; display:flex; flex-direction:column; background:var(--bg); color:var(--text); font:16px/1.45 system-ui, -apple-system, sans-serif; }
+  header, main { width:100%; max-width:640px; margin:0 auto; padding:0 16px; }
+  header { flex:none; padding-top:16px; }
+  main { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; position:relative; }
   header h1 { font-size:18px; margin:0; }
   header .sub { color:var(--dim); font-size:14px; }
   main { padding-bottom:48px; }
@@ -33,13 +36,13 @@
   .note { color:var(--dim); font-size:13px; }
   .share { white-space:pre-wrap; font-size:18px; background:var(--panel); padding:12px; border-radius:10px; }
   .divider { border:0; border-top:1px solid #161d30; margin:24px 0 0; }
-  .progress { position:sticky; top:0; z-index:5; display:flex; gap:8px; padding:10px 0; background:var(--bg); }
+  .progress { display:flex; gap:8px; padding:10px 0; background:var(--bg); }
   .slot { flex:1; min-width:0; overflow-wrap:anywhere; border:1px solid #1d263d; border-radius:10px; padding:8px 6px; text-align:center; font-size:13px; color:var(--dim); background:#0a0f1c; transition:all .3s; }
   .slot:not(:disabled) { cursor:pointer; }
   .slot.active { background:#16213d; border-color:var(--line); box-shadow:0 0 0 1px var(--line) inset; }
-  .part { scroll-margin-top:84px; }
-  /* Questions 1-2 scroll under the card, which stays pinned below the progress row. */
-  .pin { position:sticky; top:78px; z-index:4; background:var(--bg); padding-bottom:6px; }
+  .part { scroll-margin-top:8px; }
+  /* Questions 1-2 scroll under the card, which stays pinned at the top of main. */
+  .pin { position:sticky; top:0; z-index:4; background:var(--bg); padding-bottom:6px; }
   .pin .flip { margin-top:0; width:min(360px, 34vh); }
   .back svg.card { width:64%; }
   .score-total { font-size:28px; margin:4px 0; }
@@ -91,6 +94,16 @@ const article = t => (t === "Object" || t === "Animal" ? "an " : "a ") + t.toLow
 const poly = seg => seg.map(p => p.join(",")).join(" ");
 // Bring the next thing to click into view: "end" for chips and buttons, "start" for a new section.
 const reveal = (node, block = "end") => setTimeout(() => node.scrollIntoView({ behavior: "smooth", block }), 60);
+// One question at a time: the newest step fills the space it scrolls into, so it can sit at the top
+// (just under the pinned card, if any) with the previous step scrolled out of view.
+function unfill() { app.querySelectorAll("[data-fill]").forEach(x => { x.style.minHeight = ""; x.removeAttribute("data-fill"); }); }
+function showStep(node, cover = null) {
+  unfill();
+  const h = cover ? cover.offsetHeight : 0;
+  node.style.minHeight = `${app.clientHeight - h}px`;
+  node.setAttribute("data-fill", "");
+  setTimeout(() => app.scrollTo({ top: node.offsetTop - h, behavior: "smooth" }), 60);
+}
 
 // ---------- card ----------
 const ART = { Ari:"🐏", Tau:"🐂", Psc:"🐟", PsA:"🐟", Cet:"🐋", Leo:"🦁", Cnc:"🦀", Sco:"🦂", Cyg:"🦢", Aql:"🦅", Pav:"🦚",
@@ -172,7 +185,8 @@ function skySep([a1, z1], [a2, z2]) {
 // ---------- one constellation, three tiers ----------
 function play(c, parent, marks, placed, done) {
   const stage = el("div", { class: "stage" }, parent);
-  const card = drawCard(el("div", { class: "pin" }, stage), c);
+  const pin = el("div", { class: "pin" }, stage);
+  const card = drawCard(pin, c);
   const flow = el("div", {}, stage);
   const below = el("div", {}, parent);
 
@@ -183,25 +197,27 @@ function play(c, parent, marks, placed, done) {
     const ok = t === c.type; marks.push(ok);
     t1.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === c.type) x.className = "ok"; });
     if (!ok) e.target.className = "bad";
-    el("div", { class: "msg " + (ok ? "ok" : "bad"), text: `${ok ? "Yes" : "Not quite"}: it's ${article(c.type)}.` }, flow);
-    nameStep();
+    const box = el("div", {}, flow);
+    el("div", { class: "msg " + (ok ? "ok" : "bad"), text: `${ok ? "Yes" : "Not quite"}: it's ${article(c.type)}.` }, box);
+    nameStep(box);
+    showStep(box, pin);
   } }, t1);
 
-  function nameStep() {
-    el("div", { class: "step", text: "2 · Name" }, flow);
-    el("h2", { text: `Which ${c.type.toLowerCase()} is it?` }, flow);
+  function nameStep(box) {
+    el("div", { class: "step", text: "2 · Name" }, box);
+    el("h2", { text: `Which ${c.type.toLowerCase()} is it?` }, box);
     const opts = c.choices.slice();
-    const t2 = el("div", { class: "chips" }, flow);
-    reveal(t2);
+    const t2 = el("div", { class: "chips" }, box);
     for (const u of opts.sort((a, b) => a.name.localeCompare(b.name))) el("button", { html: `${u.name}<small>${u.figure.toLowerCase()}</small>`, "data-name": u.name, onclick: e => {
       const ok = u.name === c.name; marks.push(ok);
       t2.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.dataset.name === c.name) x.className = "ok"; });
       if (!ok) e.currentTarget.className = "bad";
-      el("div", { class: "msg " + (ok ? "ok" : "bad"), text: `${ok ? "Yes:" : "It's"} ${c.name}, the ${c.figure.toLowerCase()}.` }, flow);
+      const box = el("div", {}, flow);
+      el("div", { class: "msg " + (ok ? "ok" : "bad"), text: `${ok ? "Yes:" : "It's"} ${c.name}, the ${c.figure.toLowerCase()}.` }, box);
       card.flip();
       // Pause on the flipped card; the location tier starts when the player is ready.
-      const go = el("button", { class: "primary", text: "Find it in tonight's sky", style: "margin-top:4px", onclick: () => { go.remove(); locationStep(); } }, flow);
-      reveal(go);
+      const go = el("button", { class: "primary", text: "Find it in tonight's sky", style: "margin-top:4px", onclick: () => { go.remove(); locationStep(); } }, box);
+      showStep(box, pin);
     } }, t2);
   }
 
@@ -233,9 +249,9 @@ function play(c, parent, marks, placed, done) {
       drawShape(svg, c, color, unit, true);
       labelShape(svg, c, color);
       el("div", { class: "msg " + (ok ? "ok" : "bad"), text: `${ok ? "Yes" : "Not quite"}: you were ${Math.round(dist)}° from its center. ${c.name} is ${c.where} tonight.` }, flow);
-      done();
+      done(flow);
     } }, flow);
-    reveal(lock);
+    showStep(flow);
   }
 }
 
@@ -249,7 +265,7 @@ function share(parent, text) {
 // ---------- the night ----------
 const all = [], placed = [], sections = [];
 const N = D.B.length;
-const progress = el("nav", { class: "progress" }, app);
+const progress = el("nav", { class: "progress" }, document.querySelector("header"));
 const slots = [...D.B.map((c, k) => `${k + 1}`), "Score"].map((label, k) =>
   el("button", { class: "slot locked", disabled: "", html: `<span class="big">${k < N ? "?" : "🏁"}</span>${label}`,
     onclick: () => sections[k] && sections[k].scrollIntoView({ behavior: "smooth", block: "start" }) }, progress));
@@ -261,18 +277,20 @@ function setSlot(k, state, html) {
   if (html) s.innerHTML = html;
   updateActive();
 }
-// Highlight the slot for the section being read: the last one whose top is above 40% of the screen.
+// Highlight the slot for the section being read: the last one whose top is above 40% of the scroll area.
 function updateActive() {
   let k = sections.length ? 0 : -1;
-  sections.forEach((sec, j) => { if (sec && sec.getBoundingClientRect().top <= innerHeight * 0.4) k = j; });
+  const top = app.getBoundingClientRect().top;
+  sections.forEach((sec, j) => { if (sec && sec.getBoundingClientRect().top - top <= app.clientHeight * 0.4) k = j; });
   slots.forEach((s, j) => s.classList.toggle("active", j === k));
 }
-addEventListener("scroll", updateActive, { passive: true });
+app.addEventListener("scroll", updateActive, { passive: true });
 const marksText = m => m.map(x => x ? "🟩" : "🟥").join("");
 
 el("div", { class: "guide", html: `Tonight's guide: <b>${D.guide.name}</b>, ${D.guide.where} at ${D.time}. Three constellations around it.` }, app);
 let i = 0;
 function next() {
+  unfill();
   if (i >= N) return scoreCard();
   const k = i, c = D.B[i++], marks = [];
   all.push(marks);
@@ -280,14 +298,14 @@ function next() {
   const part = el("section", { class: "part" }, app);
   sections[k] = part;
   setSlot(k, "current", `<span class="big">✦</span>${k + 1}`);
-  if (i > 1) reveal(part, "start");
-  play(c, part, marks, placed.slice(), () => {
+  if (i > 1) showStep(part);
+  play(c, part, marks, placed.slice(), box => {
     placed.push(c);
     setSlot(k, "done", `${c.name}<br>${marksText(marks)}`);
     figureSvg(slots[k], c, { lineColor: "#ffd479", lineWidth: 1.6, ownOnly: true }).ownerSVGElement.classList.add("mini-fig");
     slots[k].prepend(slots[k].lastChild);
-    const btn = el("button", { class: "primary", text: i < N ? "Next constellation" : "See your score", style: "margin-top:8px", onclick: e => { e.target.remove(); next(); } }, part);
-    reveal(btn);
+    el("button", { class: "primary", text: i < N ? "Next constellation" : "See your score", style: "margin-top:8px", onclick: e => { e.target.remove(); next(); } }, box);
+    reveal(box.lastChild, "nearest");
   });
 }
 // Final card: the score, tonight's sky with all three in place, and the three cards.
@@ -312,7 +330,7 @@ function scoreCard() {
   el("div", { class: "note", text: "Tap a constellation to see its card again." }, sc);
   const icon = D.guide.name === "Moon" ? "🌙" : D.guide.kind === "body" ? "🪐" : "⭐";
   share(sc, `Noctle ${D.night} · 📍 ${D.place}, ${D.band}\n${icon} ${D.guide.name} · ${all.map(marksText).join(" ")}`);
-  reveal(sc, "start");
+  showStep(sc);
 }
 next();
 </script>
