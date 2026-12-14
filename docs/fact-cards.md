@@ -4,12 +4,9 @@ How the facts on each constellation card's back are designed, written, checked, 
 
 ## Current state
 
-The card back in the Variant C demo (`research/playtest/demo-c-2026-12-15.html`) shows three facts in the layout below: stars, story, and spot it. Story and spot it are written for 21 constellations:
+The card back in the Variant C demo (`research/playtest/demo-c-2026-12-15.html`) shows three facts in the layout below: stars, story, and spot it. Story and spot it are written and verified for all 46 pool constellations in `content/facts.yaml`, checked against Ridpath's *Star Tales* and the stick figures (see "Pilot results", "Starter batch", and "Core and Faint batches"). The build fails if any pool constellation is missing.
 
-- **Verified** for 20, in `content/facts.yaml`: the five pilot constellations (see "Pilot results") and every other Starter constellation (see "Starter batch").
-- **An unsourced draft** for Canis Minor, in `research/playtest/facts-draft.json`.
-
-Every other constellation falls back to three facts generated from the data:
+`research/playtest/facts-draft.json` holds the earlier unsourced drafts for 7 constellations; the demo build uses the verified facts in their place. For a constellation with no written facts, the demo falls back to three facts generated from the data:
 
 1. **Number of stick-figure stars.** From the line data.
 2. **Brightest star and where it is tonight.** The brightest catalogued star belonging to the constellation (not only the figure's stars, which can borrow a neighbor's), named from the IAU Catalog of Star Names; a star with no IAU name shows its designation and the Latin genitive ("β Monocerotis"). From the build-time sky assets and the engine.
@@ -191,10 +188,11 @@ Tau:
       checked: 2026-12-14
 ```
 
-The slots are `story` and `spot`, both required for every constellation in the file. Pool constellations not in the file show the facts generated from the data. Later slots in the same shape: `stars` (lines per named star, for "star to know"), `more`, and a `level` per spot-it line for harder hops over time.
+The slots are `story` and `spot`, and every pool constellation needs both. Later slots in the same shape: `stars` (lines per named star, for "star to know"), `more`, and a `level` per spot-it line for harder hops over time.
 
 `scripts/build-data.ts` checks the file with `scripts/facts.ts` and fails the build, listing every problem, if:
-- a constellation isn't in the pool, or has an unknown slot or an empty required slot;
+- a pool constellation has no entry, or an entry isn't a pool constellation;
+- an entry has an unknown slot or an empty required slot;
 - a line is over 120 characters or two sentences, or has an em dash or semicolon;
 - a line scores above Flesch-Kincaid grade 7;
 - a color word before a star name ("orange Aldebaran") doesn't match the star's color index under the style guide's bands;
@@ -226,6 +224,18 @@ The other 15 Starter constellations (Aquila, Auriga, Boötes, Carina, Centaurus,
 - **History instead of myth:** Crux (Greek stars of the centaur, named the Cross by sailors in the 1500s), Carina (split from the Argo in 1756), and Sagittarius (a Sumerian winged archer).
 - **Centaurus:** d3-celestial's vertex for α Centauri sits on Toliman (α Cen B, 1.35), not Rigil Kentaurus (α Cen A, −0.01), so the spot-it line describes the pair without naming them.
 - **Checks:** the color check matched "white Vega" inside "blue-white Vega"; it now matches whole color words only. Three lines over grade 7 were split into two sentences.
+
+## Core and Faint batches
+
+The 19 Core constellations and the 7 Faint ones left after Pisces, written and verified 2026-12-14 against Ridpath's *Star Tales* and the stick figures, completing all 46.
+
+- **Canis Minor:** Ridpath says Procyon ("before the dog") rises before Sirius, which holds at Greek latitudes but not in the south, where Sirius rises first. The line says "Seen from Greece". The draft's triangle with Betelgeuse and Sirius is gone (a hop to other constellations).
+- **Hydra:** the story is Apollo's lying crow (Corvus and Crater on the snake's back); the many-headed Hydra that Heracles fought is a different creature from the single-headed water snake in the sky.
+- **Mira** (Cetus): Ridpath gives no cycle length, so the line says only that it grows brighter and fainter.
+- **Myths told around:** Aquarius's abduction of Ganymede, Andromeda's and Perseus's violence, and Cancer's crushing are left out or told plainly.
+- **History instead of myth:** Camelopardalis, Monoceros, Canes Venatici, and Triangulum Australe were added by Dutch and Polish mapmakers and navigators, 1590s to 1687.
+- **Canes Venatici:** d3-celestial's vertex for α Canum Venaticorum is α¹ (5.6), not Cor Caroli (α², 2.9), so the spot-it line doesn't name the star (the same problem as Centaurus).
+- **Puppis:** its figure borrows γ² Velorum (1.8), brighter than Naos; the line names Naos as the constellation's brightest star, which Ridpath supports.
 
 ## Order of work
 

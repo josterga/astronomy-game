@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { checkFacts, colorWords, fkGrade, lineProblems, sentences, syllables } from "./facts";
 
-const pool = new Set(["Ori", "Tau"]);
+const pool = new Set(["Tau"]);
 const bv = new Map([
   ["Rigel", -0.03],
   ["Betelgeuse", 1.5],
@@ -77,12 +77,12 @@ describe("checkFacts", () => {
     });
   });
 
-  it("accepts an empty file", () => {
-    expect(checkFacts("", pool, bv)).toEqual({});
+  it("refuses a pool constellation with no entry", () => {
+    expect(() => checkFacts("", pool, bv)).toThrow("Tau: pool constellation has no facts");
   });
 
   it("refuses constellations outside the pool and unknown slots", () => {
-    expect(() => checkFacts(entry("Lyr"), pool, bv)).toThrow("Lyr: not a pool constellation");
+    expect(() => checkFacts(`${entry("Tau")}\n${entry("Lyr")}`, pool, bv)).toThrow("Lyr: not a pool constellation");
     expect(() => checkFacts(`${entry("Tau")}  more:\n${line("Extra.")}`, pool, bv)).toThrow('unknown slot "more"');
   });
 

@@ -1,7 +1,6 @@
 # Written card-back facts, keyed by constellation ID.
 # Rules: docs/fact-cards.md ("Style guide"). Checked by scripts/facts.ts at build time.
-# Each constellation listed here needs at least one `story` and one `spot` line.
-# Pool constellations not listed here show the facts generated from the data.
+# Every pool constellation needs an entry with at least one `story` and one `spot` line.
 
 Ori:
   story:
@@ -472,5 +471,91 @@ Vir:
   spot:
     - text: "Blue-white Spica, her ear of wheat, is by far her brightest star."
       source: "Ridpath, Star Tales (Virgo: Spica); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+# Faint batch
+
+Cam:
+  story:
+    - text: "The Greeks called giraffes 'camel leopards' for their long necks and spots. That's where its name comes from."
+      source: "Ridpath, Star Tales (Camelopardalis)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "It has no bright stars, just a few faint ones in a large, empty-looking patch of sky."
+      source: "Ridpath, Star Tales (Camelopardalis: no stars brighter than fourth magnitude)"
+      status: verified
+      checked: 2026-12-14
+
+Cnc:
+  story:
+    - text: "In Greek myth, a crab bit Heracles on the foot during a fight. The goddess Hera put it in the sky."
+      source: "Ridpath, Star Tales (Cancer)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "A faint Y of stars. Near its center lies the Beehive, a group of stars born together."
+      source: "Ridpath, Star Tales (Cancer: Praesepe, the Beehive); shape from the stick figure (d3-celestial)"
+      status: verified
+      checked: 2026-12-14
+
+CVn:
+  story:
+    - text: "A Polish astronomer made it in 1687. It shows 2 hunting dogs on a leash, held by the herdsman."
+      source: "Ridpath, Star Tales (Canes Venatici)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "Just 2 stars, joined by a single line. The brighter one is named for King Charles I of England."
+      source: "Ridpath, Star Tales (Canes Venatici: Cor Caroli); shape from the stick figure (d3-celestial)"
+      status: verified
+      checked: 2026-12-14
+
+Mon:
+  story:
+    - text: "The Greeks didn't know this unicorn. A Dutch mapmaker added it to a sky globe in 1612."
+      source: "Ridpath, Star Tales (Monoceros)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "Only faint stars, in a long, bent line with no bright star."
+      source: "shape from the stick figure (d3-celestial)"
+      status: verified
+      checked: 2026-12-14
+
+Pav:
+  story:
+    - text: "In Greek myth, Argus was a watchman with 100 eyes. The goddess Hera put his eyes on the peacock's tail."
+      source: "Ridpath, Star Tales (Pavo; Taurus: Argus)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "Blue-white Peacock, its brightest star, leads to a loose loop of fainter stars."
+      source: "shape from the stick figure (d3-celestial); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Phe:
+  story:
+    - text: "In one Roman telling, the phoenix lived for 500 years. Then a young phoenix was born from the old one."
+      source: "Ridpath, Star Tales (Phoenix, after Ovid)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "Faint stars make a triangle joined to a small loop. Orange Ankaa is the brightest."
+      source: "Ridpath, Star Tales (Phoenix: Ankaa); shape from the stick figure (d3-celestial); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Pup:
+  story:
+    - text: "In Greek myth, this is the back of the Argo, Jason's ship. Its brightest star, Naos, means 'ship' in Greek."
+      source: "Ridpath, Star Tales (Puppis)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "A long, bent line of stars. Blue-white Naos is its brightest star."
+      source: "Ridpath, Star Tales (Puppis: Naos); shape from the stick figure (d3-celestial); color from the star data's color index"
       status: verified
       checked: 2026-12-14

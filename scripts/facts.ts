@@ -79,7 +79,8 @@ export function lineProblems(text: string, bvByName: Map<string, number>): strin
 }
 
 /**
- * Parse and check the facts file. Throws with every problem listed if any line breaks a rule.
+ * Parse and check the facts file. Every pool constellation needs an entry. Throws with every problem
+ * listed if any entry or line breaks a rule.
  * `poolIds` are the pool constellations; `bvByName` maps IAU star names to their color index.
  */
 export function checkFacts(yamlText: string, poolIds: Set<string>, bvByName: Map<string, number>): Facts {
@@ -107,6 +108,7 @@ export function checkFacts(yamlText: string, poolIds: Set<string>, bvByName: Map
     }
     facts[id] = out;
   }
+  for (const id of poolIds) if (!(id in raw)) problems.push(`${id}: pool constellation has no facts`);
   if (problems.length) throw new Error(`content/facts.yaml:\n  ${problems.join("\n  ")}`);
   return facts;
 }
