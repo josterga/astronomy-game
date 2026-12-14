@@ -1,6 +1,6 @@
 import { marksText, nightLabel } from "../game/score";
 import { nightDate } from "../engine/night";
-import { canChangeLocation, currentStreak, finishNight, Store, type SavedLocation } from "../game/store";
+import { canChangeLocation, Store, type SavedLocation } from "../game/store";
 import { loadTonight, type Tonight, type TonightCard } from "../game/tonight";
 import { figureSvg } from "./card";
 import { h } from "./dom";
@@ -47,12 +47,6 @@ function renderNight(root: HTMLElement, store: Store, loc: SavedLocation, t: Ton
   const header = h("header", {}, root);
   const top = h("div", { class: "top" }, header);
   h("h1", { class: "brand", html: "<i>✦</i> Noctle" }, top);
-  const streakEl = h("span", { class: "streak" }, top);
-  const showStreak = () => {
-    const n = currentStreak(store.streak(), t.date);
-    streakEl.textContent = n ? `${n} ${n === 1 ? "night" : "nights"} in a row` : "";
-  };
-  showStreak();
   const sub = h("div", { class: "sub" }, header);
   sub.append(`Tonight's sky from ${loc.place} · ${nightLabel(t.date)} · ${t.time} `);
   const change = h("button", { class: "link", text: "Change", "aria-label": "Change location", onclick: changeLocation }, sub);
@@ -115,8 +109,6 @@ function renderNight(root: HTMLElement, store: Store, loc: SavedLocation, t: Ton
   const finishedBefore = saved.cards.length === t.cards.length && saved.cards.every((a) => a.drop);
 
   function finish() {
-    store.setStreak(finishNight(store.streak(), t.date));
-    showStreak();
     h("hr", { class: "divider" }, main);
     const sc = scoreCard(main, {
       tonight: t,

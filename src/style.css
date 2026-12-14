@@ -63,7 +63,6 @@ header { flex: none; padding-top: 14px; }
 .top { display: flex; justify-content: space-between; align-items: baseline; }
 .brand { font-size: 20px; font-weight: 700; letter-spacing: 0.02em; margin: 0; }
 .brand i { color: var(--accent); font-style: normal; }
-.streak { color: var(--accent); font-size: 13px; }
 .sub { color: var(--dim); font-size: 13px; }
 .lede { font-size: 18px; }
 .or { color: var(--dim); margin: 20px 0 6px; }

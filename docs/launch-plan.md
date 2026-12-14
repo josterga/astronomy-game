@@ -28,7 +28,7 @@ Game design is in [tonights-sky.md](tonights-sky.md). Each item below is marked 
 |---|---|---|
 | `engine/` | Night date (sunset to sunrise), guide choice and picking three constellations (used by the schedule generator), sky geometry (altitude/azimuth, sky-view projection, card projection) | No |
 | `data/` | Loads the compact star and constellation assets | No |
-| `store/` | Streak and history behind one interface; browser storage in launch 1, backend sync added in launch 2 | No |
+| `store/` | Location and tonight's progress in browser storage in launch 1; streak and history with the backend in launch 2 | No |
 | `ui/` | Progress row, cards and flip, tiers, sky view and tap to place, share | Yes |
 | `scripts/` | Build-time data conversion from d3-celestial, and the puzzle schedule per band | No |
 
@@ -50,8 +50,7 @@ The reference rules are `research/engine-spike/puzzles.py` (`run()`, `name_choic
 - location setup;
 - tonight's guide and three constellation cards;
 - the post-game sky;
-- share text;
-- the streak in browser storage.
+- share text.
 
 No accounts, no server, no analytics.
 
@@ -70,6 +69,7 @@ No accounts, no server, no analytics.
 **Adds:**
 - linked fact entries: names in a fact (constellations, stars, sights such as the Pleiades, terms) open their own fact card ([fact-cards.md](fact-cards.md));
 - an anonymous record of each finished puzzle (night, band, tier results, time), which enables the speed ranking ("faster than 72% of players tonight") and the success measures;
+- the streak (nights finished in a row), kept with the backend so it survives cleared browser storage and a new device. It needs a way to recognize a returning player without an account, such as an anonymous player ID or a restore code;
 - optional backup or sync of progress later.
 
 The frontend stays static and keeps working if the backend is unreachable.

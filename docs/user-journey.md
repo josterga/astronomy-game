@@ -28,7 +28,7 @@ Each step is marked:
 
 ## 2. Daily play (returning, not yet played tonight)
 
-1. Player opens the app and goes straight to tonight's guide and the first card **(proposed)**. The streak is visible in the header.
+1. Player opens the app and goes straight to tonight's guide and the first card **(proposed)**.
 2. Tonight's guide → three constellation cards in turn, each: tier 1 type → tier 2 name → card flips to its facts → tier 3 location, tapping the sky to place the outline and locking it in **(plan)**. The progress row at the top shows the three cards and the score as locked, current, or done, and taps scroll to them **(plan)**.
 3. After the third card, the score card **(plan)**.
 
@@ -36,14 +36,17 @@ Each step is marked:
 
 ## 3. Score card and already played tonight
 
-1. The score card shows: tonight's score out of 9, tonight's sky with all three constellations in place (tap one to return to its card), the share button, the streak, and one seasonal hook ("Leo arrives in your evening sky in about 3 weeks") **(plan)**.
+1. The score card shows: tonight's score out of 9, tonight's sky with all three constellations in place (tap one to return to its card), the share button, and one seasonal hook ("Leo arrives in your evening sky in about 3 weeks") **(plan)**.
 2. Reopening later the same night lands on the score card, not a new puzzle **(proposed)**, with a countdown to the next puzzle.
 
 A puzzle covers one night, sunset to sunrise, labeled with both dates ("Dec 13–14") **(plan)**. The next puzzle appears at local sunrise **(plan)**.
 
 **Open:** above the polar circles there are weeks with no sunset or no sunrise. Which fixed time replaces sunrise there? The engine uses 6am local solar time on days with no sunrise.
 
-## 4. Missed days and the streak
+## 4. Missed days and the streak (launch 2)
+
+The streak comes with launch 2's backend: browser storage alone loses it when site data is cleared ([launch-plan.md](launch-plan.md)). Launch 1 has no streak.
+
 
 1. The streak counts nights on which the puzzle was finished, whatever the score **(plan)**.
 2. Missing a night resets the streak **(proposed)**. On return the header shows the reset plainly, with no guilt screen.
@@ -60,9 +63,8 @@ A puzzle covers one night, sunset to sunrise, labeled with both dates ("Dec 13�
 
 ## 6. Changing location
 
-1. Location is set once and saved as the default **(plan)**. It can be changed only on a later puzzle day, before that day's puzzle is started: "Change" in the header is hidden on the night the location was set and once tonight's first answer is given **(plan)**. This keeps one puzzle per player per night, so the streak and the share text stay honest.
-2. The streak carries over a change of location **(plan)**.
-3. **(proposed)** With location permission granted, location is re-read at the start of each new puzzle day, so travel is picked up automatically.
+1. Location is set once and saved as the default **(plan)**. It can be changed only on a later puzzle day, before that day's puzzle is started: "Change" in the header is hidden on the night the location was set and once tonight's first answer is given **(plan)**. This keeps one puzzle per player per night, so the share text stays honest.
+2. **(proposed)** With location permission granted, location is re-read at the start of each new puzzle day, so travel is picked up automatically.
 
 ## 7. Progression moments
 
@@ -76,4 +78,4 @@ A puzzle covers one night, sunset to sunrise, labeled with both dates ("Dec 13�
 
 - **Bright high-latitude summer evenings:** sky computed for "1 hour after dark" instead of 9pm **(plan)**. **Open:** how is this time shown to the player? ("Tonight's sky at 22:40")
 - **Southern hemisphere bands:** own easy tier (Crux, Scorpius, Carina) **(plan)**.
-- **Cleared browser storage:** the streak is lost, since there are no accounts **(plan: no backend)**. **Open:** offer an export/import code in settings?
+- **Cleared browser storage:** location and tonight's progress are lost, and setup runs again **(plan: no backend in launch 1)**.

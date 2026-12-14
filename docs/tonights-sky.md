@@ -98,9 +98,8 @@ All open-source.
 - Mobile-first layout.
 - Post-game sky with all three constellations.
 - Share text with a copy button.
-- Streak, stored on the device.
 
-Not in v1: the atlas, hard mode, push reminders, friends or leaderboards, bonus cards ([bonus-cards.md](bonus-cards.md)).
+Not in v1: the streak (launch 2, with the backend; [launch-plan.md](launch-plan.md)), the atlas, hard mode, push reminders, friends or leaderboards, bonus cards ([bonus-cards.md](bonus-cards.md)).
 
 ## Success measures
 
@@ -125,7 +124,7 @@ Not in v1: the atlas, hard mode, push reminders, friends or leaderboards, bonus 
 | Pick from chips, or type the name? | Chips | Typing turns spelling ("Cassiopeia") into a second test and works against "winnable by a beginner". Typed answers are a candidate for hard mode. |
 | 4 guesses per card, or 6? (Variant B, tested) | 4 | The hint ladder has exactly 4 stages before the reveal; extra guesses would add no new information. |
 | Do picks depend on the player's progress? | No. Everyone in a band gets the same puzzle; progression changes only how cards look (star field, lines, hard mode) | The shared puzzle is what makes the share grid and the daily ritual work. |
-| Streak per day, or per card? | Per day, counted on finishing the daily set (win or lose) | A missed card doesn't break a beginner's streak, which protects the habit. |
+| Streak per day, or per card? (launch 2) | Per day, counted on finishing the daily set (win or lose) | A missed card doesn't break a beginner's streak, which protects the habit. |
 | How is location set? | Browser location, with a time zone estimate if declined | No technical question for the player; latitude decides which stars are visible, and a time zone alone can be 10–20° off in large zones. |
 | What do players call the anchor body? | "Tonight's guide" (e.g. "Tonight's guide: Jupiter") | "Anchor" is internal jargon. |
 | How are constellation names shown? | Latin name with the English meaning, e.g. "Pisces (two fish)" | Most names are Latin or Greek; the meaning helps beginners connect name and shape. |

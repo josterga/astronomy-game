@@ -33,7 +33,7 @@ To try the app on a phone, run `npm run dev:phone` and open the **Network** URL 
 
 1. **Setup** (first visit): the browser's location, or the nearest time-zone city picked from a list, preset from the browser's time zone. The location is saved as the default and can be changed ("Change" in the header) only on a later puzzle day, before that day's puzzle is started. The puzzle uses the latitude rounded to a 5° band; the place name shown and shared is the nearest time-zone city.
 2. **Night:** tonight's guide, a progress row, and three cards. Each card asks the type, then the name, flips to its facts, then asks the player to tap where the constellation sits on the sky around the guide. A placement counts if it's within half the figure's radius of its center, kept between 4° and 12° (`src/engine/figure.ts`).
-3. **Score card:** the score out of 9, the time until the next puzzle (local sunrise), Share (text, the phone's share menu, Copy), and tonight's sky with all three constellations; tapping one scrolls back to its card. The streak shows in the header.
+3. **Score card:** the score out of 9, the time until the next puzzle (local sunrise), Share (text, the phone's share menu, Copy), and tonight's sky with all three constellations; tapping one scrolls back to its card.
 
 The design direction (palette, dark only, scoring, share marks) is in `docs/design-direction.md`.
 
@@ -45,9 +45,8 @@ The design direction (palette, dark only, scoring, share marks) is in `docs/desi
 |---|---|
 | `noctle.location` | latitude, longitude, source (`gps` or `zone`), the place name, and the puzzle night it was set on |
 | `noctle.progress` | tonight's date, band, and the answers given on each card, saved after every answer; reopening resumes there, and a finished night reopens on its score card |
-| `noctle.streak` | the last finished night and the count; a missed night resets it |
 
-Clearing site data resets all three.
+Clearing site data resets both.
 
 ### Sky assets
 

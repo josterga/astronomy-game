@@ -25,13 +25,7 @@ export interface Progress {
   cards: CardAnswers[];
 }
 
-export interface Streak {
-  /** Evening date of the last finished night, or null. */
-  last: string | null;
-  count: number;
-}
-
-const KEYS = { location: "noctle.location", progress: "noctle.progress", streak: "noctle.streak" } as const;
+const KEYS = { location: "noctle.location", progress: "noctle.progress" } as const;
 
 function read<T>(store: Storage, key: string): T | null {
   try {
@@ -60,26 +54,6 @@ export class Store {
   setProgress(p: Progress): void {
     this.store.setItem(KEYS.progress, JSON.stringify(p));
   }
-
-  streak(): Streak {
-    return read<Streak>(this.store, KEYS.streak) ?? { last: null, count: 0 };
-  }
-  setStreak(s: Streak): void {
-    this.store.setItem(KEYS.streak, JSON.stringify(s));
-  }
-}
-
-const dayBefore = (date: string): string => new Date(Date.parse(`${date}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
-
-/** The streak after finishing the night of `date`: one more if the night before was finished, else 1. */
-export function finishNight(s: Streak, date: string): Streak {
-  if (s.last === date) return s;
-  return { last: date, count: s.last === dayBefore(date) ? s.count + 1 : 1 };
-}
-
-/** The streak to show on the night of `date`: it holds until a night is missed. */
-export function currentStreak(s: Streak, date: string): number {
-  return s.last === date || s.last === dayBefore(date) ? s.count : 0;
 }
 
 /**

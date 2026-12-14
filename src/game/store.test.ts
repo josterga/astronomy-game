@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canChangeLocation, currentStreak, finishNight, Store } from "./store";
+import { canChangeLocation, Store } from "./store";
 
 class MemoryStorage implements Storage {
   private m = new Map<string, string>();
@@ -25,27 +25,8 @@ describe("store", () => {
 
   it("ignores unreadable saved values", () => {
     const m = new MemoryStorage();
-    m.setItem("noctle.streak", "{not json");
-    expect(new Store(m).streak()).toEqual({ last: null, count: 0 });
-  });
-});
-
-describe("streak", () => {
-  it("grows on consecutive nights and restarts after a missed one", () => {
-    let s = finishNight({ last: null, count: 0 }, "2026-12-14");
-    expect(s).toEqual({ last: "2026-12-14", count: 1 });
-    s = finishNight(s, "2026-12-15");
-    expect(s.count).toBe(2);
-    expect(finishNight(s, "2026-12-15")).toBe(s);
-    expect(finishNight(s, "2026-12-17").count).toBe(1);
-    expect(finishNight({ last: "2026-12-31", count: 4 }, "2027-01-01").count).toBe(5);
-  });
-
-  it("shows the streak until a night is missed", () => {
-    const s = { last: "2026-12-15", count: 3 };
-    expect(currentStreak(s, "2026-12-15")).toBe(3);
-    expect(currentStreak(s, "2026-12-16")).toBe(3);
-    expect(currentStreak(s, "2026-12-17")).toBe(0);
+    m.setItem("noctle.location", "{not json");
+    expect(new Store(m).location()).toBeNull();
   });
 });
 
