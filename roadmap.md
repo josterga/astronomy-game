@@ -4,18 +4,17 @@
 
 ## Current progress
 <!-- updated 2026-12-14 on scratch/pool-curation @ 46ede9c + pool audit commit -->
-Design settled on Variant C as the core loop: tonight's guide plus three constellation cards, each identified by type, name, and location, with flip-to-facts cards, a progress row, and a clean zoomed sky ([docs/tonights-sky.md](docs/tonights-sky.md)). Engine proven in a Python spike ([docs/engine-spike.md](docs/engine-spike.md)); the playable mockup is `research/playtest/demo-c-2026-12-13.html`. Name chosen: Noctle, "a nightly star hop". Fact cards planned ([docs/fact-cards.md](docs/fact-cards.md)). Two launches planned: a static demo on GitHub Pages, then a light backend ([docs/launch-plan.md](docs/launch-plan.md)). Development is local for now: no remote repository or domain. No production code yet. Constellation pool audited per latitude band ([docs/constellation-pool.md](docs/constellation-pool.md)): guide stars to magnitude 2.0, a 15° altitude floor, and three difficulty levels (Starter, Core, Faint) are decided. Open: how per-player difficulty fits a puzzle shared by everyone in a band.
+Design settled on Variant C as the core loop: tonight's guide plus three constellation cards, each identified by type, name, and location, with flip-to-facts cards, a progress row, and a clean zoomed sky ([docs/tonights-sky.md](docs/tonights-sky.md)). Engine proven in a Python spike ([docs/engine-spike.md](docs/engine-spike.md)); the playable mockup is `research/playtest/demo-c-2026-12-13.html`. Name chosen: Noctle, "a nightly star hop". Fact cards planned ([docs/fact-cards.md](docs/fact-cards.md)). Two launches planned: a static demo on GitHub Pages, then a light backend ([docs/launch-plan.md](docs/launch-plan.md)). Development is local for now: no remote repository or domain. No production code yet. Constellation pool audited per latitude band ([docs/constellation-pool.md](docs/constellation-pool.md)): guide stars to magnitude 2.0, a 15° altitude floor, and three difficulty levels (Starter, Core, Faint) as constellation labels are decided. Everyone in a band gets the same puzzle; progression only changes how cards look.
 
 ## Next steps
-1. Decide how difficulty levels fit the shared puzzle (open question in `docs/tonights-sky.md`): levels shape the one shared puzzle, or each player gets their own picks.
-2. Rename "Tonight's Sky" to Noctle in the README and docs.
-3. Scaffold the app locally: Vite + TypeScript, mobile-first, with the module layout in `docs/launch-plan.md`. Development stays local; no remote repository or domain yet.
-4. Build-time data script: compact star, line, name, type, and fact assets from d3-celestial.
-5. Port the engine to TypeScript (night date, guide, three picks with deterministic replay, bonus, sky geometry) and test it against the Python spike for the same nights and places.
-6. Fact cards: style guide, then a pilot of five constellations (Orion, Ursa Major, Cassiopeia, Taurus, Pisces) on the demo's card back (`docs/fact-cards.md`).
-7. Build the UI from the Variant C demo: location setup, progress row, flip cards, tiers, zoomed sky with drag, bonus, share, atlas and streak in browser storage.
-8. Launch 1: deploy to GitHub Pages by hand, then automate with GitHub Actions.
-9. Launch 2: choose the backend (recommended: Cloudflare Workers + D1), then add anonymous puzzle records, success measures, and the speed ranking.
+1. Rename "Tonight's Sky" to Noctle in the README and docs.
+2. Scaffold the app locally: Vite + TypeScript, mobile-first, with the module layout in `docs/launch-plan.md`. Development stays local; no remote repository or domain yet.
+3. Build-time data script: compact star, line, name, type, and fact assets from d3-celestial.
+4. Port the engine to TypeScript (night date, guide, three picks with deterministic replay, bonus, sky geometry) and test it against the Python spike for the same nights and places.
+5. Fact cards: style guide, then a pilot of five constellations (Orion, Ursa Major, Cassiopeia, Taurus, Pisces) on the demo's card back (`docs/fact-cards.md`).
+6. Build the UI from the Variant C demo: location setup, progress row, flip cards, tiers, zoomed sky with drag, bonus, share, atlas and streak in browser storage.
+7. Launch 1: deploy to GitHub Pages by hand, then automate with GitHub Actions.
+8. Launch 2: choose the backend (recommended: Cloudflare Workers + D1), then add anonymous puzzle records, success measures, and the speed ranking.
 
 ## Ideas
 - **Domain and remote repository**: claim a Noctle domain (noctle.com is taken; .app or .game) and create the GitHub repository. Status: deferred until launch 1 (development is local for now)
@@ -42,6 +41,8 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Rename to "Constellations"**: the most obvious name, and a sibling to NYT's *Connections*. It fits as a buyer's rename ("NYT Constellations") more than as the indie launch name: hard to find by search, descriptive so hard to trademark, crowded by Constellationdle, Constellate, and Constelly, and easily confused with *Connections*. Meanwhile it works as the descriptor beside a distinctive brand, e.g. "Star Hop: a nightly constellations game". Status: idea
 - **North star: picked up by NYT Games**: the long-shot outcome to design toward: a ritual simple enough to share, clean IP, and a name ready for a trademark filing. Status: idea
 - **Rank-3 constellations in the pool**: small, recognizable figures outside d3-celestial ranks 1–2 (Lepus, Corvus, Delphinus, Sagitta, Triangulum, Coma Berenices, Corona Australis, Lupus). Status: idea, untested (`docs/constellation-pool.md`)
+- **Per-player picks by difficulty** (Starter favored in week 1, Faint from month 2): Status: dropped (2026-12-14, everyone in a band must get the same puzzle)
+- **Difficulty levels in the shared picks**: use the levels in the one shared puzzle, e.g. at most one Faint per night. Status: idea
 - **Rename card steps or difficulty levels**: both were called "tiers" (type → name → location steps on a card, and constellation difficulty). Status: idea
 - **Push reminders**: Status: idea, after v1
 - **Friends or leaderboards**: Status: idea, after v1
@@ -52,6 +53,7 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Deep-sky objects**: Status: dropped for v1
 
 ## Done
+- 2026-12-14 Decided: picks are the same for everyone in a band; progression changes only card visuals (`docs/tonights-sky.md`)
 - 2026-12-14 Decided: difficulty levels Starter (19), Core (19), Faint (8) (`docs/constellation-pool.md`, `docs/constellation-types.md`)
 - 2026-12-14 Decided: guide stars to magnitude 2.0, altitude floor 15° for picks (`docs/constellation-pool.md`)
 - 2026-12-14 Constellation pool audit per latitude band: `pool_bands.py`, `GUIDE_MAG` setting, and results (`docs/constellation-pool.md`)

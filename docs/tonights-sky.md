@@ -60,20 +60,21 @@ Played in the mockup ([playtest-notes.md](playtest-notes.md)); the core loop abo
 | Principle | Mechanic |
 |---|---|
 | Goal-oriented | Nightly: three constellation cards, three tiers each, plus bonuses. Seasonal: fill your sky atlas. |
-| Progress over time and intensification | Cards start with only the constellation's own stars; background stars are added over the first weeks. Harder constellations join the pool over time. Hard mode shows the full star field and removes line drawings. |
+| Progress over time and intensification | Cards start with only the constellation's own stars; background stars are added over the first weeks. Hard mode shows the full star field and removes line drawings. |
 | Feedback | Every tier ends with its answer shown, and the location tier places the constellation on the real sky around the guide, which teaches the map. The post-game sky shows all three in place. |
 | Social | Same puzzle for everyone in a latitude band. Share grid, one mark per tier per constellation plus bonuses: `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥 · 35°N` |
 | Loop of incompleteness | (a) Atlas: "17/23 found, 3 still in tonight's sky". (b) Seasonal: "Leo arrives in your evening sky in about 3 weeks". (c) Bonus ★ slots stay empty until the Moon or a planet comes back. |
 
 ## Progression
 
-- **Week 1 (guided):** cards show only the constellation's own stars, and picks favor the Starter level. Target about 85% wins.
+- **Week 1 (guided):** cards show only the constellation's own stars. Target about 85% wins.
 - **Weeks 2–4:** background stars to magnitude 4 are added ("mixed").
-- **Month 2 and on:** the Faint level joins the pool, and hard mode (full star field to magnitude 5, lines off) unlocks.
-- **Difficulty levels** ([constellation-pool.md](constellation-pool.md)):
-  - **Starter** (19), favored in week 1: Orion, Ursa Major, Ursa Minor, Cassiopeia, Cygnus, Lyra, Aquila, Leo, Gemini, Taurus, Auriga, Boötes, Pegasus, Canis Major, Scorpius, Sagittarius, Crux, Centaurus, Carina.
-  - **Core** (19), from week 1: Perseus, Andromeda, Aries, Canis Minor, Virgo, Corona Borealis, Hercules, Draco, Cepheus, Ophiuchus, Libra, Capricornus, Aquarius, Cetus, Hydra, Eridanus, Piscis Austrinus, Vela, Triangulum Australe.
-  - **Faint** (8), from month 2: Camelopardalis, Canes Venatici, Monoceros, Cancer, Pisces, Puppis, Phoenix, Pavo.
+- **Month 2 and on:** hard mode (full star field to magnitude 5, lines off) unlocks.
+- **Same puzzle for everyone:** progression changes how a player's cards look, never which constellations are picked. Everyone in a band gets the same guide and the same three constellations.
+- **Difficulty levels** label each constellation by how bright and distinctive its figure is ([constellation-pool.md](constellation-pool.md)):
+  - **Starter** (19): Orion, Ursa Major, Ursa Minor, Cassiopeia, Cygnus, Lyra, Aquila, Leo, Gemini, Taurus, Auriga, Boötes, Pegasus, Canis Major, Scorpius, Sagittarius, Crux, Centaurus, Carina.
+  - **Core** (19): Perseus, Andromeda, Aries, Canis Minor, Virgo, Corona Borealis, Hercules, Draco, Cepheus, Ophiuchus, Libra, Capricornus, Aquarius, Cetus, Hydra, Eridanus, Piscis Austrinus, Vela, Triangulum Australe.
+  - **Faint** (8): Camelopardalis, Canes Venatici, Monoceros, Cancer, Pisces, Puppis, Phoenix, Pavo.
 - **Seasons:** the guide and its neighborhood follow the sky, so about a quarter of the pool changes each season without extra design work.
 - **Repeats:** constellations recur across a week by design. Ones not named correctly come back sooner (spaced repetition).
 
@@ -123,6 +124,7 @@ Not in v1: hard mode, push reminders, friends or leaderboards, more than 2 bonus
 | Is it OK for constellations to repeat? | Yes | Seeing the same patterns across a week reinforces learning. |
 | Pick from chips, or type the name? | Chips | Typing turns spelling ("Cassiopeia") into a second test and works against "winnable by a beginner". Typed answers are a candidate for hard mode. |
 | 4 guesses per card, or 6? (Variant B, tested) | 4 | The hint ladder has exactly 4 stages before the reveal; extra guesses would add no new information. |
+| Do picks depend on the player's progress? | No. Everyone in a band gets the same puzzle; progression changes only how cards look (star field, lines, hard mode) | The shared puzzle is what makes the share grid and the daily ritual work. |
 | Streak per day, or per card? | Per day, counted on finishing the daily set (win or lose) | A missed card doesn't break a beginner's streak, which protects the habit. |
 | How is location set? | Browser location, with a time zone estimate if declined | No technical question for the player; latitude decides which stars are visible, and a time zone alone can be 10–20° off in large zones. |
 | What do players call the anchor body? | "Tonight's guide" (e.g. "Tonight's guide: Jupiter") | "Anchor" is internal jargon. |
@@ -140,5 +142,3 @@ Not in v1: hard mode, push reminders, friends or leaderboards, more than 2 bonus
 - How many tries per tier: one (as in the demo), or more than one?
 - How is the location tier scored? The demo counts within 12° of the center as correct.
 - On bright-Moon nights, should picks be limited to constellations with bright stars?
-- Difficulty levels follow each player's progress, but everyone in a band shares one puzzle. Do the levels shape the shared puzzle (for example, Faint only on some nights for everyone), or does each player get their own picks and give up the shared puzzle?
-- Does every guide's neighborhood offer enough easiest-tier constellations for week 1?

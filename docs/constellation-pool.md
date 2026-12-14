@@ -90,13 +90,14 @@ Constellations used per band: 31 / 36 / 39 / 40 / 45 / 38 of 46 at 55° / 45° /
 - **Guide star limit: magnitude 2.0.** It is the only change tested that gives Ursa Major a fair share.
 - **Altitude floor for picks: 15°.** It brings Canis Major in at 45° and Scorpius at 35°. The cost is figures low in the sky, sometimes behind trees, buildings, or haze.
 - **Difficulty tiers:** accepted as proposed below, named Starter, Core, and Faint.
+- **Picks are the same for every player.** Tiers label constellations; they do not change which constellations a player gets, because everyone in a band shares one puzzle. The per-player plan (favor tier 1 in week 1, hold tier 3 until month 2) is dropped.
 - **Rank-3 additions:** small, recognizable figures outside the pool (Lepus, Corvus, Delphinus, Sagitta, Triangulum, Coma Berenices, Corona Australis, Lupus) are untested here.
 
 ## Difficulty tiers
 
-Three tiers, matching the progression in `tonights-sky.md`: week 1 favors tier 1, tier 2 is the everyday pool, tier 3 joins from month 2. Placement is by how bright the figure's stars are and how distinctive its shape is.
+Three tiers. As first proposed, week 1 favored tier 1 and tier 3 joined from month 2; that per-player plan is dropped (see Decisions). Placement is by how bright the figure's stars are and how distinctive its shape is.
 
-| Tier | When | Constellations |
+| Tier | First proposed for | Constellations |
 |---|---|---|
 | 1, starter (19) | Favored in week 1 | Orion, Ursa Major, Ursa Minor, Cassiopeia, Cygnus, Lyra, Aquila, Leo, Gemini, Taurus, Auriga, Boötes, Pegasus, Canis Major, Scorpius, Sagittarius, Crux, Centaurus, Carina |
 | 2, core (19) | From week 1, after tier 1 | Perseus, Andromeda, Aries, Canis Minor, Virgo, Corona Borealis, Hercules, Draco, Cepheus, Ophiuchus, Libra, Capricornus, Aquarius, Cetus, Hydra, Eridanus, Piscis Austrinus, Vela, Triangulum Australe |
@@ -115,4 +116,4 @@ Checked against the nightly neighbourhoods at the chosen settings, with the guid
 | 0° | 95% | 38% | 92% | 15% |
 | −30° | 91% | 32% | 89% | 18% |
 
-So "favor tier 1" works as a preference, not a filter: almost every night has at least one tier-1 card, and about half have three. Holding tier 3 back until month 2 leaves 8–11% of nights short of three cards unless the guide choice prefers guides with enough tier 1–2 neighbours.
+Kept as the record of the per-player plan: "favor tier 1" would have worked as a preference, not a filter: almost every night has at least one tier-1 card, and about half have three. Holding tier 3 back until month 2 leaves 8–11% of nights short of three cards unless the guide choice prefers guides with enough tier 1–2 neighbours.

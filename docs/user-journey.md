@@ -91,9 +91,9 @@ A constellation counts as found only when guessed correctly **(plan)**. One reve
 
 | When | What changes | Player is told? |
 |---|---|---|
-| Week 1 | Guided: own stars only, easiest tier favored **(plan)** | Proposed: no message, it's the default |
+| Week 1 | Guided: own stars only **(plan)** | Proposed: no message, it's the default |
 | Weeks 2–4 | Background stars added, hints fade **(plan)** | **Open:** one-line notice ("Cards now show the stars around each pattern") or silent? |
-| Month 2 | Harder tier joins the pool **(plan)** | Proposed: one-time notice |
+| Month 2 | Hard mode unlocks **(plan)** | Proposed: one-time notice |
 | Hard mode unlock | Lines removed **(plan, after v1)** | Proposed: unlock moment on Summary |
 | New season | About a quarter of the pool changes **(plan)** | Proposed: Summary hook names arriving constellations |
 
