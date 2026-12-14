@@ -69,8 +69,8 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Clearer guide wording**: "Tonight's guide" doesn't say what it means; reshape it to something like "Tonight's constellations are near the star ___" (or planet). Status: idea
 - **Progress chips update per question**: each slot fills in as its questions are answered (a mark per tier as it happens), and the constellation's figure is drawn in the slot after question 2 rather than after the location. Status: idea
 - **Action buttons on the right**: move Next, Lock in, and similar buttons to the right side of the screen, within thumb reach. Status: idea
-- **Better-defined facts**: settle the card-back facts, e.g. how many stars it has, its historical or mythological story, and one more to choose. Builds on the planned card back (spot it, story, star to know, tonight). Status: idea, feeds `docs/fact-cards.md`
-- **Share on the score screen without scrolling**: the share text sits below the fold. Either build it into the score screen (for example the progress chips as the share display) or open a modal to copy or share directly. Status: idea
+- **Better-defined facts**: the card back shows three facts: how many stars make up the figure, its story (history or myth), and how to spot it, last as the lead-in to finding it on the sky; star to know and tonight move behind the optional "more" tap. Status: decided (2026-12-14), in `docs/fact-cards.md`
+- **Share modal**: the score screen's Share button opens a modal with the share text, the phone's share sheet (Web Share API) where available, and Copy, so sharing never needs scrolling. Status: decided (2026-12-14), in `docs/tonights-sky.md`
 
 ## Done
 - 2026-12-14 Lines toggle dropped; `docs/user-journey.md`, `docs/competitors.md`, and the design doc's MVP and repeats brought up to date (no atlas, no per-player spaced repetition)

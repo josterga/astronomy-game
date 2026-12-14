@@ -36,13 +36,12 @@ Anything else is optional and can wait behind a "more" tap.
 | Slot | Kind | Example (Taurus) |
 |---|---|---|
 | Name and figure | Data | Taurus, the bull · Animal |
-| **Spot it** | Written | A V of stars makes the bull's face, with orange Aldebaran as its eye. |
+| **Stars** | Data | 12 stars make up its figure. |
 | **Story** | Written | In Greek myth, Zeus became a white bull to carry off Europa. |
-| **Star to know** | Data plus written | Aldebaran, "the follower" in Arabic: it follows the Pleiades across the sky. Glows orange. |
-| **Tonight** | Computed | High in the east, upper left of Saturn. Climbing; best around midnight. |
-| More (tap) | Written, optional | Binocular sight: the Pleiades star cluster, on the bull's shoulder. |
+| **Spot it** | Written | A V of stars makes the bull's face, with orange Aldebaran as its eye. |
+| More (tap) | Optional | **Star to know** (data plus written): Aldebaran, "the follower" in Arabic: it follows the Pleiades across the sky. Glows orange. **Tonight** (computed): high in the east, upper left of Saturn; climbing, best around midnight. **Sight** (written): the Pleiades star cluster, on the bull's shoulder. |
 
-Each line is at most about 120 characters, and four short lines fit a phone screen without scrolling.
+The three facts on the card back are its stars, its story (history or myth), and how to spot it. Spot it comes last because it leads straight into finding the constellation on the sky. Each line is at most about 120 characters, and three short lines fit a phone screen without scrolling.
 
 ## Computed vs written
 
