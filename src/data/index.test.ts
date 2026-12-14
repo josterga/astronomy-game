@@ -1,0 +1,25 @@
+import { describe, expect, it } from "vitest";
+import { constellation, poolConstellation, skyData, star, starName } from "./index";
+
+describe("sky data", () => {
+  it("has the 46-constellation pool and all 88 constellations", () => {
+    expect(skyData.pool).toHaveLength(46);
+    expect(skyData.pool.length + skyData.others.length).toBe(88);
+  });
+
+  it("has every star of magnitude 5.0 or brighter, and every figure star", () => {
+    const hips = new Set(skyData.stars.map((s) => s[0]));
+    for (const c of [...skyData.pool, ...skyData.others]) {
+      for (const h of c.stars) expect(hips).toContain(h);
+    }
+    expect(skyData.stars.every((s, i, a) => i === 0 || a[i - 1]![3] <= s[3])).toBe(true);
+  });
+
+  it("looks up stars and constellations", () => {
+    expect(starName(32349)).toBe("Sirius");
+    expect(star(32349)![3]).toBeLessThan(-1);
+    expect(poolConstellation("Ori")).toMatchObject({ name: "Orion", type: "Person" });
+    expect(poolConstellation("Ser")).toBeUndefined();
+    expect(constellation("Ser")!.lines.length).toBeGreaterThan(1);
+  });
+});

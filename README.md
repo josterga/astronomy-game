@@ -7,12 +7,15 @@ A nightly star hop: a daily browser game that teaches beginners to recognize the
 The game is a Vite + TypeScript web app, mobile-first, in `src/`:
 
 - `src/engine/`: night date, guide, picks, and sky geometry; no DOM.
+- `src/data/`: loads the compact sky assets; no DOM.
 - `src/ui/`: everything drawn on screen.
+- `scripts/`: build-time data conversion, run by Node.
 
-Prerequisites: Node.js 22.12 or later, npm.
+Prerequisites: Node.js 22.18 or later (it runs the TypeScript in `scripts/` directly), npm.
 
 ```sh
 npm install        # once
+npm run data       # rebuild the sky assets (dev, test, typecheck, and build run it first)
 npm run dev        # local dev server with hot reload
 npm test           # unit tests (Vitest)
 npm run typecheck  # TypeScript check
@@ -21,6 +24,16 @@ npm run preview    # serve dist/ locally
 ```
 
 The build uses relative asset paths, so `dist/` works from any folder on a static host.
+
+### Sky assets
+
+`scripts/build-data.ts` reads the d3-celestial copy in `research/engine-spike/data/` and the type table in `docs/constellation-types.md`, and writes `src/data/generated/sky.json` (gitignored, about 116 KB, 50 KB gzipped):
+
+- every star of magnitude 5.0 or brighter, plus every stick-figure star, with proper names and Bayer or Flamsteed designations;
+- all 88 stick figures, with vertices exactly as in d3-celestial so the engine matches the Python reference;
+- the pool (d3-celestial ranks 1 and 2, 46 constellations) with each one's type, figure, and difficulty.
+
+The script stops with an error if a pool constellation has no row in the type table, or a row names a constellation outside the pool. It lists stick-figure vertices with no catalogue star within 0.05°.
 
 ## Research spike
 

@@ -4,3 +4,4 @@ research/engine-spike/out/
 .DS_Store
 node_modules/
 dist/
+src/data/generated/
