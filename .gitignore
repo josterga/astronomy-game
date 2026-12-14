@@ -5,3 +5,4 @@ research/engine-spike/out/
 node_modules/
 dist/
 src/data/generated/
+public/puzzles/

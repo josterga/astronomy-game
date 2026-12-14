@@ -20,6 +20,16 @@ export function starName(hip: number): string | undefined {
   return skyData.names[hip];
 }
 
+/** IAU name, else designation plus the constellation's genitive ("β Monocerotis"), else "HIP <number>". */
+export function starLabel(hip: number): string {
+  const name = skyData.names[hip];
+  if (name) return name;
+  const desig = skyData.desigs[hip];
+  const con = skyData.starCons[hip];
+  const gen = con ? constellationById.get(con)?.genitive : undefined;
+  return desig && gen ? `${desig} ${gen}` : `HIP ${hip}`;
+}
+
 export function poolConstellation(id: string): PoolConstellation | undefined {
   return poolById.get(id);
 }

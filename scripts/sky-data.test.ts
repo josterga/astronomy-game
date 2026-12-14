@@ -102,6 +102,7 @@ describe("buildSkyData", () => {
   it("takes names from the IAU list and fixes designations", () => {
     expect(data.names).toEqual({ 1: "Alpha" });
     expect(data.desigs).toEqual({ 1: "α", 2: "υ3", 3: "ζ", 5: "β" });
+    expect(data.starCons).toEqual({ 1: "Ori", 2: "Ori", 3: "Ser", 5: "Ori" });
   });
 
   it("applies IAU constellation names and genitives", () => {

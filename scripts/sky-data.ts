@@ -181,12 +181,14 @@ export function buildSkyData(src: SkySources, types: TypeRow[]): { data: SkyData
   const iau = parseIauNames(src.iauNames);
   const names: Record<string, string> = {};
   const desigs: Record<string, string> = {};
+  const starCons: Record<string, string> = {};
   for (const [hip] of stars) {
     const name = iau.get(hip);
-    const desig = src.starnames[String(hip)]?.desig;
+    const info = src.starnames[String(hip)];
     if (name) names[hip] = name;
-    if (desig) desigs[hip] = fixDesig(desig);
+    if (info?.desig) desigs[hip] = fixDesig(info.desig);
+    if (info?.c) starCons[hip] = info.c;
   }
 
-  return { data: { stars, maxMag: MAX_MAG, names, desigs, pool, others }, report: { unmatched } };
+  return { data: { stars, maxMag: MAX_MAG, names, desigs, starCons, pool, others }, report: { unmatched } };
 }

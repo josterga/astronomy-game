@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { constellation, poolConstellation, skyData, star, starName } from "./index";
+import { constellation, poolConstellation, skyData, star, starLabel, starName } from "./index";
 
 describe("sky data", () => {
   it("has the 46-constellation pool and all 88 constellations", () => {
@@ -37,6 +37,12 @@ describe("sky data", () => {
     expect(starName(33856)).toBe("Nganurganity");
     expect(poolConstellation("Cru")!.genitive).toBe("Crucis");
     expect(poolConstellation("Mon")!.genitive).toBe("Monocerotis");
+  });
+
+  it("labels stars by IAU name, else designation and genitive", () => {
+    expect(starLabel(32349)).toBe("Sirius");
+    expect(starLabel(39953)).toBe("γ2 Velorum");
+    expect(starLabel(30867)).toBe("β Monocerotis");
   });
 
   it("includes Mira on the Cetus figure", () => {

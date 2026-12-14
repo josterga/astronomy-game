@@ -15,7 +15,7 @@ Prerequisites: Node.js 22.18 or later (it runs the TypeScript in `scripts/` dire
 
 ```sh
 npm install        # once
-npm run data       # rebuild the sky assets (dev, test, typecheck, and build run it first)
+npm run data       # rebuild the sky assets and the schedule (dev, test, typecheck, and build run it first)
 npm run dev        # local dev server with hot reload
 npm test           # unit tests (Vitest)
 npm run typecheck  # TypeScript check
@@ -36,11 +36,22 @@ The build uses relative asset paths, so `dist/` works from any folder on a stati
 
 The script stops with an error if a pool constellation has no row in the type table, or a row names a constellation outside the pool. It lists stick-figure vertices with no catalogue star within 0.05°.
 
+### Puzzle schedule
+
+`scripts/build-schedule.ts` runs the engine for all 37 latitude bands and writes `public/puzzles/<band>.json` (gitignored, about 90 KB per band, 8 KB gzipped), which the build copies to `dist/puzzles/`. Each file has the same shape as `research/engine-spike/schedule.py`'s output: each night's guide (ID and display name) and its three constellations in play order, each with its 4 name choices. Optional arguments set the start date and the number of nights (defaults: 2026-12-01, 400):
+
+```sh
+node scripts/build-schedule.ts 2026-12-01 400
+```
+
+The app fetches only the player's band (`src/data/schedule.ts`).
+
 ### Engine
 
 - `puzzles.ts`: the nightly rules (guide, constellations around it, three picks in play order, name chips) for a latitude band.
 - `night.ts`: which evening's puzzle is being played. A new puzzle starts at local sunrise; where the sun doesn't rise or set that day, at 6am local solar time.
 - `geometry.ts`: the sky at 9pm local solar time for an exact place: guide position, card drawings, and the whole-sky dome.
+- `schedule.ts`: one band's schedule, as the build writes it.
 - `band.ts`: latitude bands and their labels.
 
 The tests compare the engine with the Python reference using fixtures in `src/engine/fixtures/`: every night of the 400-night schedule for five bands (`picks.json`), and `build.py`'s sky data for five places (`geometry.json`). After a rule change in the Python, regenerate them:

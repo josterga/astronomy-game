@@ -39,6 +39,8 @@ export interface SkyData {
   names: Record<string, string>;
   /** Bayer or Flamsteed designations by Hipparcos number, e.g. "α". */
   desigs: Record<string, string>;
+  /** Each star's constellation ID by Hipparcos number. */
+  starCons: Record<string, string>;
   /** Pool constellations, sorted by ID. */
   pool: PoolConstellation[];
   /** All other constellations, sorted by ID. */
