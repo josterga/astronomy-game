@@ -65,8 +65,8 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
 
   // 1 · Type
   h("div", { class: "step", text: "1 · Type" }, flow);
-  h("h2", { text: "Is it an animal, a person, a creature, or an object?" }, flow);
-  const t1 = h("div", { class: "chips" }, flow);
+  h("h2", { text: "What is this constellation a picture of?" }, flow);
+  const t1 = h("div", { class: "chips grid" }, flow);
   const typeButtons = TYPES.map((ty) => h("button", { text: ty, onclick: () => chooseType(ty) }, t1));
   function chooseType(ty: string) {
     if (answers.type) return;
@@ -88,7 +88,7 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
   function nameStep(box: HTMLElement) {
     h("div", { class: "step", text: "2 · Name" }, box);
     h("h2", { text: `Which ${c.type.toLowerCase()} is it?` }, box);
-    const t2 = h("div", { class: "chips" }, box);
+    const t2 = h("div", { class: "chips grid" }, box);
     const nameButtons = c.choices.map((u) =>
       h("button", { html: `${u.name}<small>${u.figure.toLowerCase()}</small>`, "data-id": u.id, onclick: () => chooseName(u.id) }, t2),
     );
@@ -132,11 +132,13 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
       lock.disabled = false;
     };
     svg.addEventListener("click", (e) => { if (!locked) moveTo(svgPoint(svg, e)); });
-    const lock = h("button", { class: "primary", text: "Lock in", disabled: "", onclick: () => lockIn() }, below);
+    // Lock in stays pinned to the bottom of the screen while the sky is in view.
+    const bar = h("div", { class: "action-bar" }, below);
+    const lock = h("button", { class: "primary", text: "Lock in", disabled: "", onclick: () => lockIn() }, bar);
     function lockIn() {
       if (locked || !pos) return;
       locked = true;
-      lock.disabled = true;
+      bar.remove();
       answers.drop = [Math.round(pos[0] * 1e4) / 1e4, Math.round(pos[1] * 1e4) / 1e4];
       const miss = missDegrees(pos, [c.geo.alt, c.geo.az], t.guide.az);
       const ok = miss <= c.pass;

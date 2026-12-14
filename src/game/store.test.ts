@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { currentStreak, finishNight, Store } from "./store";
+import { canChangeLocation, currentStreak, finishNight, Store } from "./store";
 
 class MemoryStorage implements Storage {
   private m = new Map<string, string>();
@@ -46,5 +46,17 @@ describe("streak", () => {
     expect(currentStreak(s, "2026-12-15")).toBe(3);
     expect(currentStreak(s, "2026-12-16")).toBe(3);
     expect(currentStreak(s, "2026-12-17")).toBe(0);
+  });
+});
+
+describe("changing location", () => {
+  const loc = { lat: 36.75, lon: -119.77, source: "gps" as const, place: "Los Angeles", setFor: "2026-12-14" };
+  const none = (date: string) => ({ date, band: "35N", cards: [] });
+  it("waits for the next puzzle day after setting it", () => {
+    expect(canChangeLocation(loc, none("2026-12-14"), "2026-12-14")).toBe(false);
+    expect(canChangeLocation(loc, none("2026-12-15"), "2026-12-15")).toBe(true);
+  });
+  it("is locked once tonight's puzzle is started", () => {
+    expect(canChangeLocation(loc, { date: "2026-12-15", band: "35N", cards: [{ type: "Animal" }] }, "2026-12-15")).toBe(false);
   });
 });

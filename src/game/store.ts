@@ -7,6 +7,8 @@ export interface SavedLocation {
   source: "gps" | "zone";
   /** Place name for the header and share text: the nearest or chosen time-zone city. */
   place: string;
+  /** Evening date of the puzzle night the location was set on; it can't change again until the next night. */
+  setFor?: string;
 }
 
 /** A player's answers on one card, as given: enough to replay the card exactly. */
@@ -78,4 +80,12 @@ export function finishNight(s: Streak, date: string): Streak {
 /** The streak to show on the night of `date`: it holds until a night is missed. */
 export function currentStreak(s: Streak, date: string): number {
   return s.last === date || s.last === dayBefore(date) ? s.count : 0;
+}
+
+/**
+ * Whether the player may change location on the night of `date`: not on the night it was set,
+ * and not once tonight's puzzle has been started. A change waits for the next puzzle day.
+ */
+export function canChangeLocation(loc: SavedLocation, progress: Progress, date: string): boolean {
+  return loc.setFor !== date && progress.cards.length === 0;
 }

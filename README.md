@@ -18,6 +18,7 @@ Prerequisites: Node.js 22.18 or later (it runs the TypeScript in `scripts/` dire
 npm install        # once
 npm run data       # rebuild the sky assets and the schedule (dev, test, typecheck, and build run it first)
 npm run dev        # local dev server with hot reload
+npm run dev:phone  # the same over HTTPS on your network, to play on a phone (see below)
 npm test           # unit tests (Vitest)
 npm run typecheck  # TypeScript check
 npm run build      # type check, then a static build in dist/
@@ -26,9 +27,11 @@ npm run preview    # serve dist/ locally
 
 The build uses relative asset paths, so `dist/` works from any folder on a static host.
 
+To try the app on a phone, run `npm run dev:phone` and open the **Network** URL it prints (`https://<your computer's address>:5173/`) on a phone on the same Wi-Fi. The certificate is self-signed, so the browser shows a warning first: on iOS Safari tap "Show Details", then "visit this website". HTTPS matters because browsers allow location and the share sheet only on secure pages; over plain `http://` on the network, "Use my location" can't work and Share falls back to Copy.
+
 ### How the app plays
 
-1. **Setup** (first visit, or "Change" in the header): the browser's location, or the nearest time-zone city picked from a list, preset from the browser's time zone. The puzzle uses the latitude rounded to a 5° band; the place name shown and shared is the nearest time-zone city.
+1. **Setup** (first visit): the browser's location, or the nearest time-zone city picked from a list, preset from the browser's time zone. The location is saved as the default and can be changed ("Change" in the header) only on a later puzzle day, before that day's puzzle is started. The puzzle uses the latitude rounded to a 5° band; the place name shown and shared is the nearest time-zone city.
 2. **Night:** tonight's guide, a progress row, and three cards. Each card asks the type, then the name, flips to its facts, then asks the player to tap where the constellation sits on the sky around the guide. A placement counts if it's within half the figure's radius of its center, kept between 4° and 12° (`src/engine/figure.ts`).
 3. **Score card:** the score out of 9, the streak, when the next puzzle starts (local sunrise), tonight's sky with all three constellations, and Share (text, the phone's share menu, Copy).
 
@@ -40,7 +43,7 @@ The design direction (palette, dark only, scoring, share marks) is in `docs/desi
 
 | Key | Holds |
 |---|---|
-| `noctle.location` | latitude, longitude, source (`gps` or `zone`), and the place name |
+| `noctle.location` | latitude, longitude, source (`gps` or `zone`), the place name, and the puzzle night it was set on |
 | `noctle.progress` | tonight's date, band, and the answers given on each card, saved after every answer; reopening resumes there, and a finished night reopens on its score card |
 | `noctle.streak` | the last finished night and the count; a missed night resets it |
 

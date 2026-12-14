@@ -13,7 +13,11 @@ export function renderSetup(root: HTMLElement, current: SavedLocation | null, do
 
   const status = h("p", { class: "note", role: "status" }, main);
   const gps = h("button", { class: "primary", text: "Use my location", onclick: () => {
-    if (!navigator.geolocation) { status.textContent = "This browser can't share its location. Pick a city instead."; return; }
+    if (!navigator.geolocation || !isSecureContext) {
+      status.textContent = "This page can't use your location (browsers allow it only on secure https pages). Pick the nearest city instead.";
+      select.focus();
+      return;
+    }
     gps.disabled = true;
     status.textContent = "Finding you…";
     navigator.geolocation.getCurrentPosition(
@@ -21,9 +25,11 @@ export function renderSetup(root: HTMLElement, current: SavedLocation | null, do
         const { latitude: lat, longitude: lon } = p.coords;
         done({ lat, lon, source: "gps", place: nearestPlace(lat, lon).name });
       },
-      () => {
+      (err) => {
         gps.disabled = false;
-        status.textContent = "Location wasn't shared. Pick the nearest city instead.";
+        status.textContent = err.code === err.PERMISSION_DENIED
+          ? "Location wasn't shared. Pick the nearest city instead, or allow location for this site in your browser settings."
+          : "Your location couldn't be found. Pick the nearest city instead.";
         select.focus();
       },
       { enableHighAccuracy: false, timeout: 15_000, maximumAge: 3_600_000 },

@@ -22,7 +22,7 @@ Each step is marked:
 2. Setup: the browser asks for location **(plan)**. It is stored on the device, and latitude is rounded to a band for the shared puzzle **(plan)**.
    - If declined, location is estimated from the time zone **(plan)**, shown as "Tonight's sky from New York" with a city picker to correct it **(proposed)**.
    - **(proposed)** Show a small sky preview ("Tonight you can see Orion, Taurus, Geminiâ€¦").
-3. **(proposed)** No tutorial screen. The first card explains itself: tonight's guide shown on the sky, the constellation with its lines, and a one-line prompt for tier 1 ("Is it an animal, a person, a creature, or an object?"). Each tier's answer is shown before the next, with a one-time label explaining the step.
+3. **(proposed)** No tutorial screen. The first card explains itself: tonight's guide shown on the sky, the constellation with its lines, and a one-line prompt for tier 1 ("What is this constellation a picture of?"). Each tier's answer is shown before the next, with a one-time label explaining the step.
 4. Day 1 cards look like every other day's: the full star field with lines on **(plan)**.
 5. Ends at the score card (section 3).
 
@@ -60,8 +60,9 @@ A puzzle covers one night, sunset to sunrise, labeled with both dates ("Dec 13â€
 
 ## 6. Changing location
 
-1. **(proposed)** With location permission granted, location is re-read on each visit, so travel is picked up automatically. Without it, Settings offers the city picker.
-2. **(proposed)** The streak carries over; a new band applies from the next puzzle, not tonight's.
+1. Location is set once and saved as the default **(plan)**. It can be changed only on a later puzzle day, before that day's puzzle is started: "Change" in the header is hidden on the night the location was set and once tonight's first answer is given **(plan)**. This keeps one puzzle per player per night, so the streak and the share text stay honest.
+2. The streak carries over a change of location **(plan)**.
+3. **(proposed)** With location permission granted, location is re-read at the start of each new puzzle day, so travel is picked up automatically.
 
 ## 7. Progression moments
 

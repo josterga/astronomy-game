@@ -16,7 +16,7 @@ Each night's puzzle starts from **tonight's guide**: one bright body the player 
 
 | Tier | Question | How the player answers |
 |---|---|---|
-| 1. Type | Is it an animal, a person, a creature, or an object? | Pick one of 4 chips |
+| 1. Type | What is this constellation a picture of? | Pick one of 4 chips: Animal, Person, Creature, Object, in a 2 × 2 grid |
 | 2. Name | Which constellation is it? | Pick one of 4 name chips of that type, each with its English meaning, e.g. "Pisces (two fish)" |
 | 3. Location | Where is it in tonight's sky? | Tap the sky view where it sits; its outline drops there (tap again to move it), then lock in |
 

@@ -1,5 +1,6 @@
 import { marksText, nightLabel } from "../game/score";
-import { currentStreak, finishNight, Store, type SavedLocation } from "../game/store";
+import { nightDate } from "../engine/night";
+import { canChangeLocation, currentStreak, finishNight, Store, type SavedLocation } from "../game/store";
 import { loadTonight, type Tonight, type TonightCard } from "../game/tonight";
 import { figureSvg } from "./card";
 import { h } from "./dom";
@@ -11,7 +12,8 @@ import { ensureGlow } from "./stars";
 
 export function mountApp(root: HTMLElement, store = new Store()): void {
   ensureGlow();
-  const start = (loc: SavedLocation) => {
+  const start = (picked: SavedLocation) => {
+    const loc = { ...picked, setFor: nightDate(new Date(), picked.lat, picked.lon) };
     store.setLocation(loc);
     void showNight(root, store, loc, () => renderSetup(root, loc, start));
   };
@@ -53,14 +55,17 @@ function renderNight(root: HTMLElement, store: Store, loc: SavedLocation, t: Ton
   showStreak();
   const sub = h("div", { class: "sub" }, header);
   sub.append(`Tonight's sky from ${loc.place} · ${nightLabel(t.date)} · ${t.time} `);
-  h("button", { class: "link", text: "Change", "aria-label": "Change location", onclick: changeLocation }, sub);
+  const change = h("button", { class: "link", text: "Change", "aria-label": "Change location", onclick: changeLocation }, sub);
+  const saved = store.progress(t.date, t.band);
+  // Location is set once per puzzle day: it can change only on a later night, before that night's puzzle starts.
+  const lockChange = () => { if (!canChangeLocation(loc, saved, t.date)) change.remove(); };
+  lockChange();
 
   const main = h("main", { id: "night" }, root);
   const progress = new ProgressRow(header, t.cards.length, main);
   h("div", { class: "guide", html: `Tonight's constellations are near the ${t.guide.kind === "body" ? "planet" : "star"} <b></b>, ${t.guide.where} at ${t.time}.` }, main)
     .querySelector("b")!.textContent = t.guide.name;
 
-  const saved = store.progress(t.date, t.band);
   const marks: boolean[][] = [];
   const placed: TonightCard[] = [];
   const resuming = saved.cards.length > 0;
@@ -94,6 +99,7 @@ function renderNight(root: HTMLElement, store: Store, loc: SavedLocation, t: Ton
         tick(m);
         saved.cards[k] = answers;
         store.setProgress(saved);
+        lockChange();
       },
       onDone: (box) => {
         placed.push(c);
