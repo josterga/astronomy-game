@@ -37,7 +37,7 @@
   .share { white-space:pre-wrap; font-size:18px; background:var(--panel); padding:12px; border-radius:10px; }
   .divider { border:0; border-top:1px solid #161d30; margin:24px 0 0; }
   .progress { display:flex; gap:8px; padding:10px 0; background:var(--bg); }
-  .slot { flex:1; min-width:0; min-height:96px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow-wrap:anywhere; border:1px solid #1d263d; border-radius:10px; padding:8px 6px; text-align:center; font-size:13px; color:var(--dim); background:#0a0f1c; transition:all .3s; }
+  .slot { flex:1; min-width:0; min-height:96px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow-wrap:anywhere; border:1px solid #1d263d; border-radius:10px; padding:6px 4px; text-align:center; font-size:13px; color:var(--dim); background:#0a0f1c; transition:all .3s; }
   .slot:not(:disabled) { cursor:pointer; }
   .slot.active { background:#16213d; border-color:var(--line); box-shadow:0 0 0 1px var(--line) inset; }
   .part { scroll-margin-top:8px; }
@@ -46,7 +46,8 @@
   .pin .flip { margin-top:0; width:min(360px, 34vh); }
   .back svg.card { width:64%; }
   .score-total { font-size:28px; margin:4px 0; }
-  .slot svg.mini-fig { width:44px; height:44px; margin:0 auto 2px; border:0; background:none; border-radius:0; }
+  .slot svg.mini-fig { width:100%; height:52px; margin:0 0 2px; border:0; background:none; border-radius:0; }
+  .slot .nm { display:block; max-width:100%; font-size:11px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .slot .big { font-size:20px; line-height:1.2; display:block; }
   .slot.locked { opacity:.35; }
   .slot.current { border-color:var(--line); color:var(--text); opacity:1; }
@@ -353,7 +354,7 @@ function next() {
   // The slot fills in as the card is played: a mark per answer, and the figure once it's named.
   const tick = () => {
     const named = marks.length >= 2;
-    setSlot(k, marks.length === 3 ? "done" : "current", `${named ? c.name : `<span class="big">✦</span>${k + 1}`}<br>${marksText(marks)}`);
+    setSlot(k, marks.length === 3 ? "done" : "current", `${named ? `<span class="nm">${c.name}</span>` : `<span class="big">✦</span>${k + 1}<br>`}${marksText(marks)}`);
     if (named) figureSvg(slots[k], c, { lineColor: "#ffd479", lineWidth: 1.6, ownOnly: true, noGlow: true }).ownerSVGElement.classList.add("mini-fig");
     if (named) slots[k].prepend(slots[k].lastChild);
   };
