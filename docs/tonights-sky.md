@@ -6,23 +6,29 @@
 
 **Must:** be winnable by a beginner, tied to the real 9pm sky for the player's latitude, shareable, and leave something unfinished that brings people back.
 
-**Out of scope for v1:** accounts, a backend, AR or camera features, deep-sky objects.
+**Out of scope for v1:** accounts, AR or camera features, deep-sky objects. The first launch is a static demo site with no backend; a light server and database come in the second launch ([launch-plan.md](launch-plan.md)).
 
-## Core loop: tonight's guide and one constellation in three tiers
+**Platform:** mobile-first web app.
 
-Each night's puzzle starts from **tonight's guide**: one bright body the player can find in the real 9pm sky (the Moon, a planet, or a bright star). One constellation from the sky around the guide is the focus of the night. The player identifies it in three tiers:
+## Core loop: tonight's guide and three constellation cards
+
+Each night's puzzle starts from **tonight's guide**: one bright body the player can find in the real 9pm sky (the Moon, a planet, or a bright star). Three constellations from the sky around the guide follow, one at a time, each as a **card** played through three tiers:
 
 | Tier | Question | How the player answers |
 |---|---|---|
 | 1. Type | Is it an animal, a person, a creature, or an object? | Pick one of 4 chips |
-| 2. Name | Which constellation is it? | Pick from name chips of that type only (about 4–16) |
-| 3. Location | Where does it sit around tonight's guide? | Drag its outline onto the whole visible sky, where it fits its real stars |
+| 2. Name | Which constellation is it? | Pick from name chips of that type, each with its English meaning, e.g. "Pisces (two fish)" |
+| 3. Location | Where is it in tonight's sky? | Drag its outline onto the sky view until it fits its real stars |
 
-- **Lines on by default**, with a toggle to hide them. Card stars follow the progression below (own stars, then mixed, then full field).
-- **Location tier:** the sky view shows everything above the horizon, to scale, with the guide marked. The drag outline is the constellation exactly as drawn at its real spot in that view (same size and rotation), so it fits the real stars in one place only.
-- **Each tier ends with its answer shown**, so a miss on tier 1 still leads into tier 2 with the right type.
+- **Progress row:** the three cards sit as slots at the top of the screen: locked (greyed), current, then done (figure, name, and tier marks).
+- **Card front:** the constellation's stars with lines on by default and a toggle to hide them. Card stars follow the progression below (own stars, then mixed, then full field).
+- **Card flip:** once type and name are answered, right or wrong, the card flips. The back shows the figure drawn around its stars, the name and meaning, and facts: the brightest star and where it is tonight, the number of stars, and whether it's in the zodiac.
+- **Location tier:** the sky view is zoomed to the sky around the guide (everything within 40°, widened if a constellation reaches farther), to scale, with the guide marked. It draws only stars that belong to a constellation stick figure, so it stays clean. The drag outline is the constellation exactly as drawn at its real spot in that view (same size and rotation), with its stars circled, so it fits the real stars in one place only. Constellations already placed tonight stay on the sky as landmarks.
+- **Each tier ends with its answer shown**, so a miss on tier 1 still leads into tier 2 with the right type. No hints.
+- **After the third card:** tonight's sky with all three in place, then bonus cards, then the share grid.
 - **Type labels** are curated in [constellation-types.md](constellation-types.md).
-- **Hints** available alongside the tiers: the brightest star's name, the number of stick-figure stars ("5 stars in a W"), whether it's in the zodiac, and a one-line myth or shape hint.
+
+Share grid: the guide, then one set of tier marks per constellation, plus bonuses: `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥 · 35°N`.
 
 ### Bonus cards
 
@@ -36,45 +42,36 @@ Each night's puzzle starts from **tonight's guide**: one bright body the player 
 
 ### Puzzle selection
 
-- **Choosing the guide:** the Moon whenever it is at least 10° up. Otherwise the least recently used candidate among planets of magnitude 1.5 or brighter (at least 10° up) and stars of magnitude 1.5 or brighter (at least 20° up) that has a constellation around it.
+- **Choosing the guide:** the Moon whenever it is at least 10° up. Otherwise the least recently used candidate among planets of magnitude 1.5 or brighter (at least 10° up) and stars of magnitude 1.5 or brighter (at least 20° up) that has 3 constellations around it.
 - **Around the guide:** at least 60% of a constellation's stick-figure stars lie within 45° of the guide and at least 25° above the horizon.
-- **Picking the constellation:** least recently used first, never yesterday's when the neighborhood allows. Repeats across a week are expected and reinforce learning.
+- **Picking the three:** least recently used first, never one of yesterday's when the neighborhood allows. Played highest in the sky first. Repeats across a week are expected and reinforce learning.
 
-Tested in [engine-spike.md](engine-spike.md): every night of 2027–2029 has a puzzle in every latitude band. With one constellation per night, a typical week shows 6–7 different constellations, and the same one recurs within a week on 23–29% of nights. Background in [moon-anchor.md](moon-anchor.md).
+Tested in [engine-spike.md](engine-spike.md): every night of 2027–2029 has a puzzle in every latitude band. With three per night, a typical week shows 10–12 different constellations, and the same set of 3 recurs within a week on 32–45% of nights. Background in [moon-anchor.md](moon-anchor.md).
 
-## Variant C (to test): three constellations, three tiers each
+## Tested alternatives
 
-The main loop's three tiers (type, name, location) applied to three constellations from around the guide, one after another. On the location tier, constellations already placed stay on the sky as landmarks. Share grid: one set of tier marks per constellation, e.g. `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥 · 35°N`.
+Played in the mockup ([playtest-notes.md](playtest-notes.md)); the core loop above won.
 
-## Variant B (to test): three constellations per night, name only
-
-A competing loop to playtest against the main one. Same guide and selection rules, but three constellations from around the guide, each as its own card with 4 guesses and a hint ladder:
-
-1. **Start:** star dots only, sized by brightness.
-2. **Miss 1:** lines drawn, plus direction feedback ("Your guess, Leo, is 60° west ↙ of the answer").
-3. **Miss 2:** the brightest star's name, plus where it sits tonight ("high in the southeast").
-4. **Miss 3:** a one-line myth or shape hint ("a hunter's belt of 3 stars").
-5. **Reveal:** the answer, shown in place on the sky.
-
-Choices are the well-known constellations up tonight, about 15–20 chips. With three per night, a typical week shows 10–12 different constellations, and the same set of 3 recurs within a week on 32–45% of nights.
+- **Variant A: one constellation per night, three tiers.** Same tiers on a single constellation. Deeper but thinner; a typical week shows 6–7 different constellations.
+- **Variant B: three constellations, name only.** Each card started from star dots with about 15–20 name chips, 4 guesses, and a hint ladder (lines and direction feedback, then the brightest star, then a myth or shape hint, then the reveal). Found very challenging.
 
 ## How it maps to the design principles
 
 | Principle | Mechanic |
 |---|---|
-| Goal-oriented | Nightly: one constellation in three tiers, plus bonuses. Seasonal: fill your sky atlas. |
-| Progress over time and intensification | Cards start with only the constellation's own stars; background stars are added as hints fade. Harder constellations join the pool over time. Hard mode shows the full star field and removes line drawings. |
-| Feedback | Every tier ends with its answer shown, and the location tier places the constellation on the real sky around the guide, which teaches the map. The post-game sky dome shows the answer in place. |
-| Social | Same puzzle for everyone in a latitude band. Share grid, one mark per tier plus bonuses: `🌙 · 🟩🟩🟥 · 🪐★ · 40°N` |
+| Goal-oriented | Nightly: three constellation cards, three tiers each, plus bonuses. Seasonal: fill your sky atlas. |
+| Progress over time and intensification | Cards start with only the constellation's own stars; background stars are added over the first weeks. Harder constellations join the pool over time. Hard mode shows the full star field and removes line drawings. |
+| Feedback | Every tier ends with its answer shown, and the location tier places the constellation on the real sky around the guide, which teaches the map. The post-game sky shows all three in place. |
+| Social | Same puzzle for everyone in a latitude band. Share grid, one mark per tier per constellation plus bonuses: `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥 · 35°N` |
 | Loop of incompleteness | (a) Atlas: "17/23 found, 3 still in tonight's sky". (b) Seasonal: "Leo arrives in your evening sky in about 3 weeks". (c) Bonus ★ slots stay empty until the Moon or a planet comes back. |
 
 ## Progression
 
 - **Week 1 (guided):** cards show only the constellation's own stars, and picks favor the easiest difficulty tier. Target about 85% wins.
-- **Weeks 2–4:** background stars to magnitude 4 are added ("mixed"); hints fade.
+- **Weeks 2–4:** background stars to magnitude 4 are added ("mixed").
 - **Month 2 and on:** the harder difficulty tier joins the pool, and hard mode (full star field to magnitude 5, lines off) unlocks.
 - **Seasons:** the guide and its neighborhood follow the sky, so about a quarter of the pool changes each season without extra design work.
-- **Repeats:** constellations recur across a week by design. Ones revealed after 4 misses come back sooner (spaced repetition).
+- **Repeats:** constellations recur across a week by design. Ones not named correctly come back sooner (spaced repetition).
 
 ## Data and tech
 
@@ -83,7 +80,7 @@ All open-source.
 - **Star patterns:** [d3-celestial](https://github.com/ofrohn/d3-celestial) provides stick-figure lines, star magnitudes, star names, and constellation names. BSD-licensed, so it needs attribution.
 - **Sky position, Moon, planets:** [astronomy-engine](https://github.com/cosinekitty/astronomy) handles what's above 25° at 9pm, Moon phase and constellation, planet positions, and rise times. Runs in the browser, about 116 KB.
 - **Location:** the browser's location (Geolocation API), asked once on first launch and stored on the device. Latitude is rounded to a band so everyone in the band shares one puzzle. If the player declines, latitude and longitude are estimated from the time zone, with a city picker to correct it. No server.
-- **Content:** curated pool of about 45 constellations in 3 difficulty tiers, starting from d3-celestial's rank 1–2 constellations and checked per latitude band, plus one-line hints for each.
+- **Content:** curated pool of about 45 constellations in 3 difficulty tiers, starting from d3-celestial's rank 1–2 constellations and checked per latitude band, plus facts for each card back.
 
 ## Edge cases
 
@@ -95,9 +92,11 @@ All open-source.
 ## MVP scope (v1)
 
 - Location setup: browser location, with a time zone fallback.
-- Tonight's guide plus one constellation in three tiers (type, name, location), with a lines toggle and hints.
+- Tonight's guide plus three constellation cards, each in three tiers (type, name, location), with a lines toggle, a flip to facts, and a progress row.
+- Clean, zoomed sky view for the location tier, with a to-scale drag outline.
+- Mobile-first layout and touch dragging.
 - Moon and planet bonus cards.
-- Post-game sky dome.
+- Post-game sky with all three constellations.
 - Share text with a copy button.
 - Atlas and streak, stored on the device.
 
@@ -114,27 +113,27 @@ Not in v1: hard mode, push reminders, friends or leaderboards, more than 2 bonus
 | Question | Decision | Why |
 |---|---|---|
 | What is the guide? | A Moon, planet, or bright star in tonight's sky, with the puzzle drawn from the sky around it | The guide is always findable in the real sky, and every night has a puzzle (see [engine-spike.md](engine-spike.md)). |
-| How many constellations per night? | One, so the night focuses on a single constellation. Three per night is kept as Variant B to playtest against it | Depth on one pattern versus breadth; a playtest decides. |
+| How many constellations per night? | Three, each through the three tiers, as cards with a progress row | Playtest favorite over one per night (Variant A) and name-only guessing (Variant B, very challenging). |
 | How is a constellation identified? | Three tiers: type, then name, then location around the guide | Each tier narrows the next, beginners score on the easy tiers, and location teaches where things are. |
 | Lines on the card? | On by default, with a toggle | Type is hard to judge from dots alone; the toggle keeps a harder way to play. |
 | Is it OK for constellations to repeat? | Yes | Seeing the same patterns across a week reinforces learning. |
 | Pick from chips, or type the name? | Chips | Typing turns spelling ("Cassiopeia") into a second test and works against "winnable by a beginner". Typed answers are a candidate for hard mode. |
-| 4 guesses per card, or 6? (Variant B) | 4 | The hint ladder has exactly 4 stages before the reveal; extra guesses would add no new information. |
+| 4 guesses per card, or 6? (Variant B, tested) | 4 | The hint ladder has exactly 4 stages before the reveal; extra guesses would add no new information. |
 | Streak per day, or per card? | Per day, counted on finishing the daily set (win or lose) | A missed card doesn't break a beginner's streak, which protects the habit. |
 | How is location set? | Browser location, with a time zone estimate if declined | No technical question for the player; latitude decides which stars are visible, and a time zone alone can be 10–20° off in large zones. |
 | What do players call the anchor body? | "Tonight's guide" (e.g. "Tonight's guide: Jupiter") | "Anchor" is internal jargon. |
+| How are constellation names shown? | Latin name with the English meaning, e.g. "Pisces (two fish)" | Most names are Latin or Greek; the meaning helps beginners connect name and shape. |
 | What counts as found in the atlas? | Only a correct guess | A revealed answer is a lesson, not a find; it stays open and comes back sooner. |
-| Which stars appear on a card? | A mix: the constellation's own stars early on, with background stars added as hints fade | Own-stars-only nearly gives the shape away; a full star field is too hard for week 1. |
+| Which stars appear on a card? | A mix: the constellation's own stars early on, with background stars added over the first weeks | Own-stars-only nearly gives the shape away; a full star field is too hard for week 1. |
 | When does a new puzzle start? | At local sunrise. A puzzle covers one night, sunset to sunrise, labeled with both dates ("Dec 13–14") | Someone playing at 1am is still under the same night's sky. |
+| Hints on the name tier? | None | The type tier already narrows the choices; the facts belong on the card back. |
+| Which platform? | Mobile-first web app, built with Vite and TypeScript | Plays in any phone browser with no install; see [launch-plan.md](launch-plan.md). |
 | "Above you" or "tonight"? | Always "tonight's sky" | Players often play in daylight; the puzzle is the evening sky, not the sky overhead right now. |
 
 ## Open questions
 
 - Is the guide itself a card ("Which body is this?"), or only the starting point?
-- How many tries per tier: one, or more than one?
-- Are hints free, or do they cost something?
-- How is the location tier scored: exact spot, or within some distance?
+- How many tries per tier: one (as in the demo), or more than one?
+- How is the location tier scored? The demo counts within 12° of the center as correct.
 - On bright-Moon nights, should picks be limited to constellations with bright stars?
 - Does every guide's neighborhood offer enough easiest-tier constellations for week 1?
-- Some weeks show as few as 2–4 different constellations at one per night. Is that acceptable?
-- Variant B: how are the 3 constellations ordered?

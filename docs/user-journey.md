@@ -12,7 +12,7 @@ Each step is marked:
 | Screen | Purpose |
 |---|---|
 | Setup | Share location (first launch, or from settings) |
-| Card | Tonight's constellation in three tiers (type, name, location), or a Moon or planet bonus card |
+| Card | One of tonight's three constellations in three tiers (type, name, location); flips to its facts after the name. Or a Moon or planet bonus card |
 | Reveal | Answer, shown in place on the sky |
 | Sky dome | Tonight's answers in place on the sky, after the last card |
 | Summary | Result grid, share button, streak, atlas progress, seasonal hook |
@@ -34,9 +34,9 @@ Each step is marked:
 ## 2. Daily play (returning, not yet played today)
 
 1. Player opens the app and goes straight to tonight's guide and constellation **(proposed)**. Streak and atlas count are visible in the header.
-2. Tonight's guide → tier 1 type → tier 2 name → tier 3 location → Reveal **(plan)**. (Variant B, to playtest: three constellation cards in a row.)
+2. Tonight's guide → three constellation cards in turn, each: tier 1 type → tier 2 name → card flips to its facts → tier 3 location **(plan)**. A progress row at the top shows the three cards as locked, current, or done **(plan)**.
 3. Bonus cards appear only if another Moon or planet is up near the guide **(plan)**. If not, the slot is shown empty with its reason ("The Moon rises at 1am tonight") **(plan)**.
-4. Sky dome shows the answer in place around the guide **(plan)**, then Summary.
+4. Tonight's sky shows all three constellations in place around the guide **(plan)**, then Summary.
 
 **Open:** if the player closes the app mid-game, do they resume on the same card with the same hints used? (Proposed: yes, progress saved after every guess.)
 

@@ -36,3 +36,13 @@ Variant A: Pegasus. Variant B: Aries, Pisces, Cetus. No bonus (Moon set; Jupiter
 - **A clean sky view.** The location tier works only if the sky is easy to read: minimal clutter, so the real star patterns stand out.
 - **Stars on the drag outline.** The outline should carry its own stars, not just its lines, so the player can line it up dot for dot with the real stars.
 
+### Applied in the Variant C demo (`demo-c-2026-12-13.html`)
+
+- **Clean sky.** The location sky shows only stars that belong to a constellation stick figure (every constellation, any brightness), plus the guide and the horizon's N/E/S/W labels. No background field.
+- **Starred outline.** The drag outline circles its own stars as well as drawing its lines, and every circled star lands on a real star in the sky.
+- **English with every name.** Name chips show the meaning alongside the Latin, e.g. "Pisces (two fish)". The Moon bonus choices do the same.
+- **No hints on the name tier.** The hint buttons (star count, zodiac, brightest star) are removed; the name tier is just the chips.
+- **Zoomed sky.** The location sky frames everything within 40° of the guide (about 2× closer than the whole dome), widened automatically when a constellation reaches farther. Star dots and labels keep the same size on screen, so zooming spreads the patterns out.
+- **Flip cards.** Each constellation is a card. Once type and name are answered, it flips to its back: the figure drawn around its stars, its name and meaning, and facts (brightest star and where it is tonight, star count, zodiac or not). The back uses placeholder art (a large faint emoji) until real constellation art is sourced.
+- **Progress row.** The three constellations sit as slots at the top of the page: locked (greyed), current, then done (figure, name, and tier marks).
+

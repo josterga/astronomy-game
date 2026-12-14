@@ -2,7 +2,7 @@
 
 Usage: build.py [LAT LON YYYY-MM-DD UTC_OFFSET_HOURS PLACE]
 Defaults: central California (Fresno), tonight, PST.
-Writes playtest-<date>.html next to this script.
+Writes playtest-<date>.html (variants A, B, C) and demo-c-<date>.html (Variant C only) next to this script.
 """
 import sys, os, math, json, random, re, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -179,7 +179,8 @@ for b in bodies:
         zod = ["Psc", "Ari", "Tau", "Gem", "Cnc", "Leo", "Vir", "Lib", "Sco", "Sgr", "Cap", "Aqr"]
         i = zod.index(b["con"]) if b["con"] in zod else 0
         choices = sorted({b["con"], zod[(i - 1) % 12], zod[(i + 1) % 12]})
-        bonus.append({"kind": "moon", "question": "Which constellation is the Moon in?", "choices": [cons[c]["name"] for c in choices], "answer": b["conName"]})
+        label = lambda c: f"{cons[c]['name']} ({TYPES[c]['figure'].lower()})" if c in TYPES else cons[c]["name"]
+        bonus.append({"kind": "moon", "question": "Which constellation is the Moon in?", "choices": [label(c) for c in choices], "answer": label(b["con"])})
     else:
         others = [p.name for p in PLANETS if p.name != b["name"]]
         choices = sorted([b["name"]] + rng.sample(others, 2))
@@ -214,6 +215,7 @@ def card(c):
         "lines": segs, "stars": pts,
         "skyLines": [[dome(*altaz(ra, dec)) for ra, dec in seg] for seg in lines[c]],
         "skyCenter": dome(calt, caz),
+        "skyOwn": [[*dome(*altaz(stars[h][0], stars[h][1])), stars[h][2]] for h in FIG[c]["hips"]],
         "alt": round(calt, 2), "az": round(caz, 2), "where": where(calt, caz),
         "hints": {
             "brightest": f"Its brightest star is {bname}, {where(balt, baz)} tonight.",
@@ -231,6 +233,29 @@ for hip, (ra, dec, mag) in stars.items():
     alt, az = altaz(ra, dec)
     if alt >= 0:
         sky_stars.append([*dome(alt, az), mag])
+figure_hips = {h for c, segs in lines.items() for seg in segs for h in [star_at(ra, dec) for ra, dec in seg] if h}
+figure_stars = []
+for h in figure_hips:
+    alt, az = altaz(stars[h][0], stars[h][1])
+    if alt >= 0:
+        figure_stars.append([*dome(alt, az), stars[h][2]])
+def zoom_box(reach=40.0, pad=0.06, include=()):
+    """Square dome-coordinate box covering everything within `reach` degrees of the guide,
+    widened if needed so every point in `include` fits."""
+    pts = [dome(g_alt, g_az)] + list(include)
+    a1 = math.radians(g_alt)
+    dd = math.radians(reach)
+    for bearing in range(0, 360, 5):
+        b = math.radians(bearing)
+        a2 = math.asin(math.sin(a1) * math.cos(dd) + math.cos(a1) * math.sin(dd) * math.cos(b))
+        z2 = g_az + math.degrees(math.atan2(math.sin(b) * math.sin(dd) * math.cos(a1), math.cos(dd) - math.sin(a1) * math.sin(a2)))
+        pts.append(dome(max(math.degrees(a2), 0.0), z2))
+    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+    side = max(max(xs) - min(xs), max(ys) - min(ys)) * (1 + 2 * pad)
+    cx, cy = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
+    return [round(cx - side / 2, 2), round(cy - side / 2, 2), round(side, 2)]
+
+
 cardinals = [[n, *dome(0, az)] for n, az in [("N", 0), ("NE", 45), ("E", 90), ("SE", 135), ("S", 180), ("SW", 225), ("W", 270), ("NW", 315)]]
 
 data = {
@@ -239,15 +264,17 @@ data = {
     "band": f"{round(abs(LAT) / 5) * 5}°{'N' if LAT >= 0 else 'S'}",
     "guide": {"name": guide["name"], "kind": guide["kind"], "where": where(g_alt, g_az), "mag": round(guide["mag"], 1),
               "alt": round(g_alt, 2), "az": round(g_az, 2), "xy": dome(g_alt, g_az)},
-    "dome": round(DOME, 3), "skyStars": sky_stars, "cardinals": cardinals,
+    "dome": round(DOME, 3), "skyStars": sky_stars, "figureStars": figure_stars, "zoom": zoom_box(float(os.environ.get("ZOOM_REACH", "40")), include=[p for c in pick_b for seg in lines[c] for p in (dome(*altaz(ra, dec)) for ra, dec in seg)]), "cardinals": cardinals,
     "A": card(pick_a),
     "B": [card(c) for c in pick_b],
-    "up": [{"id": c, "name": cons[c]["name"], "type": TYPES[c]["type"], "alt": round(centroid_altaz(c)[0], 1), "az": round(centroid_altaz(c)[1], 1)} for c in sorted(UP, key=lambda c: cons[c]["name"])],
+    "up": [{"id": c, "name": cons[c]["name"], "type": TYPES[c]["type"], "figure": TYPES[c]["figure"], "alt": round(centroid_altaz(c)[0], 1), "az": round(centroid_altaz(c)[1], 1)} for c in sorted(UP, key=lambda c: cons[c]["name"])],
     "bonus": bonus, "absent": absent,
 }
-tpl = open(os.path.join(HERE, "template.html")).read()
-out = os.path.join(HERE, f"playtest-{DATE}.html")
-open(out, "w").write(tpl.replace("/*DATA*/null", json.dumps(data, separators=(",", ":"))))
-print(out)
+payload = json.dumps(data, separators=(",", ":"))
+for template, name in [("template.html", "playtest"), ("template-c.html", "demo-c")]:
+    tpl = open(os.path.join(HERE, template)).read()
+    out = os.path.join(HERE, f"{name}-{DATE}.html")
+    open(out, "w").write(tpl.replace("/*DATA*/null", payload))
+    print(out)
 print(f"guide: {guide['name']} ({where(g_alt, g_az)}); near: {near}")
 print(f"A: {pick_a}  B: {pick_b}  up tonight: {len(UP)}  bonus: {[b['kind'] for b in bonus]}  absent: {absent}")

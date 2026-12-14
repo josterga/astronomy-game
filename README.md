@@ -1,6 +1,6 @@
 # Tonight's Sky (working title)
 
-A daily browser game that teaches beginners to recognize the constellations above them tonight. Each night starts from tonight's guide, the Moon, a planet, or a bright star in the real 9pm sky at the player's location, with one constellation from the sky around it to identify by type, name, and location, and bonus cards for any Moon or planet nearby. Everything runs on the device: no accounts, no backend.
+A daily browser game that teaches beginners to recognize the constellations above them tonight. Each night starts from tonight's guide, the Moon, a planet, or a bright star in the real 9pm sky at the player's location, with three constellation cards from the sky around it, each identified by type, name, and location, and bonus cards for any Moon or planet nearby. Everything runs on the device: no accounts, no backend.
 
 ## Research spike
 
@@ -37,8 +37,12 @@ Run:
 
 ```sh
 .venv/bin/python research/playtest/build.py
-open research/playtest/playtest-2026-12-13.html
+open research/playtest/demo-c-2026-12-13.html
 ```
+
+`ZOOM_REACH` sets how many degrees around the guide the sky view frames (default `40`).
+
+Each build writes two pages: `demo-c-<date>.html`, the core loop as designed (Variant C), and `playtest-<date>.html`, all three tested variants side by side.
 
 With no arguments it builds central California (36.75°N, 119.77°W) for 9pm PST on 2026-12-13. For another night or place, pass latitude, longitude, date, UTC offset in hours, and a place name:
 

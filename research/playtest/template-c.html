@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tonight's Sky</title>
+<style>
+  :root { --bg:#04060c; --panel:#0d1322; --line:#5b8cff; --gold:#ffd479; --drag:#ffb347; --ok:#3fbf7f; --bad:#e0605e; --dim:#7f88a0; --text:#e8ecf4; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.45 system-ui, -apple-system, sans-serif; }
+  header, main { max-width:640px; margin:auto; padding:0 16px; }
+  header { padding-top:16px; }
+  header h1 { font-size:18px; margin:0; }
+  header .sub { color:var(--dim); font-size:14px; }
+  main { padding-bottom:48px; }
+  .guide { background:var(--panel); border-radius:10px; padding:10px 12px; margin:12px 0; }
+  .guide b { color:var(--gold); }
+  .step { color:var(--dim); font-size:12px; text-transform:uppercase; letter-spacing:.08em; margin-top:18px; }
+  h2 { font-size:18px; margin:4px 0 10px; }
+  svg.card { width:100%; max-width:360px; aspect-ratio:1; display:block; margin:8px auto; background:var(--bg); border:1px solid #161d30; border-radius:10px; }
+  svg.sky { width:100%; aspect-ratio:1; display:block; touch-action:none; margin-top:6px; }
+  .controls { text-align:center; color:var(--dim); font-size:14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  button { background:#151d33; color:var(--text); border:1px solid #27324f; border-radius:999px; padding:8px 14px; font:inherit; cursor:pointer; }
+  button:hover:not(:disabled) { border-color:var(--line); }
+  button:disabled { opacity:.4; cursor:default; }
+  button.ok { background:var(--ok); border-color:var(--ok); color:#04120a; opacity:1; }
+  button.bad { background:var(--bad); border-color:var(--bad); color:#1a0505; opacity:1; }
+  button.primary { background:var(--line); border-color:var(--line); color:#fff; }
+  .msg { background:var(--panel); border-left:3px solid var(--line); padding:8px 12px; margin:8px 0; border-radius:4px; }
+  .msg.ok { border-color:var(--ok); } .msg.bad { border-color:var(--bad); }
+  .note { color:var(--dim); font-size:13px; }
+  .share { white-space:pre; font-size:20px; background:var(--panel); padding:12px; border-radius:10px; }
+  .divider { border:0; border-top:1px solid #161d30; margin:24px 0 0; }
+  .progress { position:sticky; top:0; z-index:5; display:flex; gap:8px; padding:10px 0; background:var(--bg); }
+  .slot { flex:1; border:1px solid #1d263d; border-radius:10px; padding:8px 6px; text-align:center; font-size:13px; color:var(--dim); background:#0a0f1c; transition:all .3s; }
+  .slot .big { font-size:20px; line-height:1.2; display:block; }
+  .slot.locked { opacity:.35; }
+  .slot.current { border-color:var(--line); color:var(--text); opacity:1; }
+  .slot.done { border-color:#2a3b2f; color:var(--text); opacity:1; }
+  .flip { perspective:1200px; max-width:360px; margin:8px auto; }
+  .flip .inner { display:grid; transition:transform .7s; transform-style:preserve-3d; }
+  .flip.flipped .inner { transform:rotateY(180deg); }
+  .face { grid-area:1/1; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:var(--panel); border:1px solid #1d263d; border-radius:14px; padding:10px; }
+  .face.back { transform:rotateY(180deg); }
+  .face svg.card { margin:0 auto; border:0; }
+  .back h3 { margin:6px 0 2px; font-size:18px; }
+  .back .figure { color:var(--gold); font-size:14px; margin-bottom:6px; }
+  .back ul { margin:6px 0 0; padding-left:18px; font-size:14px; }
+  .back .art-note { color:var(--dim); font-size:11px; text-align:center; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div class="sub" id="sub"></div>
+</header>
+<main id="app"></main>
+<script>
+const D = /*DATA*/null;
+const NS = "http://www.w3.org/2000/svg";
+const app = document.getElementById("app");
+const TYPES = ["Animal", "Person", "Creature", "Object"];
+const PASS_DEG = 12;       // location tier: degrees from the centre that count as correct
+
+document.getElementById("title").textContent = `Tonight's sky from ${D.place}`;
+document.getElementById("sub").textContent = `Night of ${D.night} · 9pm`;
+
+function el(tag, attrs = {}, parent) {
+  const svgTags = ["svg", "g", "circle", "polyline", "text", "rect"];
+  const e = svgTags.includes(tag) ? document.createElementNS(NS, tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "text") e.textContent = v; else if (k === "html") e.innerHTML = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const starR = (mag, unit) => Math.max(unit * 0.22, unit * 0.3 * Math.pow(Math.max(5.6 - mag, 0.3), 1.25));
+const article = t => (t === "Object" || t === "Animal" ? "an " : "a ") + t.toLowerCase();
+const poly = seg => seg.map(p => p.join(",")).join(" ");
+
+// ---------- card ----------
+const ART = { Ari:"🐏", Tau:"🐂", Psc:"🐟", PsA:"🐟", Cet:"🐋", Leo:"🦁", Cnc:"🦀", Sco:"🦂", Cyg:"🦢", Aql:"🦅", Pav:"🦚",
+  UMa:"🐻", UMi:"🐻", CMa:"🐕", CMi:"🐕", CVn:"🐕", Cam:"🦒", Peg:"🐎", Dra:"🐉", Hya:"🐍", Mon:"🦄", Phe:"🔥", Cap:"🐐",
+  Cen:"🏹", Sgr:"🏹", Lyr:"🎵", Lib:"⚖️", CrB:"👑", Cru:"✝️", Car:"⛵", Pup:"⛵", Vel:"⛵", Eri:"🌊", TrA:"🔺", Gem:"👯",
+  Ori:"🏹", Per:"⚔️", Her:"💪", And:"⛓️", Cas:"👑", Cep:"👑", Aur:"🐐", Boo:"🐂", Vir:"🌾", Aqr:"🏺", Oph:"🐍" };
+const ART_BY_TYPE = { Animal: "🐾", Person: "🧍", Creature: "🐉", Object: "✨" };
+
+function figureSvg(parent, c, opts) {
+  const [x0, y0, w] = c.box, unit = w / 100;
+  const svg = el("svg", { class: "card", viewBox: `${x0} ${y0} ${w} ${w}` }, parent);
+  if (opts.art) el("text", { x: x0 + w / 2, y: y0 + w * 0.62, "font-size": w * 0.55, "text-anchor": "middle", opacity: 0.14, text: ART[c.id] || ART_BY_TYPE[c.type] }, svg);
+  const lines = el("g", { stroke: opts.lineColor, "stroke-width": unit * opts.lineWidth, fill: "none", opacity: 0.9, "stroke-linecap": "round" }, svg);
+  for (const seg of c.lines) el("polyline", { points: poly(seg) }, lines);
+  for (const [x, y, mag, own] of c.stars) {
+    if (!own && (opts.ownOnly || mag > 4.0)) continue;
+    el("circle", { cx: x, cy: y, r: starR(mag, unit), fill: "#fff", opacity: own ? 1 : 0.55 }, svg);
+  }
+  return lines;
+}
+
+// Front: the puzzle. Back: the identified constellation with its figure and facts.
+function drawCard(parent, c) {
+  const flip = el("div", { class: "flip" }, parent);
+  const inner = el("div", { class: "inner" }, flip);
+  const front = el("div", { class: "face front" }, inner);
+  const lines = figureSvg(front, c, { lineColor: "#5b8cff", lineWidth: 0.45 });
+  const box = el("div", { class: "controls" }, front);
+  const lab = el("label", {}, box);
+  const cb = el("input", { type: "checkbox" }, lab);
+  cb.checked = true;
+  lab.append(" Lines");
+  cb.onchange = () => { lines.style.display = cb.checked ? "" : "none"; };
+
+  const back = el("div", { class: "face back" }, inner);
+  figureSvg(back, c, { lineColor: "#ffd479", lineWidth: 0.6, art: true, ownOnly: true });
+  el("div", { class: "art-note", text: "Placeholder art" }, back);
+  el("h3", { text: c.name }, back);
+  el("div", { class: "figure", text: `The ${c.figure.toLowerCase()} · ${c.type}` }, back);
+  const ul = el("ul", {}, back);
+  for (const f of [c.hints.brightest, c.hints.count, c.hints.zodiac]) el("li", { text: f }, ul);
+  return { flip: () => flip.classList.add("flipped") };
+}
+
+// ---------- sky dome ----------
+function drawSky(parent) {
+  const R = D.dome, [zx, zy, zw] = D.zoom, unit = zw / 100;
+  const svg = el("svg", { class: "sky", viewBox: `${zx} ${zy} ${zw} ${zw}` }, parent);
+  el("rect", { x: zx, y: zy, width: zw, height: zw, fill: "#04060c" }, svg);
+  el("circle", { cx: 0, cy: 0, r: R, fill: "#060a16", stroke: "#2b5a40", "stroke-width": unit * 0.35 }, svg);
+  for (const [x, y, mag] of D.figureStars)
+    el("circle", { cx: x, cy: y, r: starR(mag, unit * 0.5), fill: "#cfd8f0", opacity: 0.85 }, svg);
+  for (const [n, x, y] of D.cardinals) {
+    if (n.length > 1) continue;
+    const k = (R - unit * 3) / R;
+    el("text", { x: x * k, y: y * k + unit * 1.1, fill: "#5fa07c", "font-size": unit * 3, "text-anchor": "middle", text: n }, svg);
+  }
+  const [gx, gy] = D.guide.xy;
+  el("circle", { cx: gx, cy: gy, r: unit * 1.8, fill: "none", stroke: "#ffd479", "stroke-width": unit * 0.4 }, svg);
+  el("text", { x: gx + unit * 2.6, y: gy - unit * 2.2, fill: "#ffd479", "font-size": unit * 3, text: D.guide.name }, svg);
+  svg.unit = unit;
+  return svg;
+}
+function drawShape(parent, c, color, unit, withStars) {
+  const g = el("g", {}, parent);
+  const lg = el("g", { stroke: color, "stroke-width": unit * 0.4, fill: "none", "stroke-linecap": "round" }, g);
+  for (const seg of c.skyLines) el("polyline", { points: poly(seg) }, lg);
+  if (withStars) for (const [x, y, mag] of c.skyOwn)
+    el("circle", { cx: x, cy: y, r: starR(mag, unit * 0.5) * 1.15, fill: "none", stroke: color, "stroke-width": unit * 0.3 }, g);
+  return g;
+}
+function labelShape(svg, c, color) {
+  el("text", { x: c.skyCenter[0], y: c.skyCenter[1], fill: color, "font-size": svg.unit * 2.8, "text-anchor": "middle", text: c.name }, svg);
+}
+function domeToAltAz([x, y]) {
+  const r = Math.hypot(x, y) * Math.PI / 180;
+  return [90 - 2 * Math.atan(r / 2) * 180 / Math.PI, (D.guide.az + Math.atan2(x, y) * 180 / Math.PI + 360) % 360];
+}
+function skySep([a1, z1], [a2, z2]) {
+  const d = Math.PI / 180;
+  return Math.acos(Math.min(1, Math.sin(a1 * d) * Math.sin(a2 * d) + Math.cos(a1 * d) * Math.cos(a2 * d) * Math.cos((z1 - z2) * d))) / d;
+}
+
+// ---------- one constellation, three tiers ----------
+function play(c, parent, marks, placed, done) {
+  const card = drawCard(parent, c);
+  const flow = el("div", {}, parent);
+
+  el("div", { class: "step", text: "1 · Type" }, flow);
+  el("h2", { text: "Is it an animal, a person, a creature, or an object?" }, flow);
+  const t1 = el("div", { class: "chips" }, flow);
+  for (const t of TYPES) el("button", { text: t, onclick: e => {
+    const ok = t === c.type; marks.push(ok);
+    t1.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === c.type) x.className = "ok"; });
+    if (!ok) e.target.className = "bad";
+    el("div", { class: "msg " + (ok ? "ok" : "bad"), text: `${ok ? "Yes" : "Not quite"}: it's ${article(c.type)}.` }, flow);
+    nameStep();
+  } }, t1);
+
+  function nameStep() {
+    el("div", { class: "step", text: "2 · Name" }, flow);
+    el("h2", { text: `Which ${c.type.toLowerCase()} is it?` }, flow);
+    const opts = D.up.filter(u => u.type === c.type);
+    if (!opts.some(u => u.name === c.name)) opts.push({ name: c.name, figure: c.figure });
+    const t2 = el("div", { class: "chips" }, flow);
+    for (const u of opts.sort((a, b) => a.name.localeCompare(b.name))) el("button", { text: `${u.name} (${u.figure.toLowerCase()})`, "data-name": u.name, onclick: e => {
+      const ok = u.name === c.name; marks.push(ok);
+      t2.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.dataset.name === c.name) x.className = "ok"; });
+      if (!ok) e.target.className = "bad";
+      el("div", { class: "msg " + (ok ? "ok" : "bad"), text: `${ok ? "Yes:" : "It's"} ${c.name}, the ${c.figure.toLowerCase()}.` }, flow);
+      card.flip();
+      locationStep();
+    } }, t2);
+  }
+
+  function locationStep() {
+    el("div", { class: "step", text: "3 · Location" }, flow);
+    el("h2", { text: `Drag ${c.name} onto tonight's sky.` }, flow);
+    el("div", { class: "note", text: `The sky around ${D.guide.name}, as if lying on your back with ${D.guide.name} toward your feet. Line up the circled stars with the real ones.` }, flow);
+    const svg = drawSky(flow), unit = svg.unit, R = D.dome;
+    for (const p of placed) { drawShape(svg, p, "#34466e", unit, false); }
+    const [cx0, cy0] = c.skyCenter;
+    const tok = el("g", { style: "cursor:grab" }, svg);
+    drawShape(tok, c, "#ffb347", unit, true);
+    // start in the corner of the view farthest from the answer
+    const [zx, zy, zw] = D.zoom, inset = zw * 0.2;
+    let pos = [cx0 > zx + zw / 2 ? zx + inset : zx + zw - inset, cy0 > zy + zw / 2 ? zy + inset : zy + zw - inset];
+    const place = () => tok.setAttribute("transform", `translate(${pos[0] - cx0},${pos[1] - cy0})`);
+    place();
+    const toSvg = ev => { const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); return [q.x, q.y]; };
+    let drag = null, locked = false;
+    tok.addEventListener("pointerdown", ev => { if (locked) return; const q = toSvg(ev); drag = [q[0] - pos[0], q[1] - pos[1]]; tok.setPointerCapture(ev.pointerId); });
+    tok.addEventListener("pointermove", ev => { if (!drag) return; const q = toSvg(ev); pos = [q[0] - drag[0], q[1] - drag[1]]; place(); });
+    tok.addEventListener("pointerup", () => { drag = null; });
+    const lock = el("button", { class: "primary", text: "Lock in", onclick: () => {
+      if (locked) return; locked = true; lock.disabled = true;
+      const dist = skySep(domeToAltAz(pos), [c.alt, c.az]);
+      const ok = dist <= PASS_DEG; marks.push(ok);
+      tok.remove();
+      const color = ok ? "#3fbf7f" : "#5b8cff";
+      drawShape(svg, c, color, unit, true);
+      labelShape(svg, c, color);
+      el("div", { class: "msg " + (ok ? "ok" : "bad"), text: `${ok ? "Yes" : "Not quite"}: you were ${Math.round(dist)}° from its center. ${c.name} is ${c.where} tonight.` }, flow);
+      done();
+    } }, flow);
+  }
+}
+
+// ---------- bonus and share ----------
+function bonusStep(parent, results, done) {
+  el("div", { class: "step", text: "Bonus" }, parent);
+  if (!D.bonus.length) {
+    const lines = D.absent.map(a => a.low ? `${a.name} is too low, ${a.low}` : `${a.name}${a.rises ? " rises at " + a.rises : " doesn't rise tonight"}`);
+    el("div", { class: "msg", html: `No bonus tonight: no Moon or planet near ${D.guide.name}.<br>${lines.join(" · ")}` }, parent);
+    return done();
+  }
+  let i = 0;
+  const next = () => {
+    if (i >= D.bonus.length) return done();
+    const b = D.bonus[i++];
+    el("h2", { text: b.question }, parent);
+    const chips = el("div", { class: "chips" }, parent);
+    for (const ch of b.choices) el("button", { text: ch, onclick: e => {
+      const ok = ch === b.answer; results.push(ok);
+      chips.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === b.answer) x.className = "ok"; });
+      if (!ok) e.target.className = "bad";
+      el("div", { class: "msg " + (ok ? "ok" : ""), text: ok ? "★ Got it." : `It's ${b.answer}. No penalty.` }, parent);
+      next();
+    } }, chips);
+  };
+  next();
+}
+
+function share(parent, text) {
+  el("div", { class: "step", text: "Share" }, parent);
+  el("div", { class: "share", text }, parent);
+  el("button", { class: "primary", text: "Copy", style: "margin-top:8px", onclick: e => { navigator.clipboard && navigator.clipboard.writeText(text); e.target.textContent = "Copied"; } }, parent);
+}
+
+// ---------- the night ----------
+const all = [], bonus = [], placed = [];
+const progress = el("div", { class: "progress" }, app);
+const slots = D.B.map((c, k) => el("div", { class: "slot locked", html: `<span class="big">?</span>Constellation ${k + 1}` }, progress));
+function setSlot(k, state, c, marks) {
+  const s = slots[k];
+  s.className = "slot " + state;
+  if (state === "current") s.innerHTML = `<span class="big">✦</span>Constellation ${k + 1}`;
+  if (state === "done") s.innerHTML = `<span class="big">${ART[c.id] || ART_BY_TYPE[c.type]}</span>${c.name}<br>${marks.map(x => x ? "🟩" : "🟥").join("")}`;
+}
+el("div", { class: "guide", html: `Tonight's guide: <b>${D.guide.name}</b>, ${D.guide.where} at 9pm. Three constellations around it.` }, app);
+let i = 0;
+function next() {
+  if (i >= D.B.length) return finish();
+  const k = i, c = D.B[i++], marks = [];
+  all.push(marks);
+  setSlot(k, "current");
+  if (i > 1) el("hr", { class: "divider" }, app);
+  const part = el("div", {}, app);
+  part.scrollIntoView && i > 1 && part.scrollIntoView({ behavior: "smooth" });
+  play(c, part, marks, placed.slice(), () => {
+    placed.push(c);
+    setSlot(k, "done", c, marks);
+    el("button", { class: "primary", text: i < D.B.length ? "Next constellation" : "See tonight's sky", style: "margin-top:8px", onclick: e => { e.target.remove(); next(); } }, part);
+  });
+}
+function finish() {
+  el("hr", { class: "divider" }, app);
+  el("div", { class: "step", text: "Tonight's sky" }, app);
+  const svg = drawSky(app);
+  for (const c of D.B) { drawShape(svg, c, "#5b8cff", svg.unit, true); labelShape(svg, c, "#5b8cff"); }
+  bonusStep(app, bonus, () => {
+    const grid = all.map(m => m.map(x => x ? "🟩" : "🟥").join("")).join(" ");
+    const icon = D.guide.name === "Moon" ? "🌙" : D.guide.kind === "body" ? "🪐" : "⭐";
+    const b = D.bonus.length ? " · " + bonus.map(x => x ? "★" : "☆").join("") : "";
+    share(app, `Tonight's Sky ${D.night}\n${icon} ${D.guide.name} · ${grid}${b} · ${D.band}`);
+  });
+}
+next();
+</script>
+</body>
+</html>
