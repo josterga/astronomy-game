@@ -37,6 +37,11 @@ stars, info, lines, cons = sky.load_stars(), sky.load_star_info(), sky.load_line
 
 TYPES = sky.load_types()
 FACTS = json.load(open(os.path.join(HERE, "facts-draft.json")))["facts"]
+# Verified facts from content/facts.yaml (built by `npm run data`) take the place of the drafts.
+VERIFIED = os.path.join(HERE, "..", "..", "src", "data", "generated", "facts.json")
+if os.path.exists(VERIFIED):
+    for c, slots in json.load(open(VERIFIED)).items():
+        FACTS[c] = {slot: lines[0] for slot, lines in slots.items()}
 POOL = [c for c, v in cons.items() if v["rank"] <= 2 and c in TYPES]
 ZODIAC = {"Ari", "Tau", "Gem", "Cnc", "Leo", "Vir", "Lib", "Sco", "Sgr", "Cap", "Aqr", "Psc"}
 

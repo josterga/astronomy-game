@@ -36,6 +36,8 @@ The build uses relative asset paths, so `dist/` works from any folder on a stati
 
 The script stops with an error if a pool constellation has no row in the type table, or a row names a constellation outside the pool. It lists stick-figure vertices with no catalogue star within 0.05°.
 
+The same script checks the written card-back facts in `content/facts.yaml` against the style guide in `docs/fact-cards.md` (length, reading grade, color words, a source, verified status, and a checked date on every line) and writes `src/data/generated/facts.json`. It stops with every problem listed if a line breaks a rule. `research/playtest/build.py` uses these facts in place of the drafts when the file exists, so run `npm run data` before building a demo.
+
 ### Puzzle schedule
 
 `scripts/build-schedule.ts` runs the engine for all 37 latitude bands and writes `public/puzzles/<band>.json` (gitignored, about 250 KB per band, 20 KB gzipped), which the build copies to `dist/puzzles/`. Each file has the same shape as `research/engine-spike/schedule.py`'s output: each night's guide (ID and display name) and its three constellations in play order, each with its 4 name choices. Optional arguments set the start date and the number of nights (defaults: 2026-12-01, 1100, which runs to 2029-12-04). A longer run from the same start date leaves the earlier nights unchanged:

@@ -1,0 +1,64 @@
+# Written card-back facts, keyed by constellation ID.
+# Rules: docs/fact-cards.md ("Style guide"). Checked by scripts/facts.ts at build time.
+# Each constellation listed here needs at least one `story` and one `spot` line.
+# Pool constellations not listed here show the facts generated from the data.
+
+Ori:
+  story:
+    - text: "In Greek myth, a scorpion killed the hunter. The two were placed on opposite sides of the sky."
+      source: "Ridpath, Star Tales (Orion, page 2: the death of Orion)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "3 bright stars in a short, straight row make his belt, between red Betelgeuse and blue-white Rigel."
+      source: "Ridpath, Star Tales (Orion); colors from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+UMa:
+  story:
+    - text: "In one Greek telling, Callisto was turned into a bear, and Zeus placed her among the stars."
+      source: "Ridpath, Star Tales (Ursa Major: Callisto)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "7 bright stars make the Big Dipper, the bear's back end and tail."
+      source: "Ridpath, Star Tales (Ursa Major)"
+      status: verified
+      checked: 2026-12-14
+
+Cas:
+  story:
+    - text: "In one Greek telling, the queen boasted she was more beautiful than the sea nymphs, and was punished."
+      source: "Ridpath, Star Tales (Cassiopeia)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "5 bright stars make a W, which turns into an M when it's upside down."
+      source: "Ridpath, Star Tales (Cassiopeia)"
+      status: verified
+      checked: 2026-12-14
+
+Tau:
+  story:
+    - text: "In one Greek telling, Zeus became a snow-white bull. He carried the princess Europa across the sea."
+      source: "Ridpath, Star Tales (Taurus: Europa)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "A V of stars makes the bull's face, with orange Aldebaran as its eye."
+      source: "Ridpath, Star Tales (Taurus: the Hyades); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Psc:
+  story:
+    - text: "In one Greek telling, Aphrodite and her son Eros hid from a monster. They became fish to escape."
+      source: "Ridpath, Star Tales (Pisces)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "Faint stars make a long V. A small ring of them at the end of one arm, the Circlet, is a fish."
+      source: "Ridpath, Star Tales (Pisces: stars of Pisces and the connecting cord)"
+      status: verified
+      checked: 2026-12-14

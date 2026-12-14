@@ -1,10 +1,12 @@
 /**
- * Build the app's compact sky assets from the d3-celestial copy, the IAU star names, and the curated type labels.
+ * Build the app's compact sky assets from the d3-celestial copy, the IAU star names, and the curated type labels,
+ * and check the written card-back facts in content/facts.yaml.
  * Usage: node scripts/build-data.ts
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkFacts } from "./facts.ts";
 import { buildSkyData, parseTypes, type SkySources } from "./sky-data.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -25,6 +27,17 @@ const { data, report } = buildSkyData(src, types);
 const text = JSON.stringify(data);
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, text);
+
+const bvByName = new Map<string, number>();
+for (const [hip, , , , bv] of data.stars) if (bv !== null && data.names[hip]) bvByName.set(data.names[hip], bv);
+const facts = checkFacts(
+  readFileSync(join(root, "content", "facts.yaml"), "utf8"),
+  new Set(data.pool.map((c) => c.id)),
+  bvByName,
+);
+const factsOut = join(dirname(out), "facts.json");
+writeFileSync(factsOut, JSON.stringify(facts));
+console.log(`${factsOut.slice(root.length + 1)}: written facts for ${Object.keys(facts).length} constellations`);
 
 const unmatched = Object.entries(report.unmatched).map(([id, n]) => `${id} ${n}`);
 console.log(

@@ -4,13 +4,16 @@ How the facts on each constellation card's back are designed, written, checked, 
 
 ## Current state
 
-The card back in the Variant C demo (`research/playtest/demo-c-2026-12-15.html`) shows three facts in the layout below: stars, story, and spot it. Story and spot it are unsourced drafts for 7 constellations (Orion, Ursa Major, Cassiopeia, Taurus, Pisces, Gemini, Canis Minor) in `research/playtest/facts-draft.json`. Every other constellation falls back to three facts generated from the data:
+The card back in the Variant C demo (`research/playtest/demo-c-2026-12-15.html`) shows three facts in the layout below: stars, story, and spot it. Story and spot it are written for 7 constellations:
+
+- **Verified** for the five pilot constellations (Orion, Ursa Major, Cassiopeia, Taurus, Pisces), in `content/facts.yaml` (see "Pilot results").
+- **Unsourced drafts** for Gemini and Canis Minor, in `research/playtest/facts-draft.json`.
+
+Every other constellation falls back to three facts generated from the data:
 
 1. **Number of stick-figure stars.** From the line data.
 2. **Brightest star and where it is tonight.** The brightest catalogued star belonging to the constellation (not only the figure's stars, which can borrow a neighbor's), named from the IAU Catalog of Star Names; a star with no IAU name shows its designation and the Latin genitive ("β Monocerotis"). From the build-time sky assets and the engine.
 3. **Zodiac or not.** A fixed list of 12.
-
-No written fact is sourced or verified yet.
 
 ## What the card back is for
 
@@ -172,39 +175,45 @@ The Orion draft in the demo makes an "always or never" claim: "never up together
 
 ## How it's stored and built
 
-One content file in the repo, e.g. `content/facts.yaml`, keyed by constellation ID:
+Written facts live in one content file, `content/facts.yaml`, keyed by constellation ID. Each slot holds a list of lines, so a constellation can carry several facts per slot for repeats:
 
 ```yaml
 Tau:
-  spot:
-    - text: "A V of stars makes the bull's face, with orange Aldebaran as its eye."
-      level: 1
-      source: "IAU; Ridpath, Star Tales (Taurus)"
+  story:
+    - text: "In one Greek telling, Zeus became a snow-white bull. He carried the princess Europa across the sea."
+      source: "Ridpath, Star Tales (Taurus: Europa)"
       status: verified
       checked: 2026-12-14
-  story:
-    - text: "In Greek myth, Zeus became a white bull to carry off Europa."
-      source: "Ridpath, Star Tales (Taurus)"
-      status: draft
-  stars:
-    Aldebaran:
-      - text: "Its name is Arabic for 'the follower': it follows the Pleiades across the sky."
-        source: "IAU WGSN; Ridpath"
-        status: draft
-  more:
-    - text: "Binocular sight: the Pleiades star cluster, on the bull's shoulder."
-      source: "..."
-      status: draft
+  spot:
+    - text: "A V of stars makes the bull's face, with orange Aldebaran as its eye."
+      source: "Ridpath, Star Tales (Taurus: the Hyades); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
 ```
 
-The build-time data script (`scripts/build-data.ts`) checks the file and fails the build if:
-- a constellation in the pool is missing required slots;
-- a line is too long;
-- a fact has no source;
-- a fact isn't verified;
-- a fact scores above Flesch-Kincaid grade 7.
+The slots are `story` and `spot`, both required for every constellation in the file. Pool constellations not in the file show the facts generated from the data. Later slots in the same shape: `stars` (lines per named star, for "star to know"), `more`, and a `level` per spot-it line for harder hops over time.
 
-It then merges the written facts with the computed ones into the compact assets the app loads.
+`scripts/build-data.ts` checks the file with `scripts/facts.ts` and fails the build, listing every problem, if:
+- a constellation isn't in the pool, or has an unknown slot or an empty required slot;
+- a line is over 120 characters or two sentences, or has an em dash or semicolon;
+- a line scores above Flesch-Kincaid grade 7;
+- a color word before a star name ("orange Aldebaran") doesn't match the star's color index under the style guide's bands;
+- a line has no source, isn't `verified`, or has no `checked` date.
+
+It writes the text of each slot to `src/data/generated/facts.json`. The playtest demo build (`research/playtest/build.py`) shows the first line of each slot from that file in place of the drafts in `facts-draft.json`.
+
+## Pilot results
+
+Pilot of five constellations, written and verified 2026-12-14 against Ridpath's *Star Tales* (ianridpath.com/startales):
+
+- **Orion:** the scorpion story holds across the Greek sources (Aratus, Eratosthenes, and Hyginus agree a scorpion was involved; they differ on who sent it), and Ridpath gives the opposite-sides placement.
+- **Ursa Major:** sources differ on who changed Callisto into a bear (Hera, Artemis, or Zeus), so the line opens "In one Greek telling" and doesn't name who. The spot-it line drops the hop to the North Star (below the horizon in southern bands). Ridpath: the Dipper's 7 stars are the bear's rump and tail.
+- **Cassiopeia:** the boast was the queen's own beauty against the sea nymphs (Nereids) in Ridpath's main telling. The spot-it line drops the hop to the North Star and the Big Dipper; the W-to-M flip comes from her circling the pole, upright and upside down.
+- **Taurus:** Ridpath calls Zeus as the bull the usual reading, with Io as a heifer as an alternative, so "one Greek telling". The Pleiades moved out of the spot-it line (a star cluster needs explaining, and the line ran long); it fits the later `more` slot.
+- **Pisces:** the draft's reason for the cord ("so they wouldn't be lost") isn't supported: Ridpath says the Greeks gave no explanation and the cord came from the Babylonians. In another telling, two fish carried Aphrodite and Eros to safety. The spot-it line drops the hop to the Great Square of Pegasus: on some Pisces nights in southern bands a corner of the Square is below the horizon (down to −6.7° at 35°S), computed over every Pisces night in the 1,100-night schedule.
+- **Reading level:** the first Taurus and Pisces story lines scored grade 8.4 and 7.6 as single sentences; split into two sentences they score 5.1 and 4.3.
+
+To judge on a phone: `research/playtest/demo-c-2026-12-15.html` (Taurus), `-2026-12-16` (Cassiopeia), `-2026-12-17` (Orion), `-2026-12-20` (Pisces), and `-2027-01-09` (Ursa Major), all for central California.
 
 ## Order of work
 
