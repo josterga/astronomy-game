@@ -70,3 +70,28 @@ Variant C demo (`demo-c-2026-12-14.html`): Aries, Pegasus, Aquarius, with a Moon
 ### Bonus question
 
 - **Finding:** the Moon bonus felt unrelated to the three cards, and its answer could be inferred. Set aside as an idea (`bonus-cards.md`); the demo goes straight from the third card to the score card.
+
+
+## 2026-12-14 (second session), central California (36.75°N), guide Alhena
+
+Variant C demo (`demo-c-2026-12-15.html`, night of Dec 15–16): Taurus, Gemini, Canis Minor. First build on the band schedule (9pm local solar time, no Moon guide), with 4 name chips and tap to place. Played on a phone over the local network; layout also checked at 390×844 in headless Chrome.
+
+### Findings and what was built
+
+- **Overall:** "feels much better".
+- **Answer chips on one line.** All four type or name chips sit in one row; name chips show the English meaning on a second, smaller line. "Camelopardalis" breaks inside its chip.
+- **The page shouldn't scroll.** The header and progress row stay fixed and only the area below them scrolls.
+- **One question at a time.** Each answer scrolls the previous question out of view under the pinned card; its feedback opens the next step. After the name, only the flipped card, the feedback, and "Find it in tonight's sky" show.
+- **Stars should glow like real stars.** Added a soft halo to every star and a slow glimmer on stars brighter than magnitude 3.5. Smaller dots may follow.
+- **"Tonight's guide" didn't explain itself.** Reworded to "Tonight's constellations are near the star Alhena, halfway up in the east at 8:59pm".
+- **Progress chips update per answer.** A mark appears with each answer, and the figure and name appear after question 2. The drawings scale to fill the slot, with the name on one line.
+- **Buttons on the right.** Next, Lock in, Find it, and Share are right-aligned, within thumb reach.
+- **Facts.** The card back shows Stars, Story, and Spot it (spot it last, as the lead-in to finding it on the sky). Story and spot-it text are unsourced drafts for 7 constellations (`facts-draft.json`).
+- **Share was off-screen.** Share is a button near the top of the score screen and opens a sheet with the text, the phone's share menu (HTTPS only), and Copy.
+- **Empty band under the card front.** The card takes its front's height and grows to fit its back on the flip.
+
+### Still open
+
+- **Location scoring:** a flat 12° from the center counts as correct, which is generous for small figures.
+- **Branding, colors, and UX direction:** to decide before the app UI is built.
+

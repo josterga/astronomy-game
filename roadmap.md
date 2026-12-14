@@ -7,15 +7,14 @@
 Design settled on Variant C as the core loop: tonight's guide plus three constellation cards, each identified by type, name, and location, with flip-to-facts cards, a progress row, and a clean zoomed sky ([docs/tonights-sky.md](docs/tonights-sky.md)). v1 is one puzzle a night with a streak; a perfect night is 9 of 9. Everyone in a latitude band, worldwide, plays the same puzzle at 9pm local solar time; the guide is a planet or bright star. The reference engine (`research/engine-spike/puzzles.py`) follows these rules with a portable FNV-1a tie-break, and `schedule.py` writes the schedule per band (all 37 bands have a puzzle every night for 400 nights). The demo (`research/playtest/demo-c-2026-12-15.html`) takes its picks from that schedule, with 4 name chips, tap to place, and no Lines toggle; an automated headless run plays it through to 9 of 9. Name chosen: Noctle, "a nightly star hop". Two launches planned: a static demo on GitHub Pages, then a light backend ([docs/launch-plan.md](docs/launch-plan.md)). Development is local; no production code yet.
 
 ## Next steps
-1. Play `research/playtest/demo-c-2026-12-15.html` on a phone: check tap to place, the pinned card, auto-scroll, progress-row navigation, and the score card; decide how to score the location tier. Record findings in `docs/playtest-notes.md`.
-2. Scaffold the app locally: Vite + TypeScript, mobile-first, with the module layout in `docs/launch-plan.md`. Development stays local; no remote repository or domain yet.
-3. Build-time data script: compact star, line, name, type, and fact assets from d3-celestial, plus the puzzle schedule per band.
-4. Port the engine to TypeScript (night date, guide, three picks, name chips, sky geometry) and test it against `puzzles.py` (picks) and `build.py` (geometry) for the same nights and places.
-5. Fact cards: style guide, then a pilot of five constellations (Orion, Ursa Major, Cassiopeia, Taurus, Pisces) on the demo's card back (`docs/fact-cards.md`).
-6. Decide branding, colors, and UX direction (see Ideas), including the demo notes: glowing stars, guide wording, per-question progress chips, button placement, and the share on the score screen.
-7. Build the UI from the Variant C demo: location setup, progress row, flip cards, tiers, zoomed sky with tap to place, score card, share, streak in browser storage.
-8. Launch 1: deploy to GitHub Pages by hand, then automate with GitHub Actions.
-9. Launch 2: choose the backend (recommended: Cloudflare Workers + D1), then add anonymous puzzle records, success measures, and the speed ranking.
+1. Scaffold the app locally: Vite + TypeScript, mobile-first, with the module layout in `docs/launch-plan.md`. Development stays local; no remote repository or domain yet.
+2. Build-time data script: compact star, line, name, type, and fact assets from d3-celestial, plus the puzzle schedule per band.
+3. Port the engine to TypeScript (night date, guide, three picks, name chips, sky geometry) and test it against `puzzles.py` (picks) and `build.py` (geometry) for the same nights and places.
+4. Fact cards: style guide, then a pilot of five constellations (Orion, Ursa Major, Cassiopeia, Taurus, Pisces) on the demo's card back (`docs/fact-cards.md`).
+5. Decide branding, colors, and UX direction, and how to score the location tier (a flat 12° is generous for small figures).
+6. Build the UI from the Variant C demo: location setup, progress row, flip cards, tiers, zoomed sky with tap to place, score card, share, streak in browser storage.
+7. Launch 1: deploy to GitHub Pages by hand, then automate with GitHub Actions.
+8. Launch 2: choose the backend (recommended: Cloudflare Workers + D1), then add anonymous puzzle records, success measures, and the speed ranking.
 
 ## Ideas
 - **Domain and remote repository**: claim a Noctle domain (noctle.com is taken; .app or .game) and create the GitHub repository. Status: deferred until launch 1 (development is local for now)
@@ -73,6 +72,7 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Share modal**: the score screen's Share button opens a modal with the share text, the phone's share sheet (Web Share API) where available, and Copy, so sharing never needs scrolling. Status: decided (2026-12-14), in `docs/tonights-sky.md`; done in the demo
 
 ## Done
+- 2026-12-14 Playtest 3 recorded (`docs/playtest-notes.md`); schedule set to start 2026-12-01 and run 400 nights per build (`docs/launch-plan.md`)
 - 2026-12-14 Lines toggle dropped; `docs/user-journey.md`, `docs/competitors.md`, and the design doc's MVP and repeats brought up to date (no atlas, no per-player spaced repetition)
 - 2026-12-14 Demo follows the decided rules: picks from the band schedule, 9pm local solar time shown in clock time, 4 name chips, tap to place then "Lock in" (`research/playtest/demo-c-2026-12-15.html`)
 - 2026-12-14 Reference engine: no Moon guide, FNV-1a tie-breaks, picks in play order with 4 name choices; `schedule.py` writes one schedule per 5° band
