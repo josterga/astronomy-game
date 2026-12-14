@@ -1,4 +1,4 @@
-# Tonight's Sky (working title): game design
+# Noctle: game design
 
 ## Objective and constraints
 

@@ -1,6 +1,6 @@
 # User journey (draft)
 
-Every path a player takes through Tonight's Sky, from first visit to month 2. Game rules live in [tonights-sky.md](tonights-sky.md); this doc covers flow between screens and what the player sees at each step.
+Every path a player takes through Noctle, from first visit to month 2. Game rules live in [tonights-sky.md](tonights-sky.md); this doc covers flow between screens and what the player sees at each step.
 
 Each step is marked:
 - **(plan)**: already decided in the design doc.

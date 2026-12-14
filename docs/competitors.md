@@ -4,7 +4,7 @@ Researched 2026-12-13. Each item says what it rests on: **fetched** (page read),
 
 ## Bottom line
 
-- **"Wordle, but for constellations" is taken.** At least four web games already do one mystery constellation a day, with sharing. Two of them give direction-and-distance feedback on a miss, as Tonight's Sky does.
+- **"Wordle, but for constellations" is taken.** At least four web games already do one mystery constellation a day, with sharing. Two of them give direction-and-distance feedback on a miss, as Noctle does.
 - **No web game found ties the daily puzzle to the player's real sky tonight.** None of the daily games found picks constellations from what is actually up over the player's location. The real-sky products are native mobile apps that use the phone's camera or sensors (AR-style), which is a different kind of product.
 - **Closest overall: Almagest (iOS).** It has a daily puzzle, a real-sky view, and spaced repetition. It's paid and very new: earliest version listed is Nov 21, 2026, with 2 ratings.
 - **"Tonight's Sky" is a crowded name.** Almagest, Star Hunter, and Skyfarer all use it as a feature name, and there's a desktop game called "TonightSky". This is worth weighing before the working title becomes the real one.
@@ -24,7 +24,7 @@ Different genre despite the name: [Constellate](https://www.dailydle.org/games/c
 
 ## Native apps tied to the real sky
 
-| App | Overlap with Tonight's Sky | How it differs | Source |
+| App | Overlap with Noctle | How it differs | Source |
 |---|---|---|---|
 | [Almagest: Learn the Night Sky](https://apps.apple.com/us/app/almagest-learn-the-night-sky/id6837603998) (iOS) | Daily puzzle: name a constellation from its stars, with a hint after a miss and a 1-tap share. Spaced repetition for every constellation, star, and planet. Setup opens on a constellation visible tonight. Planet rise and set times, plus a reminder when a planet returns to the evening sky. Location stays on the device. | The daily puzzle is a single constellation with 2 guesses from 6 names. The page doesn't say the puzzle itself is drawn from tonight's sky. The real-sky view is camera-pointing AR. No streaks mentioned. Paid tiers: $4.99/mo, $24.99/yr, $49.99 lifetime; free tier has 5 constellations. | **fetched** |
 | [Star Hunter: Night Sky Quest](https://apps.apple.com/ca/app/star-hunter-night-sky-quest/id6779700536) (iOS) | "Three new quests" each evening, "tuned to what is really above the horizon at your stargazing spot tonight". A nightly "Tonight's Sky Riddle". Logging Moon phases. A myth unlocked on each find. | Made for ages 9–11. Played by pointing the phone (AR). Badges and ranks rather than a share grid. Free. | **fetched** |
@@ -33,7 +33,7 @@ Different genre despite the name: [Constellate](https://www.dailydle.org/games/c
 | [TonightSky](https://store.epicgames.com/p/tonightsky-565acb) (Epic, desktop) | Collecting constellation cards, lessons | Desktop simulation game | **snippet** |
 | [Star Walk quiz](https://starwalk.space/en/quiz/guess-the-constellation) | Guess-the-constellation quiz | Not daily; not tied to the real sky | **snippet** |
 
-## Where Tonight's Sky still differs
+## Where Noctle still differs
 
 Compared with the products above, these parts of [tonights-sky.md](tonights-sky.md) don't appear in any one competitor. "Not found" means not seen in this search, not proven absent.
 
