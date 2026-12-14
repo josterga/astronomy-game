@@ -80,6 +80,21 @@ Sample week at 45°N, January 2027:
 | 6 | Aldebaran | Gemini, Monoceros, Perseus | |
 | 7 | Pollux | Auriga, Canis Minor, Cancer | Jupiter |
 
+### One constellation per night
+
+Same rules with one pick per night (`PICKS=1`):
+
+| Band | Typical different constellations per week | Fewest in any week | Same constellation as within last 7 nights | Same as yesterday |
+|---|---|---|---|---|
+| 55°N | 7 | 2 | 23% | 5% |
+| 45°N | 7 | 2 | 26% | 6% |
+| 35°N | 7 | 2 | 28% | 5% |
+| 25°N | 7 | 2 | 27% | 4% |
+| 0° | 7 | 4 | 28% | 2% |
+| 30°S | 6 | 3 | 29% | 3% |
+
+A typical week has no repeats; occasional weeks circle a small neighborhood and show only 2–4 constellations.
+
 ### Findings
 
 - **Every night has a puzzle.** With bright stars as guides, no night in any band lacks an anchor with 3 constellations around it.

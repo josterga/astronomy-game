@@ -17,6 +17,7 @@ CONST_MIN_ALT, ANCHOR_MIN_ALT, STAR_ANCHOR_MIN_ALT = 25.0, 10.0, 20.0
 MIN_AREA = 20.0
 EXCLUDE_NIGHTS = int(os.environ.get("EXCLUDE_NIGHTS", "1"))
 FIGURE_MODE = os.environ.get("FIGURE_MODE", "1") == "1"
+PICKS = int(os.environ.get("PICKS", "3"))
 FIGURE_SHARE = 0.6  # share of stick-figure points within RADIUS and above CONST_MIN_ALT
 PLANET_MAX_MAG, STAR_ANCHOR_MAX_MAG = 1.5, 1.5
 PLANETS = [A.Body.Venus, A.Body.Mars, A.Body.Jupiter, A.Body.Saturn]
@@ -102,7 +103,7 @@ def run(lat):
             anchor, pool = None, []
             for c in cands:
                 pool = around(c[1], c[2], lst, lat)
-                if len(pool) >= 3:
+                if len(pool) >= PICKS:
                     anchor = c
                     break
             if anchor is None:
@@ -114,12 +115,12 @@ def run(lat):
             rng = random.Random(f"{lat}:{year}:{d}")
             banned = {c for day in recent for c in day}
             fresh = [c for c in pool if c not in banned]
-            if len(fresh) < 3:
+            if len(fresh) < PICKS:
                 fresh = [c for c in pool if c not in (recent[-1] if recent else [])]
-            if len(fresh) < 3:
+            if len(fresh) < PICKS:
                 fresh = pool
             fresh.sort(key=lambda c: (last_con.get(c, -10 ** 6), rng.random()))
-            pick = sorted(fresh[:3])
+            pick = sorted(fresh[:PICKS])
             for c in pick:
                 last_con[c] = n
             bonus = [c[0] for c in cands if c[4] == "body" and c[0] != anchor[0]

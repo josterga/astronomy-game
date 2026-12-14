@@ -4,17 +4,24 @@
 
 ## Current progress
 <!-- updated 2026-12-13 on main -->
-Core loop set: tonight's guide (Moon, planet, or bright star) plus 3 constellations around it ([docs/tonights-sky.md](docs/tonights-sky.md)). Engine proven in a Python spike ([docs/engine-spike.md](docs/engine-spike.md)): open data draws all constellations accurately, and the celestial-body anchor model yields a puzzle every night in every band, with coherent neighborhoods and repeats that reinforce learning. Design, user journey, competitor research, and anchor study are written up in `docs/`. Game mechanics and UX come next, after the engine.
+Core loop set: tonight's guide (Moon, planet, or bright star) plus one constellation around it, identified in three tiers: type, name, location ([docs/tonights-sky.md](docs/tonights-sky.md)). Three constellations per night is kept as Variant B to playtest against it. Engine proven in a Python spike ([docs/engine-spike.md](docs/engine-spike.md)): open data draws all constellations accurately, and the celestial-body anchor model yields a puzzle every night in every band, with coherent neighborhoods and repeats that reinforce learning. Design, user journey, competitor research, and anchor study are written up in `docs/`. Game mechanics and UX come next, after the engine.
 
 ## Next steps
-1. Tune the drawing: a star-size scale that makes the brightest stars dominate, and the own → mixed → field progression.
-2. Curate the pool per band: start from d3-celestial ranks 1–2 and check which constellations never appear near a guide.
-3. Pick the web stack and build tooling (browser-only, static hosting).
-4. Port the engine to the browser: puzzle generator (astronomy-engine JS) and card renderer (d3-celestial data).
-5. Then mechanics and UX: one playable card (chips, 4-step hint ladder, direction feedback), and the user journey's open questions (first-game lesson, streak freeze, share link behavior, progress export, polar sunrise fallback).
+1. Review the type labels in `docs/constellation-types.md`, especially the judgment calls (centaurs, sea creatures, Big Dipper).
+2. Tune the drawing: a star-size scale that makes the brightest stars dominate, and the own → mixed → field progression.
+3. Curate the pool per band: start from d3-celestial ranks 1–2 and check which constellations never appear near a guide.
+4. Mock up the tiered loop (type → name → location around the guide) and Variant B (three constellations per night) for a side-by-side playtest.
+5. Pick the web stack and build tooling (browser-only, static hosting).
+6. Port the engine to the browser: puzzle generator (astronomy-engine JS) and card renderer (d3-celestial data).
+7. Then remaining mechanics and UX: the design doc's open questions (tries per tier, hint cost, location scoring) and the user journey's (first-game lesson, streak freeze, share link behavior, progress export, polar sunrise fallback).
 
 ## Ideas
 - **Celestial-body guide**: each night starts from the Moon, a planet, or a bright star, with 3 constellations around it and nearby bonus bodies. Status: done, adopted as the core loop (`docs/tonights-sky.md`)
+- **Drag to name**: show one constellation at a time with a row of names below (tonight's answers plus decoys from near the guide); drag the image onto its name. Decoys stop the last match being forced; none in week 1, more later. Status: idea
+- **Drag onto the sky**: tonight's guide in the middle of a sky view with empty outlines around it; drag each constellation to where it really sits relative to the guide. Teaches position, not just names. Status: idea
+- **Staged mechanics**: drag to name early on, drag onto the sky later, both in hard mode. Status: idea
+- **Tiered identification** (type → name → location around the guide): Status: done, adopted as the core loop (`docs/tonights-sky.md`)
+- **Three constellations per night** (Variant B): Status: planned, playtest against the one-constellation loop (`docs/tonights-sky.md`)
 - **Final name**: "Tonight's Sky" is used as a feature name by Almagest, Star Hunter, and Skyfarer, and "TonightSky" is a desktop game. Status: open question
 - **Hard mode** (no line drawings, possibly typed answers): Status: planned for after v1 (`docs/tonights-sky.md`)
 - **Southern hemisphere easy tier** (Crux, Scorpius, Carina): Status: planned (`docs/tonights-sky.md`)
@@ -28,6 +35,7 @@ Core loop set: tonight's guide (Moon, planet, or bright star) plus 3 constellati
 - **Deep-sky objects**: Status: dropped for v1
 
 ## Done
+- 2026-12-13 Core loop: one constellation per night in three tiers (type, name, location), lines on with a toggle; three-per-night kept as Variant B. Type labels drafted (`docs/constellation-types.md`)
 - 2026-12-13 Core loop switched to tonight's guide + 3 constellations; anchor/neighbor/stretch and the 6-day no-repeat rule retired
 - 2026-12-13 Engine spike: line data 99.9% matched to the star catalog; card renders in own/mixed/field styles; 3 years × 6 bands of generated puzzles with no empty nights (`docs/engine-spike.md`)
 - 2026-12-13 Decided: card stars are a mix (own stars early, background added as hints fade); some repeats are fine because they reinforce learning

@@ -1,6 +1,6 @@
 # Tonight's Sky (working title)
 
-A daily browser game that teaches beginners to recognize the constellations above them tonight. Each night starts from tonight's guide, the Moon, a planet, or a bright star in the real 9pm sky at the player's location, with three constellation cards from the sky around it and bonus cards for any Moon or planet nearby. Everything runs on the device: no accounts, no backend.
+A daily browser game that teaches beginners to recognize the constellations above them tonight. Each night starts from tonight's guide, the Moon, a planet, or a bright star in the real 9pm sky at the player's location, with one constellation from the sky around it to identify by type, name, and location, and bonus cards for any Moon or planet nearby. Everything runs on the device: no accounts, no backend.
 
 ## Research spike
 
@@ -25,9 +25,10 @@ Run:
 .venv/bin/python research/engine-spike/puzzles.py research/engine-spike/out/puzzles.json
 ```
 
-`render.py` takes optional constellation IDs after the output folder (e.g. `Ori UMa Cas`). `puzzles.py` reads two environment variables:
+`render.py` takes optional constellation IDs after the output folder (e.g. `Ori UMa Cas`). `puzzles.py` reads three environment variables:
 
 - `EXCLUDE_NIGHTS`: how many previous nights' picks to avoid (default `1`).
+- `PICKS`: constellations per night (default `3`).
 - `FIGURE_MODE`: `1` counts a constellation as near the guide by its stick figure, `0` by its area (default `1`).
 
 ## Project docs
