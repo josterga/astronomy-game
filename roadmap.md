@@ -47,6 +47,7 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Per-player picks by difficulty** (Starter favored in week 1, Faint from month 2): Status: dropped (2026-12-14, everyone in a band must get the same puzzle)
 - **Difficulty levels in the shared picks**: use the levels in the one shared puzzle, e.g. at most one Faint per night. Status: idea
 - **Rename card steps or difficulty levels**: both were called "tiers" (type → name → location steps on a card, and constellation difficulty). Status: idea
+- **Place name for the share text**: the app gets coordinates, not a name. Options: nearest city from a bundled list, the time-zone city, or a name the player picks; how coarse it should be for privacy. Status: idea, open
 - **Push reminders**: Status: idea, after v1
 - **Friends or leaderboards**: Status: idea, after v1
 - **Bonus cards** (Moon and planet questions after the three cards, ★ in the share grid): Status: idea, set aside from the core loop 2026-12-14: felt unrelated to the cards and inferable (`docs/bonus-cards.md`)
