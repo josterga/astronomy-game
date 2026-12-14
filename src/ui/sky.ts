@@ -18,10 +18,14 @@ export function drawSky(parent: Element, t: Tonight, label: string): Sky {
   s("rect", { x: zx, y: zy, width: zw, height: zw, fill: "var(--sky)" }, svg);
   s("circle", { cx: 0, cy: 0, r: R, fill: "#060a16", stroke: "#2b5a40", "stroke-width": unit * 0.35 }, svg);
   for (const [x, y, mag] of t.geo.figureStars) drawStar(svg, x, y, starR(mag, unit * 0.5), mag, 0.85);
+  // Compass letters just inside the horizon, only where one fits wholly in the zoomed view.
+  const margin = unit * 3;
   for (const [n, x, y] of t.geo.cardinals) {
     if (n.length > 1) continue;
     const k = (R - unit * 3) / R;
-    s("text", { x: x * k, y: y * k + unit * 1.1, fill: "#5fa07c", "font-size": unit * 3, "text-anchor": "middle", text: n }, svg);
+    const [lx, ly] = [x * k, y * k + unit * 1.1];
+    if (lx < zx + margin || lx > zx + zw - margin || ly < zy + margin || ly > zy + zw - margin) continue;
+    s("text", { x: lx, y: ly, fill: "#5fa07c", "font-size": unit * 3, "text-anchor": "middle", text: n }, svg);
   }
   const [gx, gy] = t.guide.xy;
   s("circle", { cx: gx, cy: gy, r: unit * 1.8, fill: "none", stroke: "var(--accent)", "stroke-width": unit * 0.4 }, svg);

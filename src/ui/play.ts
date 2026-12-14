@@ -147,6 +147,18 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
         "stroke-dasharray": `${unit * 0.8} ${unit * 0.8}`, "stroke-linecap": "round", opacity: 0.7,
       }, svg);
       s("text", { x: pos[0], y: pos[1] + unit * 4, fill: "var(--drag)", "font-size": unit * 2.8, "text-anchor": "middle", opacity: 0.8, text: "You" }, svg);
+      // The miss in degrees beside the dotted line, when the line is long enough to label without crowding.
+      const [dx, dy] = [cx0 - pos[0], cy0 - pos[1]];
+      const len = Math.hypot(dx, dy);
+      if (len > unit * 8) {
+        const off = unit * 2.2;
+        s("text", {
+          x: (pos[0] + cx0) / 2 + (-dy / len) * off, y: (pos[1] + cy0) / 2 + (dx / len) * off + unit,
+          fill: "var(--text)", "font-size": unit * 2.8, "text-anchor": "middle", opacity: 0.9,
+          stroke: "var(--sky)", "stroke-width": unit * 0.8, "paint-order": "stroke", "stroke-linejoin": "round",
+          text: `${Math.round(miss)}°`,
+        }, svg);
+      }
       const color = ok ? "var(--ok)" : "var(--line)";
       drawShape(svg, c.geo, color, unit, true);
       labelShape(svg, c.geo, c.name, color, unit);
