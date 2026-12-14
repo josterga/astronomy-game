@@ -10,9 +10,9 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 1. Play `research/playtest/demo-c-2026-12-14.html` on a phone: check the pinned card, auto-scroll, progress-row navigation, and score card; decide whether to keep the "Lines" toggle. Record findings in `docs/playtest-notes.md`.
 2. Scaffold the app locally: Vite + TypeScript, mobile-first, with the module layout in `docs/launch-plan.md`. Development stays local; no remote repository or domain yet.
 3. Build-time data script: compact star, line, name, type, and fact assets from d3-celestial.
-4. Port the engine to TypeScript (night date, guide, three picks with deterministic replay, bonus, sky geometry) and test it against the Python spike for the same nights and places.
+4. Port the engine to TypeScript (night date, guide, three picks with deterministic replay, sky geometry) and test it against the Python spike for the same nights and places.
 5. Fact cards: style guide, then a pilot of five constellations (Orion, Ursa Major, Cassiopeia, Taurus, Pisces) on the demo's card back (`docs/fact-cards.md`).
-6. Build the UI from the Variant C demo: location setup, progress row, flip cards, tiers, zoomed sky with drag, bonus, share, atlas and streak in browser storage.
+6. Build the UI from the Variant C demo: location setup, progress row, flip cards, tiers, zoomed sky with drag, score card, share, atlas and streak in browser storage.
 7. Launch 1: deploy to GitHub Pages by hand, then automate with GitHub Actions.
 8. Launch 2: choose the backend (recommended: Cloudflare Workers + D1), then add anonymous puzzle records, success measures, and the speed ranking.
 
