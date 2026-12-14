@@ -3,20 +3,18 @@
 <!-- Seeded 2026-12-13 from docs/tonights-sky.md. Prune or reorder freely. -->
 
 ## Current progress
-<!-- updated 2026-12-14 on scratch/pool-curation @ 2372897 -->
-Design settled on Variant C as the core loop: tonight's guide plus three constellation cards, each identified by type, name, and location, with flip-to-facts cards, a progress row, and a clean zoomed sky ([docs/tonights-sky.md](docs/tonights-sky.md)). v1 is one puzzle a day with a streak; no atlas. Engine proven in a Python spike ([docs/engine-spike.md](docs/engine-spike.md)); the playable mockup is `research/playtest/demo-c-2026-12-14.html`. Name chosen: Noctle, "a nightly star hop". Fact cards planned ([docs/fact-cards.md](docs/fact-cards.md)). Two launches planned: a static demo on GitHub Pages, then a light backend ([docs/launch-plan.md](docs/launch-plan.md)). Development is local for now: no remote repository or domain. No production code yet. Pre-build review decided: one puzzle per latitude band worldwide at 9pm local solar time, no Moon guide, a puzzle schedule generated at build time, 4 name chips, and tap to place on the location tier. The demo and `puzzles.py` don't follow these yet.
+<!-- updated 2026-12-14 on scratch/pool-curation -->
+Design settled on Variant C as the core loop: tonight's guide plus three constellation cards, each identified by type, name, and location, with flip-to-facts cards, a progress row, and a clean zoomed sky ([docs/tonights-sky.md](docs/tonights-sky.md)). v1 is one puzzle a night with a streak; a perfect night is 9 of 9. Everyone in a latitude band, worldwide, plays the same puzzle at 9pm local solar time; the guide is a planet or bright star. The reference engine (`research/engine-spike/puzzles.py`) follows these rules with a portable FNV-1a tie-break, and `schedule.py` writes the schedule per band (all 37 bands have a puzzle every night for 400 nights). The demo (`research/playtest/demo-c-2026-12-15.html`) takes its picks from that schedule, with 4 name chips, tap to place, and no Lines toggle; an automated headless run plays it through to 9 of 9. Name chosen: Noctle, "a nightly star hop". Two launches planned: a static demo on GitHub Pages, then a light backend ([docs/launch-plan.md](docs/launch-plan.md)). Development is local; no production code yet.
 
 ## Next steps
-1. Reference engine: make `research/engine-spike/puzzles.py` the single source of the selection rules: a portable hash for tie-breaks instead of Python's `random`, no Moon guide, and an output of a schedule per band (`puzzles/<band>.json`).
-2. Demo: update `research/playtest/build.py` and `template-c.html` to the decided rules: picks from `puzzles.py`'s rules instead of a random three, 9pm local solar time, 4 name chips, tap to place then "Lock in".
-3. Play the updated demo on a phone: check the pinned card, auto-scroll, progress-row navigation, score card, and tap to place; decide whether to keep the "Lines" toggle and how to score the location tier. Record findings in `docs/playtest-notes.md`.
-4. Scaffold the app locally: Vite + TypeScript, mobile-first, with the module layout in `docs/launch-plan.md`. Development stays local; no remote repository or domain yet.
-5. Build-time data script: compact star, line, name, type, and fact assets from d3-celestial, plus the puzzle schedule per band.
-6. Port the engine to TypeScript (night date, guide, three picks, sky geometry) and test it against `puzzles.py` (picks) and `build.py` (geometry) for the same nights and places.
-7. Fact cards: style guide, then a pilot of five constellations (Orion, Ursa Major, Cassiopeia, Taurus, Pisces) on the demo's card back (`docs/fact-cards.md`).
-8. Build the UI from the Variant C demo: location setup, progress row, flip cards, tiers, zoomed sky with tap to place, score card, share, streak in browser storage.
-9. Launch 1: deploy to GitHub Pages by hand, then automate with GitHub Actions.
-10. Launch 2: choose the backend (recommended: Cloudflare Workers + D1), then add anonymous puzzle records, success measures, and the speed ranking.
+1. Play `research/playtest/demo-c-2026-12-15.html` on a phone: check tap to place, the pinned card, auto-scroll, progress-row navigation, and the score card; decide how to score the location tier. Record findings in `docs/playtest-notes.md`.
+2. Scaffold the app locally: Vite + TypeScript, mobile-first, with the module layout in `docs/launch-plan.md`. Development stays local; no remote repository or domain yet.
+3. Build-time data script: compact star, line, name, type, and fact assets from d3-celestial, plus the puzzle schedule per band.
+4. Port the engine to TypeScript (night date, guide, three picks, name chips, sky geometry) and test it against `puzzles.py` (picks) and `build.py` (geometry) for the same nights and places.
+5. Fact cards: style guide, then a pilot of five constellations (Orion, Ursa Major, Cassiopeia, Taurus, Pisces) on the demo's card back (`docs/fact-cards.md`).
+6. Build the UI from the Variant C demo: location setup, progress row, flip cards, tiers, zoomed sky with tap to place, score card, share, streak in browser storage.
+7. Launch 1: deploy to GitHub Pages by hand, then automate with GitHub Actions.
+8. Launch 2: choose the backend (recommended: Cloudflare Workers + D1), then add anonymous puzzle records, success measures, and the speed ranking.
 
 ## Ideas
 - **Domain and remote repository**: claim a Noctle domain (noctle.com is taken; .app or .game) and create the GitHub repository. Status: deferred until launch 1 (development is local for now)
@@ -45,13 +43,12 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Rank-3 constellations in the pool**: small, recognizable figures outside d3-celestial ranks 1–2 (Lepus, Corvus, Delphinus, Sagitta, Triangulum, Coma Berenices, Corona Australis, Lupus). Status: idea, untested (`docs/constellation-pool.md`)
 - **Full star field by default**: every card starts with the full star field and lines on. Status: done, adopted (`docs/tonights-sky.md`), in the Variant C demo
 - **Isolate constellation hint** (free hint on the type tier that hides background stars): Status: dropped (2026-12-14 playtest: with lines on, background stars don't get in the way)
-- **Drop the "Lines" toggle**: with the full field and lines always on, the toggle may not be needed; hard mode would be the only way to play without lines. Status: idea, undecided
+- **Drop the "Lines" toggle**: lines always on; hard mode (after v1) is the only way to play without lines. Status: done (2026-12-14), removed from the design and the demo
 - **Per-player picks by difficulty** (Starter favored in week 1, Faint from month 2): Status: dropped (2026-12-14, everyone in a band must get the same puzzle)
 - **Location score scaled to figure size**: the 12° pass distance is generous for small figures (Aries, about 10° across) and tight for large ones (Hydra); scale it to the figure's size, or score by how many stars line up. Status: idea, open
 - **Moon as the guide**: dropped from the core loop 2026-12-14 (one Moon puzzle can't be true for a whole band); could return as a sight in the sky view. Status: idea
 - **Atlas**: dropped for v1 (2026-12-14): v1 is one puzzle a day. Status: idea, after v1
 - **Trademark check on Noctle**: search USPTO and EUIPO before the name goes into the package, repository, and domain (noctle.com and an itch.io game already use it). Status: idea, before launch 1
-- **Refresh `docs/competitors.md` and `docs/user-journey.md`**: both still describe retired pieces (anchor/neighbor/stretch, bonus cards, 15–20 chips, 4 misses, atlas). Status: idea
 - **Difficulty levels in the shared picks**: use the levels in the one shared puzzle, e.g. at most one Faint per night. Status: idea
 - **Rename card steps or difficulty levels**: both were called "tiers" (type → name → location steps on a card, and constellation difficulty). Status: idea
 - **Figures in the progress row**: done slots show a small drawing of the constellation's stars and lines instead of the placeholder emoji, plus name and marks. Status: done in the Variant C demo
@@ -67,6 +64,9 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Deep-sky objects**: Status: dropped for v1
 
 ## Done
+- 2026-12-14 Lines toggle dropped; `docs/user-journey.md`, `docs/competitors.md`, and the design doc's MVP and repeats brought up to date (no atlas, no per-player spaced repetition)
+- 2026-12-14 Demo follows the decided rules: picks from the band schedule, 9pm local solar time shown in clock time, 4 name chips, tap to place then "Lock in" (`research/playtest/demo-c-2026-12-15.html`)
+- 2026-12-14 Reference engine: no Moon guide, FNV-1a tie-breaks, picks in play order with 4 name choices; `schedule.py` writes one schedule per 5° band
 - 2026-12-14 Pre-build review decided: one puzzle per band worldwide at 9pm local solar time, no Moon guide, schedule generated at build time with a portable tie-break hash, 4 name chips, tap to place, no atlas in v1 (`docs/tonights-sky.md`, `docs/launch-plan.md`)
 - 2026-12-14 Bonus cards moved out of the core loop and the demo into an idea (`docs/bonus-cards.md`)
 - 2026-12-14 Variant C demo: progress row as navigation (Score slot, highlights the section on screen), score card, auto-scroll to the next question, card pinned during type and name; Isolate hint dropped

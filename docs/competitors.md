@@ -38,10 +38,9 @@ Different genre despite the name: [Constellate](https://www.dailydle.org/games/c
 Compared with the products above, these parts of [tonights-sky.md](tonights-sky.md) don't appear in any one competitor. "Not found" means not seen in this search, not proven absent.
 
 1. **The daily puzzle is drawn from tonight's 9pm sky for the player's latitude band, in a web browser, without AR.** Not found in any web daily game.
-2. **Three linked cards (anchor, neighbor, stretch) that teach hopping from one constellation to the next.** Other games have one mystery constellation a day. Constellationdle's "neighborhood" message is the nearest idea.
-3. **Moon and planet bonus cards, where an empty slot is itself the lesson ("The Moon rises at 1am").** Not found.
-4. **Seasonal atlas ("Leo arrives in about 3 weeks").** Almagest's planet-return reminder comes closest.
-5. **Free, beginner-first, choosing from 15–20 chips.** Almagest is paid, and Star Hunter is for kids.
+2. **Three constellations a night around a guide the player can find, each identified in three steps (type, name, location) and placed on the real sky.** This teaches hopping from one constellation to the next. Other games have one mystery constellation a day. Constellationdle's "neighborhood" message is the nearest idea.
+3. **Seasonal hook ("Leo arrives in your evening sky in about 3 weeks").** Almagest's planet-return reminder comes closest.
+4. **Free and beginner-first: a type step, then 4 name choices.** Almagest is paid, and Star Hunter is for kids.
 
 Already done elsewhere, so not a selling point on its own: direction and distance feedback on a miss (Constellationdle, Stellardle), spaced repetition (Almagest), share grids and streaks (Starline and others).
 

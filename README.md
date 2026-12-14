@@ -1,6 +1,6 @@
 # Noctle
 
-A nightly star hop: a daily browser game that teaches beginners to recognize the constellations above them tonight. Each night starts from tonight's guide, a planet or a bright star in the real 9pm sky at the player's location, with three constellation cards from the sky around it, each identified by type, name, and location. Everything runs on the device: no accounts, no backend.
+A nightly star hop: a daily browser game that teaches beginners to recognize the constellations above them tonight. Each night starts from tonight's guide, a planet or a bright star in the real evening sky at the player's location, with three constellation cards from the sky around it, each identified by type, name, and location. Everything runs on the device: no accounts, no backend.
 
 ## Research spike
 
@@ -34,11 +34,17 @@ Run:
 - `GUIDE_MAG`: faintest star magnitude that can be a guide (default `2.0`).
 - `MIN_ALT`: lowest altitude, in degrees, at which a constellation's stick-figure stars count toward being near the guide (default `15`).
 
+`schedule.py` writes the nightly puzzle schedule for every 5° latitude band (90S to 90N), one JSON file per band named like the share text (`35N.json`): each night's guide and its three constellations in play order, each with its 4 name choices. Optional arguments after the output folder are the start date and the number of nights (defaults: 2026-12-01, 400). Puzzles are computed at 9pm local solar time, which puts the stars and planets within about 1° of the same place at every longitude, so one schedule serves a whole band. Ties are broken with a 32-bit FNV-1a hash of the band and date, which any language can reproduce.
+
+```sh
+.venv/bin/python research/engine-spike/schedule.py research/engine-spike/out/schedule
+```
+
 `pool_bands.py` runs the puzzle generator for every latitude band, prints a markdown table of picks per constellation per band, and writes the counts to JSON. It reads the same environment variables. Results are in [docs/constellation-pool.md](docs/constellation-pool.md).
 
 ## Playtest mockup
 
-`research/playtest/build.py` computes one night's puzzle and writes a self-contained HTML file with three variants: A, one constellation in three tiers (type, name, location); B, three constellations guessed by name with a hint ladder; C, three constellations in three tiers each. It uses the spike's data and Python setup above.
+`research/playtest/build.py` takes one night's puzzle from the band's schedule (the same rules as `schedule.py`, replayed from 2026-12-01) and writes a self-contained HTML file with three variants: A, one constellation in three tiers (type, name, location); B, three constellations guessed by name with a hint ladder; C, three constellations in three tiers each. It uses the spike's data and Python setup above.
 
 ```sh
 .venv/bin/python research/playtest/build.py
@@ -49,11 +55,13 @@ open research/playtest/demo-c-2026-12-13.html
 
 Each build writes two pages: `demo-c-<date>.html`, the core loop as designed (Variant C), and `playtest-<date>.html`, all three tested variants side by side.
 
-With no arguments it builds central California (36.75°N, 119.77°W) for 9pm PST on 2026-12-13. For another night or place, pass latitude, longitude, date, UTC offset in hours, and a place name:
+With no arguments it builds central California (36.75°N, 119.77°W) for the night of 2026-12-13 (UTC offset −8). For another night or place, pass latitude, longitude, date, UTC offset in hours, and a place name:
 
 ```sh
 .venv/bin/python research/playtest/build.py 51.5 -0.13 2026-12-20 0 London
 ```
+
+The sky is drawn for the exact place at 9pm local solar time, shown in the place's clock time from the UTC offset. A build overwrites any earlier pages for the same date.
 
 The page is plain HTML, SVG, and JavaScript with the night's data inlined; no server is needed.
 
