@@ -316,7 +316,7 @@ function scoreCard() {
     el("div", { text: marksText(all[k]) }, m);
   });
   const icon = D.guide.name === "Moon" ? "🌙" : D.guide.kind === "body" ? "🪐" : "⭐";
-  share(sc, `Noctle ${D.night}\n${icon} ${D.guide.name} · ${all.map(marksText).join(" ")} · ${D.band}`);
+  share(sc, `Noctle ${D.night} · 📍 ${D.place}, ${D.band}\n${icon} ${D.guide.name} · ${all.map(marksText).join(" ")}`);
   reveal(sc, "start");
 }
 next();

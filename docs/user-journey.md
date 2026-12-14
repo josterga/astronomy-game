@@ -72,7 +72,7 @@ A constellation counts as found only when guessed correctly **(plan)**. One reve
 
 ## 6. Sharing
 
-1. Summary's share button copies the result grid as text, e.g. `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥 · 35°N` **(plan)**.
+1. Summary's share button copies the result grid as text, with the location, e.g. `Noctle Dec 14–15 · 📍 California, 35°N` / `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥` **(plan)**.
 2. **(proposed)** The copied text includes the game's URL.
 3. A friend opening that URL goes through First launch (section 1) and plays their own band's puzzle.
 

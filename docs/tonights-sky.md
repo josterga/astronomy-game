@@ -29,7 +29,12 @@ Each night's puzzle starts from **tonight's guide**: one bright body the player 
 - **After the third card:** the **score card**: tiers correct, tonight's sky with all three constellations in place, the three cards (tap one to return to it), and the share grid.
 - **Type labels** are curated in [constellation-types.md](constellation-types.md).
 
-Share grid: the guide, then one set of tier marks per constellation: `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥 · 35°N`.
+Share text: the night and the player's location (place name and latitude band), then the guide and one set of tier marks per constellation:
+
+```
+Noctle Dec 14–15 · 📍 California, 35°N
+🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥
+```
 
 ### Puzzle selection
 
@@ -53,7 +58,7 @@ Played in the mockup ([playtest-notes.md](playtest-notes.md)); the core loop abo
 | Goal-oriented | Nightly: three constellation cards, three tiers each. Seasonal: fill your sky atlas. |
 | Progress over time and intensification | Cards show the full star field from the start, with lines on. Hard mode removes line drawings. |
 | Feedback | Every tier ends with its answer shown, and the location tier places the constellation on the real sky around the guide, which teaches the map. The post-game sky shows all three in place. |
-| Social | Same puzzle for everyone in a latitude band. Share grid, one mark per tier per constellation: `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥 · 35°N` |
+| Social | Same puzzle for everyone in a latitude band. Share text with the location and one mark per tier per constellation: `Noctle Dec 14–15 · 📍 California, 35°N` / `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥` |
 | Loop of incompleteness | (a) Atlas: "17/23 found, 3 still in tonight's sky". (b) Seasonal: "Leo arrives in your evening sky in about 3 weeks". |
 
 ## Progression
