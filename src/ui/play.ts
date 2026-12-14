@@ -4,7 +4,7 @@ import type { CardAnswers } from "../game/store";
 import type { Tonight, TonightCard } from "../game/tonight";
 import { drawCard } from "./card";
 import { h, s, svgPoint } from "./dom";
-import { drawShape, drawSky, labelShape } from "./sky";
+import { drawShape, drawSky, shapeBox } from "./sky";
 
 const TYPES: ConstellationType[] = ["Animal", "Person", "Creature", "Object"];
 const article = (t: string): string => (t === "Object" || t === "Animal" ? "an " : "a ") + t.toLowerCase();
@@ -115,11 +115,14 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
   function locationStep() {
     h("h2", { text: `Where is ${c.name} in tonight's sky?` }, below);
     h("div", { class: "note", text: "Tap to place the constellation, then lock it in." }, below);
-    const { svg, unit } = drawSky(below, t, `Tonight's sky around ${t.guide.name}`);
-    for (const p of ctx.placed) drawShape(svg, p.geo, "#34466e", unit, false);
+    const { svg, unit, labels } = drawSky(below, t, `Tonight's sky around ${t.guide.name}`);
+    for (const p of ctx.placed) {
+      drawShape(svg, p.geo, "var(--landmark)", unit, "landmark");
+      labels.near(shapeBox(p.geo), p.name, "var(--landmark)");
+    }
     const [cx0, cy0] = c.geo.skyCenter;
     const tok = s("g", { style: "display:none", "pointer-events": "none" }, svg);
-    drawShape(tok, c.geo, "var(--drag)", unit, true);
+    drawShape(tok, c.geo, "var(--drag)", unit, "placing");
     let pos: [number, number] | null = null;
     let locked = false;
     const moveTo = (p: [number, number]) => {
@@ -140,29 +143,23 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
       const miss = missDegrees(pos, [c.geo.alt, c.geo.az], t.guide.az);
       const ok = miss <= c.pass;
       answered(ok);
-      // The player's outline stays, dimmed, with a dotted line from its center to the true center.
-      tok.setAttribute("opacity", "0.55");
+      // The player's outline stays as a dashed guess, with a dotted line from its center to the true center.
+      tok.remove();
+      const [dx, dy] = [pos[0] - cx0, pos[1] - cy0];
+      drawShape(svg, c.geo, "var(--drag)", unit, "guess").setAttribute("transform", `translate(${dx},${dy})`);
       s("line", {
         x1: pos[0], y1: pos[1], x2: cx0, y2: cy0, stroke: "var(--text)", "stroke-width": unit * 0.3,
-        "stroke-dasharray": `${unit * 0.8} ${unit * 0.8}`, "stroke-linecap": "round", opacity: 0.7,
+        "stroke-dasharray": `${unit * 0.8} ${unit * 0.8}`, "stroke-linecap": "round", opacity: 0.6,
       }, svg);
-      s("text", { x: pos[0], y: pos[1] + unit * 4, fill: "var(--drag)", "font-size": unit * 2.8, "text-anchor": "middle", opacity: 0.8, text: "You" }, svg);
-      // The miss in degrees beside the dotted line, when the line is long enough to label without crowding.
-      const [dx, dy] = [cx0 - pos[0], cy0 - pos[1]];
-      const len = Math.hypot(dx, dy);
-      if (len > unit * 8) {
-        const off = unit * 2.2;
-        s("text", {
-          x: (pos[0] + cx0) / 2 + (-dy / len) * off, y: (pos[1] + cy0) / 2 + (dx / len) * off + unit,
-          fill: "var(--text)", "font-size": unit * 2.8, "text-anchor": "middle", opacity: 0.9,
-          stroke: "var(--sky)", "stroke-width": unit * 0.8, "paint-order": "stroke", "stroke-linejoin": "round",
-          text: `${Math.round(miss)}°`,
-        }, svg);
-      }
       const color = ok ? "var(--ok)" : "var(--line)";
-      drawShape(svg, c.geo, color, unit, true);
-      labelShape(svg, c.geo, c.name, color, unit);
-      h("div", { class: `msg ${ok ? "ok" : "bad"}`, role: "status", text: `${ok ? "Yes" : "Not quite"}: you were ${Math.round(miss)}° from its center. ${c.name} is ${c.geo.where} tonight.` }, below);
+      drawShape(svg, c.geo, color, unit, "answer");
+      labels.near(shapeBox(c.geo), c.name, color);
+      // The miss in degrees beside the dotted line, when the line is long enough to label.
+      if (Math.hypot(dx, dy) > unit * 8) {
+        const [mx, my] = [(pos[0] + cx0) / 2, (pos[1] + cy0) / 2];
+        labels.near([mx, my, mx, my], `${Math.round(miss)}°`, "var(--text)");
+      }
+      h("div", { class: `msg ${ok ? "ok" : "bad"}`, role: "status", text: `${ok ? "Yes" : "Not quite"}: your outline (dashed) was ${Math.round(miss)}° from its center. ${c.name} is ${c.geo.where} tonight.` }, below);
       ctx.onDone(below);
     }
     if (ctx.saved.drop) {

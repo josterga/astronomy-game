@@ -1,7 +1,7 @@
 import { shareText } from "../game/score";
 import type { Tonight } from "../game/tonight";
 import { h, points, s } from "./dom";
-import { drawShape, drawSky, labelShape } from "./sky";
+import { drawShape, drawSky, shapeBox } from "./sky";
 
 function copyText(text: string): Promise<void> {
   if (navigator.clipboard && isSecureContext) return navigator.clipboard.writeText(text);
@@ -56,14 +56,14 @@ export function scoreCard(parent: HTMLElement, x: ScoreInput, now = new Date()):
     marks: x.marks, url: `${location.origin}${location.pathname}`,
   });
   h("button", { class: "primary", text: "Share", style: "margin-top:8px", onclick: () => openShare(text) }, sc);
-  const { svg, unit } = drawSky(sc, t, "Tonight's sky with all three constellations");
+  const { svg, unit, labels } = drawSky(sc, t, "Tonight's sky with all three constellations");
   t.cards.forEach((c, k) => {
     // Each constellation on the sky links back to its card; a wide invisible stroke makes it easy to tap.
     const g = s("g", { style: "cursor:pointer", onclick: () => x.goTo(k) }, svg);
     const hit = s("g", { stroke: "transparent", "stroke-width": unit * 5, fill: "none", "pointer-events": "stroke" }, g);
     for (const seg of c.geo.skyLines) s("polyline", { points: points(seg) }, hit);
-    drawShape(g, c.geo, "var(--line)", unit, true);
-    labelShape(g, c.geo, c.name, "var(--line)", unit);
+    drawShape(g, c.geo, "var(--line)", unit, "landmark");
+    labels.near(shapeBox(c.geo), c.name, "var(--line)");
   });
   return sc;
 }

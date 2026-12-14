@@ -11,6 +11,7 @@
   --ok: #3fbf7f;
   --bad: #e0605e;
   --drag: #ffb347;
+  --landmark: #5a6f9f;
   --rule: #161d30;
   font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
