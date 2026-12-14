@@ -67,9 +67,13 @@ Played in the mockup ([playtest-notes.md](playtest-notes.md)); the core loop abo
 
 ## Progression
 
-- **Week 1 (guided):** cards show only the constellation's own stars, and picks favor the easiest difficulty tier. Target about 85% wins.
+- **Week 1 (guided):** cards show only the constellation's own stars, and picks favor the Starter level. Target about 85% wins.
 - **Weeks 2–4:** background stars to magnitude 4 are added ("mixed").
-- **Month 2 and on:** the harder difficulty tier joins the pool, and hard mode (full star field to magnitude 5, lines off) unlocks.
+- **Month 2 and on:** the Faint level joins the pool, and hard mode (full star field to magnitude 5, lines off) unlocks.
+- **Difficulty levels** ([constellation-pool.md](constellation-pool.md)):
+  - **Starter** (19), favored in week 1: Orion, Ursa Major, Ursa Minor, Cassiopeia, Cygnus, Lyra, Aquila, Leo, Gemini, Taurus, Auriga, Boötes, Pegasus, Canis Major, Scorpius, Sagittarius, Crux, Centaurus, Carina.
+  - **Core** (19), from week 1: Perseus, Andromeda, Aries, Canis Minor, Virgo, Corona Borealis, Hercules, Draco, Cepheus, Ophiuchus, Libra, Capricornus, Aquarius, Cetus, Hydra, Eridanus, Piscis Austrinus, Vela, Triangulum Australe.
+  - **Faint** (8), from month 2: Camelopardalis, Canes Venatici, Monoceros, Cancer, Pisces, Puppis, Phoenix, Pavo.
 - **Seasons:** the guide and its neighborhood follow the sky, so about a quarter of the pool changes each season without extra design work.
 - **Repeats:** constellations recur across a week by design. Ones not named correctly come back sooner (spaced repetition).
 
@@ -80,7 +84,7 @@ All open-source.
 - **Star patterns:** [d3-celestial](https://github.com/ofrohn/d3-celestial) provides stick-figure lines, star magnitudes, star names, and constellation names. BSD-licensed, so it needs attribution.
 - **Sky position, Moon, planets:** [astronomy-engine](https://github.com/cosinekitty/astronomy) handles what's above 15° at 9pm, Moon phase and constellation, planet positions, and rise times. Runs in the browser, about 116 KB.
 - **Location:** the browser's location (Geolocation API), asked once on first launch and stored on the device. Latitude is rounded to a band so everyone in the band shares one puzzle. If the player declines, latitude and longitude are estimated from the time zone, with a city picker to correct it. No server.
-- **Content:** curated pool of about 45 constellations in 3 difficulty tiers, starting from d3-celestial's rank 1–2 constellations and checked per latitude band ([constellation-pool.md](constellation-pool.md)), plus facts for each card back.
+- **Content:** curated pool of 46 constellations at 3 difficulty levels (Starter, Core, Faint), starting from d3-celestial's rank 1–2 constellations and checked per latitude band ([constellation-pool.md](constellation-pool.md)), plus facts for each card back.
 
 ## Edge cases
 
@@ -136,4 +140,5 @@ Not in v1: hard mode, push reminders, friends or leaderboards, more than 2 bonus
 - How many tries per tier: one (as in the demo), or more than one?
 - How is the location tier scored? The demo counts within 12° of the center as correct.
 - On bright-Moon nights, should picks be limited to constellations with bright stars?
+- Difficulty levels follow each player's progress, but everyone in a band shares one puzzle. Do the levels shape the shared puzzle (for example, Faint only on some nights for everyone), or does each player get their own picks and give up the shared puzzle?
 - Does every guide's neighborhood offer enough easiest-tier constellations for week 1?

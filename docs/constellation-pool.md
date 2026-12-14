@@ -89,10 +89,10 @@ Constellations used per band: 31 / 36 / 39 / 40 / 45 / 38 of 46 at 55° / 45° /
 
 - **Guide star limit: magnitude 2.0.** It is the only change tested that gives Ursa Major a fair share.
 - **Altitude floor for picks: 15°.** It brings Canis Major in at 45° and Scorpius at 35°. The cost is figures low in the sky, sometimes behind trees, buildings, or haze.
-- **Difficulty tiers:** proposed below, not yet decided.
+- **Difficulty tiers:** accepted as proposed below, named Starter, Core, and Faint.
 - **Rank-3 additions:** small, recognizable figures outside the pool (Lepus, Corvus, Delphinus, Sagitta, Triangulum, Coma Berenices, Corona Australis, Lupus) are untested here.
 
-## Proposed difficulty tiers
+## Difficulty tiers
 
 Three tiers, matching the progression in `tonights-sky.md`: week 1 favors tier 1, tier 2 is the everyday pool, tier 3 joins from month 2. Placement is by how bright the figure's stars are and how distinctive its shape is.
 
