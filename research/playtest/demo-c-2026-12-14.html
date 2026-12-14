@@ -306,8 +306,6 @@ function scoreCard() {
   el("div", { class: "step", text: "Tonight's score" }, sc);
   el("div", { class: "score-total", text: `${right} of ${total}` }, sc);
   el("div", { class: "note", text: `Noctle · ${D.night} · ${D.band} · guide ${D.guide.name}` }, sc);
-  const svg = drawSky(sc);
-  for (const c of D.B) { drawShape(svg, c, "#5b8cff", svg.unit, true); labelShape(svg, c, "#5b8cff"); }
   const row = el("div", { class: "minis" }, sc);
   D.B.forEach((c, k) => {
     const m = el("button", { class: "mini", onclick: () => sections[k].scrollIntoView({ behavior: "smooth", block: "start" }) }, row);
@@ -315,6 +313,8 @@ function scoreCard() {
     el("div", { text: c.name }, m);
     el("div", { text: marksText(all[k]) }, m);
   });
+  const svg = drawSky(sc);
+  for (const c of D.B) { drawShape(svg, c, "#5b8cff", svg.unit, true); labelShape(svg, c, "#5b8cff"); }
   const icon = D.guide.name === "Moon" ? "🌙" : D.guide.kind === "body" ? "🪐" : "⭐";
   share(sc, `Noctle ${D.night} · 📍 ${D.place}, ${D.band}\n${icon} ${D.guide.name} · ${all.map(marksText).join(" ")}`);
   reveal(sc, "start");

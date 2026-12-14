@@ -26,7 +26,7 @@ Each night's puzzle starts from **tonight's guide**: one bright body the player 
 - **Card flip:** once type and name are answered, right or wrong, the card flips. The back shows the figure drawn around its stars, the name and meaning, and facts: the brightest star and where it is tonight, the number of stars, and whether it's in the zodiac.
 - **Location tier:** the sky view is zoomed to the sky around the guide (everything within 40°, widened if a constellation reaches farther), to scale, with the guide marked. It draws only stars that belong to a constellation stick figure, so it stays clean. The drag outline is the constellation exactly as drawn at its real spot in that view (same size and rotation), with its stars circled, so it fits the real stars in one place only. Constellations already placed tonight stay on the sky as landmarks.
 - **Each tier ends with its answer shown**, so a miss on tier 1 still leads into tier 2 with the right type. No hints.
-- **After the third card:** the **score card**: tiers correct, tonight's sky with all three constellations in place, the three cards (tap one to return to it), and the share grid.
+- **After the third card:** the **score card**: tiers correct, the three cards (tap one to return to it), tonight's sky with all three constellations in place, and the share text.
 - **Type labels** are curated in [constellation-types.md](constellation-types.md).
 
 Share text: the night and the player's location (place name and latitude band), then the guide and one set of tier marks per constellation:
