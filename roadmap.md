@@ -76,6 +76,11 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Centaurus and Canes Venatici drawn with the fainter star of a double**: d3-celestial's vertices match Toliman (α Cen B, 1.35) instead of Rigil Kentaurus (α Cen A, −0.01), and α¹ CVn (5.6) instead of Cor Caroli (α² CVn, 2.9), so each figure's brightest point is drawn too faint; the brightest-star label is already right (`docs/data-accuracy.md` row 1). Status: idea, open
 - **Red night mode**: a switch that tints every screen red to protect night vision. Status: idea (`docs/design-direction.md`)
 - **Light mode**: follow the phone's setting for daytime play. Status: idea (`docs/design-direction.md`)
+- **Feedback: compare on a wrong name**: after a wrong name, show the picked constellation's small figure beside the right one ("You picked Perseus"). Status: idea (2026-12-14 feedback options)
+- **Feedback: motion on answers**: a short star sparkle on right, a gentle shake on wrong; off with reduced motion. Status: idea
+- **Feedback: direction from the guide in words**: "Perseus sits up and left of Menkalinan" after a placement. Status: idea
+- **Feedback: target ring**: a faint ring of the allowed miss around the true center after lock-in. Status: idea
+- **Stronger feedback trial** (verdict on the card back, closeness words, outline slides to the answer, "Show my guesses" on the score card): Status: in trial on `try/feedback`, to keep or drop after phone play
 - **Share modal**: the score screen's Share button opens a modal with the share text, the phone's share sheet (Web Share API) where available, and Copy, so sharing never needs scrolling. Status: decided (2026-12-14), in `docs/tonights-sky.md`; done in the demo
 
 ## Done

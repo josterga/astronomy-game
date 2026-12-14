@@ -114,6 +114,7 @@ function renderNight(root: HTMLElement, store: Store, loc: SavedLocation, t: Ton
       tonight: t,
       marks,
       place: loc.place,
+      drops: t.cards.map((_, k) => saved.cards[k]?.drop),
       goTo: (k) => progress.sections[k]?.scrollIntoView({ behavior: "smooth", block: "start" }),
     });
     progress.sections[t.cards.length] = sc;

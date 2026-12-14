@@ -38,6 +38,8 @@ export interface ScoreInput {
   tonight: Tonight;
   marks: boolean[][];
   place: string;
+  /** Where the player locked in each constellation, on the dome, in play order. */
+  drops: readonly (readonly [number, number] | undefined)[];
   /** Scroll back to card k. */
   goTo(k: number): void;
 }
@@ -56,7 +58,26 @@ export function scoreCard(parent: HTMLElement, x: ScoreInput, now = new Date()):
     marks: x.marks, url: `${location.origin}${location.pathname}`,
   });
   h("button", { class: "primary", text: "Share", style: "margin-top:8px", onclick: () => openShare(text) }, sc);
+  const toggle = h("button", { class: "toggle", text: "Show my guesses", "aria-pressed": "false" }, sc);
   const { svg, unit, labels } = drawSky(sc, t, "Tonight's sky with all three constellations");
+  // The player's guesses, drawn as on the location tier, hidden until the toggle shows them.
+  const guesses = s("g", { style: "display:none", "pointer-events": "none" }, svg);
+  t.cards.forEach((c, k) => {
+    const d = x.drops[k];
+    if (!d) return;
+    const [cx0, cy0] = c.geo.skyCenter;
+    drawShape(guesses, c.geo, "var(--drag)", unit, "guess").setAttribute("transform", `translate(${d[0] - cx0},${d[1] - cy0})`);
+    s("line", {
+      x1: d[0], y1: d[1], x2: cx0, y2: cy0, stroke: "var(--text)", "stroke-width": unit * 0.3,
+      "stroke-dasharray": `${unit * 0.8} ${unit * 0.8}`, "stroke-linecap": "round", opacity: 0.6,
+    }, guesses);
+  });
+  toggle.addEventListener("click", () => {
+    const on = toggle.getAttribute("aria-pressed") !== "true";
+    toggle.setAttribute("aria-pressed", String(on));
+    toggle.textContent = on ? "Hide my guesses" : "Show my guesses";
+    guesses.style.display = on ? "" : "none";
+  });
   t.cards.forEach((c, k) => {
     // Each constellation on the sky links back to its card; a wide invisible stroke makes it easy to tap.
     const g = s("g", { style: "cursor:pointer", onclick: () => x.goTo(k) }, svg);

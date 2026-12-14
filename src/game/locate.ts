@@ -19,3 +19,16 @@ export function altAzSep([a1, z1]: readonly [number, number], [a2, z2]: readonly
 export function missDegrees(drop: readonly [number, number], center: readonly [number, number], guideAz: number): number {
   return altAzSep(domeToAltAz(drop, guideAz), center);
 }
+
+export type Closeness = "spot-on" | "close" | "nearly" | "far";
+
+/**
+ * How close a placement was, for the feedback words. "spot-on" and "close" are both correct
+ * (within the pass distance); "nearly" is within twice it. Scoring itself is `miss <= pass`.
+ */
+export function closeness(miss: number, pass: number): Closeness {
+  if (miss <= pass / 2) return "spot-on";
+  if (miss <= pass) return "close";
+  if (miss <= 2 * pass) return "nearly";
+  return "far";
+}

@@ -1,5 +1,5 @@
 import type { ConstellationType } from "../data/types";
-import { missDegrees } from "../game/locate";
+import { closeness, missDegrees } from "../game/locate";
 import type { CardAnswers } from "../game/store";
 import type { Tonight, TonightCard } from "../game/tonight";
 import { drawCard } from "./card";
@@ -7,6 +7,22 @@ import { h, s, svgPoint } from "./dom";
 import { drawShape, drawSky, shapeBox } from "./sky";
 
 const TYPES: ConstellationType[] = ["Animal", "Person", "Creature", "Object"];
+/** Feedback words for how close a placement was (src/game/locate.ts, closeness). */
+const CLOSENESS = { "spot-on": "Spot on!", close: "Close enough: that counts.", nearly: "Nearly: just outside.", far: "Not quite." } as const;
+const SLIDE_MS = 600;
+
+/** Move `g` from translate(dx, dy) to translate(0, 0) with an ease-out, then call `done`. */
+function slide(g: SVGGElement, dx: number, dy: number, ms: number, done: () => void): void {
+  const start = performance.now();
+  const frame = (now: number) => {
+    const p = Math.min(1, (now - start) / ms);
+    const k = 1 - (1 - p) ** 3;
+    g.setAttribute("transform", `translate(${dx * (1 - k)},${dy * (1 - k)})`);
+    if (p < 1) requestAnimationFrame(frame);
+    else done();
+  };
+  requestAnimationFrame(frame);
+}
 const article = (t: string): string => (t === "Object" || t === "Animal" ? "an " : "a ") + t.toLowerCase();
 
 export interface PlayContext {
@@ -101,8 +117,7 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
       });
       answered(ok);
       const next = h("div", {}, flow);
-      h("div", { class: `msg ${ok ? "ok" : "bad"}`, role: "status", text: `${ok ? "Yes:" : "It's"} ${c.name}, the ${c.figure.toLowerCase()}.` }, next);
-      card.flip(replaying);
+      card.flip(ok, replaying);
       if (ctx.saved.drop) return locationStep();
       // Pause on the flipped card; the location tier starts when the player is ready.
       const go = h("button", { class: "primary", text: "Find it in tonight's sky", style: "margin-top:4px", onclick: () => { go.remove(); locationStep(); } }, next);
@@ -144,23 +159,28 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
       const ok = miss <= c.pass;
       answered(ok);
       // The player's outline stays as a dashed guess, with a dotted line from its center to the true center.
-      tok.remove();
       const [dx, dy] = [pos[0] - cx0, pos[1] - cy0];
       drawShape(svg, c.geo, "var(--drag)", unit, "guess").setAttribute("transform", `translate(${dx},${dy})`);
       s("line", {
         x1: pos[0], y1: pos[1], x2: cx0, y2: cy0, stroke: "var(--text)", "stroke-width": unit * 0.3,
         "stroke-dasharray": `${unit * 0.8} ${unit * 0.8}`, "stroke-linecap": "round", opacity: 0.6,
       }, svg);
-      const color = ok ? "var(--ok)" : "var(--line)";
-      drawShape(svg, c.geo, color, unit, "answer");
-      labels.near(shapeBox(c.geo), c.name, color);
-      // The miss in degrees beside the dotted line, when the line is long enough to label.
-      if (Math.hypot(dx, dy) > unit * 8) {
-        const [mx, my] = [(pos[0] + cx0) / 2, (pos[1] + cy0) / 2];
-        labels.near([mx, my, mx, my], `${Math.round(miss)}°`, "var(--text)");
-      }
-      h("div", { class: `msg ${ok ? "ok" : "bad"}`, role: "status", text: `${ok ? "Yes" : "Not quite"}: your outline (dashed) was ${Math.round(miss)}° from its center. ${c.name} is ${c.geo.where} tonight.` }, below);
-      ctx.onDone(below);
+      const reveal = () => {
+        tok.remove();
+        const color = ok ? "var(--ok)" : "var(--line)";
+        drawShape(svg, c.geo, color, unit, "answer");
+        labels.near(shapeBox(c.geo), c.name, color);
+        // The miss in degrees beside the dotted line, when the line is long enough to label.
+        if (Math.hypot(dx, dy) > unit * 8) {
+          const [mx, my] = [(pos![0] + cx0) / 2, (pos![1] + cy0) / 2];
+          labels.near([mx, my, mx, my], `${Math.round(miss)}°`, "var(--text)");
+        }
+        h("div", { class: `msg ${ok ? "ok" : "bad"}`, role: "status", text: `${CLOSENESS[closeness(miss, c.pass)]} Your outline (dashed) was ${Math.round(miss)}° from its center. ${c.name} is ${c.geo.where} tonight.` }, below);
+        ctx.onDone(below);
+      };
+      // The placed outline slides from where it was dropped to the true position, then the answer is drawn.
+      if (replaying || matchMedia("(prefers-reduced-motion: reduce)").matches) reveal();
+      else slide(tok, dx, dy, SLIDE_MS, reveal);
     }
     if (ctx.saved.drop) {
       moveTo(ctx.saved.drop);
