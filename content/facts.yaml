@@ -244,3 +244,233 @@ UMi:
       source: "Ridpath, Star Tales (Ursa Minor; Ursa Major page 2: the little dipper)"
       status: verified
       checked: 2026-12-14
+
+# Core batch
+
+And:
+  story:
+    - text: "In Greek myth, the princess was chained to a rock as food for a sea monster. The hero Perseus saved her."
+      source: "Ridpath, Star Tales (Andromeda)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "3 bright stars in a long, gently curved row. Blue-white Alpheratz, at one end, marks her head."
+      source: "Ridpath, Star Tales (Andromeda: Alpha Andromedae marks her head); shape from the stick figure (d3-celestial); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Aqr:
+  story:
+    - text: "In one Greek telling, the water bearer is Ganymede. He was a shepherd boy who poured drinks for the gods."
+      source: "Ridpath, Star Tales (Aquarius: Ganymede, the most popular identification)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "A small Y of 4 faint stars marks his water jar."
+      source: "Ridpath, Star Tales (Aquarius: the water jar); shape from the stick figure (d3-celestial)"
+      status: verified
+      checked: 2026-12-14
+
+Ari:
+  story:
+    - text: "In Greek myth, this is the ram with the golden fleece that Jason and the Argonauts sailed to find."
+      source: "Ridpath, Star Tales (Aries)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "A short, bent line of 4 stars, with orange Hamal the brightest."
+      source: "shape from the stick figure (d3-celestial); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Cap:
+  story:
+    - text: "The Sumerians saw a goat with a fish's tail. The Greeks linked it to Pan, a god with goat legs."
+      source: "Ridpath, Star Tales (Capricornus)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "Faint stars make a big, lopsided triangle."
+      source: "shape from the stick figure (d3-celestial)"
+      status: verified
+      checked: 2026-12-14
+
+Cep:
+  story:
+    - text: "In Greek myth, the king was married to Cassiopeia. Their daughter was Andromeda."
+      source: "Ridpath, Star Tales (Cepheus)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "Faint stars make a house with a pointed roof. The deep red Garnet Star sits along its base."
+      source: "shape from the stick figure (d3-celestial); Ridpath, Star Tales (Cepheus: the Garnet Star, named by the IAU in 2024)"
+      status: verified
+      checked: 2026-12-14
+
+Cet:
+  story:
+    - text: "In Greek myth, this is the sea monster sent to attack the coast where Andromeda was chained."
+      source: "Ridpath, Star Tales (Cetus)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "Mira, at the base of the monster's neck, swells and shrinks, growing brighter and fainter."
+      source: "Ridpath, Star Tales (Cetus: Mira)"
+      status: verified
+      checked: 2026-12-14
+
+CMi:
+  story:
+    - text: "Seen from Greece, its bright star rises before Sirius. So the Greeks named it Procyon, 'before the dog'."
+      source: "Ridpath, Star Tales (Canis Minor)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "Only 2 stars. The bright one, Procyon, is yellow-white."
+      source: "Ridpath, Star Tales (Canis Minor); shape from the stick figure (d3-celestial); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+CrB:
+  story:
+    - text: "In Greek myth, the god Dionysus tossed his bride's crown into the sky. Its jewels became stars."
+      source: "Ridpath, Star Tales (Corona Borealis)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "A small half circle of 7 stars, with white Alphecca the brightest."
+      source: "Ridpath, Star Tales (Corona Borealis: a semicircle of stars); shape from the stick figure (d3-celestial); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Dra:
+  story:
+    - text: "In Greek myth, this dragon guarded a tree of golden apples. The hero Heracles had to steal some."
+      source: "Ridpath, Star Tales (Draco)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "A long, winding line of stars ends in a box of 4 stars, the dragon's head."
+      source: "shape from the stick figure (d3-celestial)"
+      status: verified
+      checked: 2026-12-14
+
+Eri:
+  story:
+    - text: "In Greek myth, Phaethon lost control of the Sun's chariot. He fell like a shooting star into this river."
+      source: "Ridpath, Star Tales (Eridanus: Phaethon)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "A long, winding line of faint stars. It ends at blue-white Achernar, Arabic for 'the river's end'."
+      source: "Ridpath, Star Tales (Eridanus: Achernar); shape from the stick figure (d3-celestial); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Her:
+  story:
+    - text: "In Greek myth, Heracles was the greatest hero. Here he kneels, with one foot on the dragon's head."
+      source: "Ridpath, Star Tales (Hercules: the kneeling one)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "4 stars make a lopsided square, the hero's body."
+      source: "shape from the stick figure (d3-celestial)"
+      status: verified
+      checked: 2026-12-14
+
+Hya:
+  story:
+    - text: "In one Greek telling, Apollo put a lying crow in the sky, where the water snake stops him from drinking."
+      source: "Ridpath, Star Tales (Hydra: Corvus and Crater)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "The biggest of all: a long, faint, winding line. Its brightest star is orange Alphard, 'the solitary one'."
+      source: "Ridpath, Star Tales (Hydra: Alphard); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Lib:
+  story:
+    - text: "The Greeks saw these stars as the scorpion's claws. The Romans made them a pair of scales."
+      source: "Ridpath, Star Tales (Libra)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "Faint stars in a lopsided box. The 2 brightest are named 'the northern claw' and 'the southern claw' in Arabic."
+      source: "Ridpath, Star Tales (Libra: Zubeneschamali, Zubenelgenubi); shape from the stick figure (d3-celestial)"
+      status: verified
+      checked: 2026-12-14
+
+Oph:
+  story:
+    - text: "The Greeks saw him as Asclepius, a healer so skilled that he could even raise the dead."
+      source: "Ridpath, Star Tales (Ophiuchus: Asclepius)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "A large, faint figure of a man holding a snake. White Rasalhague marks his head."
+      source: "Ridpath, Star Tales (Ophiuchus: stars of Ophiuchus); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Per:
+  story:
+    - text: "In Greek myth, Perseus beat Medusa, whose look turned people to stone. Then he saved Andromeda."
+      source: "Ridpath, Star Tales (Perseus)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "An arc of stars runs through yellow-white Mirfak. Algol, 'the demon's head' in Arabic, marks Medusa's head."
+      source: "Ridpath, Star Tales (Perseus: Algol the Demon and the head of Medusa); shape from the stick figure (d3-celestial); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+PsA:
+  story:
+    - text: "In one Greek telling, a big fish saved a Syrian goddess who fell into a lake."
+      source: "Ridpath, Star Tales (Piscis Austrinus, after Eratosthenes)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "A small loop of faint stars, with white Fomalhaut in the fish's mouth."
+      source: "Ridpath, Star Tales (Piscis Austrinus: Fomalhaut); shape from the stick figure (d3-celestial); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+TrA:
+  story:
+    - text: "Dutch sailors made this constellation in the 1590s. Its brightest star, Atria, is short for its catalog name."
+      source: "Ridpath, Star Tales (Triangulum Australe)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "3 bright stars make a neat triangle, with orange Atria the brightest."
+      source: "shape from the stick figure (d3-celestial); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Vel:
+  story:
+    - text: "In Greek myth, these are the sails of the Argo, Jason's ship. In 1756 a French astronomer split the ship into 3."
+      source: "Ridpath, Star Tales (Vela; Argo Navis)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "A ragged ring of bright stars, with orange Suhail on one side."
+      source: "shape from the stick figure (d3-celestial); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
+
+Vir:
+  story:
+    - text: "In Greek myth, she is Dike, goddess of justice. She left the Earth when people grew too wicked."
+      source: "Ridpath, Star Tales (Virgo)"
+      status: verified
+      checked: 2026-12-14
+  spot:
+    - text: "Blue-white Spica, her ear of wheat, is by far her brightest star."
+      source: "Ridpath, Star Tales (Virgo: Spica); color from the star data's color index"
+      status: verified
+      checked: 2026-12-14
