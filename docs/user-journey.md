@@ -26,7 +26,7 @@ Each step is marked:
    - If declined, location is estimated from the time zone **(plan)**, shown as "Tonight's sky from New York" with a city picker to correct it **(proposed)**.
    - **(proposed)** Show a small sky preview ("Tonight you can see Orion, Taurus, Gemini…").
 3. **(proposed)** No tutorial screen. The first card explains itself: tonight's guide shown on the sky, the constellation with its lines, and a one-line prompt for tier 1 ("Is it an animal, a person, a creature, or an object?"). Each tier's answer is shown before the next, with a one-time label explaining the step.
-4. Day 1 uses the guided tier: cards show only the constellation's own stars, and picks favor the easiest tier **(plan)**.
+4. Day 1 cards look like every other day's: the full star field with lines on, and the Isolate constellation hint offered on the type tier **(plan)**.
 5. Ends at Summary (section 3).
 
 **Open:** should the first-ever game be a fixed, hand-picked "lesson" (e.g. always Orion or the Big Dipper, whichever is up), rather than the regular daily puzzle?
@@ -91,8 +91,7 @@ A constellation counts as found only when guessed correctly **(plan)**. One reve
 
 | When | What changes | Player is told? |
 |---|---|---|
-| Week 1 | Guided: own stars only **(plan)** | Proposed: no message, it's the default |
-| Weeks 2–4 | Background stars added, hints fade **(plan)** | **Open:** one-line notice ("Cards now show the stars around each pattern") or silent? |
+| First card | Full star field with lines; Isolate constellation hint offered on the type tier **(plan)** | Proposed: point at the hint once on the first card |
 | Month 2 | Hard mode unlocks **(plan)** | Proposed: one-time notice |
 | Hard mode unlock | Lines removed **(plan, after v1)** | Proposed: unlock moment on Summary |
 | New season | About a quarter of the pool changes **(plan)** | Proposed: Summary hook names arriving constellations |

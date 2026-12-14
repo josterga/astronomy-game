@@ -41,6 +41,7 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Rename to "Constellations"**: the most obvious name, and a sibling to NYT's *Connections*. It fits as a buyer's rename ("NYT Constellations") more than as the indie launch name: hard to find by search, descriptive so hard to trademark, crowded by Constellationdle, Constellate, and Constelly, and easily confused with *Connections*. Meanwhile it works as the descriptor beside a distinctive brand, e.g. "Star Hop: a nightly constellations game". Status: idea
 - **North star: picked up by NYT Games**: the long-shot outcome to design toward: a ritual simple enough to share, clean IP, and a name ready for a trademark filing. Status: idea
 - **Rank-3 constellations in the pool**: small, recognizable figures outside d3-celestial ranks 1–2 (Lepus, Corvus, Delphinus, Sagitta, Triangulum, Coma Berenices, Corona Australis, Lupus). Status: idea, untested (`docs/constellation-pool.md`)
+- **Full star field by default, free Isolate hint**: every card starts with the full star field and lines on; the Isolate constellation hint on the type tier removes the background at no cost to the score. Replaces the timed star-field progression. Open: whether the share grid or speed ranking notes hint use. Status: done, adopted (`docs/tonights-sky.md`); demo not yet updated
 - **Per-player picks by difficulty** (Starter favored in week 1, Faint from month 2): Status: dropped (2026-12-14, everyone in a band must get the same puzzle)
 - **Difficulty levels in the shared picks**: use the levels in the one shared puzzle, e.g. at most one Faint per night. Status: idea
 - **Rename card steps or difficulty levels**: both were called "tiers" (type → name → location steps on a card, and constellation difficulty). Status: idea
@@ -53,6 +54,7 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Deep-sky objects**: Status: dropped for v1
 
 ## Done
+- 2026-12-14 Decided: cards start with the full star field and lines on; free Isolate constellation hint on the type tier (`docs/tonights-sky.md`)
 - 2026-12-14 Decided: picks are the same for everyone in a band; progression changes only card visuals (`docs/tonights-sky.md`)
 - 2026-12-14 Decided: difficulty levels Starter (19), Core (19), Faint (8) (`docs/constellation-pool.md`, `docs/constellation-types.md`)
 - 2026-12-14 Decided: guide stars to magnitude 2.0, altitude floor 15° for picks (`docs/constellation-pool.md`)
