@@ -33,7 +33,7 @@ Share text: the night and the player's location (place name and latitude band), 
 
 ```
 Noctle Dec 14–15 · 📍 California, 35°N
-🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥
+🪐 Saturn · ⭐⭐▫️ ⭐▫️▫️ ▫️⭐▫️
 ```
 
 ### Puzzle selection
@@ -60,7 +60,7 @@ Played in the mockup ([playtest-notes.md](playtest-notes.md)); the core loop abo
 | Goal-oriented | Nightly: three constellation cards, three tiers each. |
 | Progress over time and intensification | Cards show the full star field from the start, with lines. Hard mode removes line drawings. |
 | Feedback | Every tier ends with its answer shown, and the location tier places the constellation on the real sky around the guide, which teaches the map. The post-game sky shows all three in place. |
-| Social | Same puzzle for everyone in a latitude band. Share text with the location and one mark per tier per constellation: `Noctle Dec 14–15 · 📍 California, 35°N` / `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥` |
+| Social | Same puzzle for everyone in a latitude band. Share text with the location and one mark per tier per constellation: `Noctle Dec 14–15 · 📍 California, 35°N` / `🪐 Saturn · ⭐⭐▫️ ⭐▫️▫️ ▫️⭐▫️` |
 | Loop of incompleteness | Seasonal: "Leo arrives in your evening sky in about 3 weeks". |
 
 ## Progression
@@ -134,11 +134,11 @@ Not in v1: the atlas, hard mode, push reminders, friends or leaderboards, bonus 
 | When does a new puzzle start? | At local sunrise. A puzzle covers one night, sunset to sunrise, labeled with both dates ("Dec 13–14") | Someone playing at 1am is still under the same night's sky. |
 | Hints on the name tier? | None | The type tier already narrows the choices; the facts belong on the card back. |
 | Which platform? | Mobile-first web app, built with Vite and TypeScript | Plays in any phone browser with no install; see [launch-plan.md](launch-plan.md). |
+| How is the location tier scored? | Correct if the miss is at most half the figure's radius, clamped to 4°–12° | A flat 12° lets a drop miss every star of a small figure; see [design-direction.md](design-direction.md). |
 | "Above you" or "tonight"? | Always "tonight's sky" | Players often play in daylight; the puzzle is the evening sky, not the sky overhead right now. |
 
 ## Open questions
 
 - Is the guide itself a card ("Which body is this?"), or only the starting point?
 - How many tries per tier: one (as in the demo), or more than one?
-- How is the location tier scored? The demo counts within 12° of the center as correct.
 - On bright-Moon nights, should picks be limited to constellations with bright stars?
