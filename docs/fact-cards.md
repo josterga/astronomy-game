@@ -215,6 +215,8 @@ Pilot of five constellations, written and verified 2026-12-14 against Ridpath's 
 
 To judge on a phone: `research/playtest/demo-c-2026-12-15.html` (Taurus), `-2026-12-16` (Cassiopeia), `-2026-12-17` (Orion), `-2026-12-20` (Pisces), and `-2027-01-09` (Ursa Major), all for central California.
 
+Judged on a phone 2026-12-14: the layout (stars, story, spot it) and line style stand as piloted, with no changes before writing the rest.
+
 ## Order of work
 
 1. **Agree on the card layout and slots** (above).
