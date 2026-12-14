@@ -37,8 +37,8 @@ export function figureSvg(parent: Element, geo: CardGeometry, o: FigureOptions):
 
 export interface Card {
   el: HTMLElement;
-  /** Turn the card to its facts, with the verdict on the name; `instant` skips the animation. */
-  flip(ok: boolean, instant?: boolean): void;
+  /** Turn the card to its facts; `instant` skips the animation. */
+  flip(instant?: boolean): void;
 }
 
 /** Front: the puzzle. Back: the named constellation with its figure and facts. */
@@ -51,7 +51,6 @@ export function drawCard(parent: Element, c: TonightCard): Card {
 
   const back = h("div", { class: "face back", "aria-hidden": "true" }, inner);
   figureSvg(back, c.geo, { line: "var(--accent)", width: 0.6, art: ART[c.id], ownOnly: true });
-  const kicker = h("div", { class: "verdict", role: "status" }, back);
   h("h3", { text: c.name }, back);
   h("div", { class: "figure", text: `The ${c.figure.toLowerCase()} · ${c.type}` }, back);
   const ul = h("ul", {}, back);
@@ -62,9 +61,7 @@ export function drawCard(parent: Element, c: TonightCard): Card {
   }
   return {
     el: flip,
-    flip(ok, instant = false) {
-      kicker.textContent = ok ? "✓ Yes" : "✗ Not quite: it's";
-      kicker.classList.add(ok ? "ok" : "bad");
+    flip(instant = false) {
       back.removeAttribute("aria-hidden");
       front.setAttribute("aria-hidden", "true");
       if (instant) flip.classList.add("instant");

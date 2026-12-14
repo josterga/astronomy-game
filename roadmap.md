@@ -80,7 +80,8 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Feedback: motion on answers**: a short star sparkle on right, a gentle shake on wrong; off with reduced motion. Status: idea
 - **Feedback: direction from the guide in words**: "Perseus sits up and left of Menkalinan" after a placement. Status: idea
 - **Feedback: target ring**: a faint ring of the allowed miss around the true center after lock-in. Status: idea
-- **Stronger feedback trial** (verdict on the card back, closeness words, outline slides to the answer, "Show my guesses" on the score card): Status: in trial on `try/feedback`, to keep or drop after phone play
+- **Stronger feedback**: closeness words on a placement, the outline sliding to the answer, and "Show my guesses" on the score card. Status: done (2026-12-14), kept from the `try/feedback` trial
+- **Verdict on the card back** ("✓ Yes" / "✗ Not quite: it's" above the name): Status: dropped (2026-12-14, tried and disliked on the card; the name feedback stays as a line under the card)
 - **Share modal**: the score screen's Share button opens a modal with the share text, the phone's share sheet (Web Share API) where available, and Copy, so sharing never needs scrolling. Status: decided (2026-12-14), in `docs/tonights-sky.md`; done in the demo
 
 ## Done

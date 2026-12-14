@@ -117,7 +117,8 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
       });
       answered(ok);
       const next = h("div", {}, flow);
-      card.flip(ok, replaying);
+      h("div", { class: `msg ${ok ? "ok" : "bad"}`, role: "status", text: `${ok ? "Yes:" : "It's"} ${c.name}, the ${c.figure.toLowerCase()}.` }, next);
+      card.flip(replaying);
       if (ctx.saved.drop) return locationStep();
       // Pause on the flipped card; the location tier starts when the player is ready.
       const go = h("button", { class: "primary", text: "Find it in tonight's sky", style: "margin-top:4px", onclick: () => { go.remove(); locationStep(); } }, next);

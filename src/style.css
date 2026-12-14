@@ -141,11 +141,6 @@ svg.sky { width: 100%; aspect-ratio: 1; display: block; margin: 6px 0 10px; bord
 .back svg.card { width: 64%; }
 .back h3 { margin: 6px 0 2px; font-size: 18px; }
 .back .figure { color: var(--accent); font-size: 14px; margin-bottom: 6px; }
-/* The verdict on the name, above it on the card back: symbol and words as well as color. */
-.back .verdict { font-size: 15px; font-weight: 700; margin-top: 6px; }
-.back .verdict.ok { color: var(--ok); }
-.back .verdict.bad { color: var(--bad); }
-.back .verdict + h3 { margin-top: 0; font-size: 22px; }
 .back ul { margin: 6px 0 0; padding-left: 0; list-style: none; font-size: 13px; }
 .back li { margin-top: 4px; }
 .back li b { color: var(--accent); font-weight: 600; margin-right: 4px; }
