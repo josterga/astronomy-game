@@ -122,6 +122,14 @@ def centroid_altaz(c):
 
 UP = [c for c in POOL if share_above(c, UP_MIN_ALT) >= FIGURE_SHARE]
 
+# Brightest catalogued star of each constellation (not only of its figure, which can borrow a
+# neighbour's star); ties go to the lower HIP number.
+BRIGHTEST = {}
+for hip, (ra, dec, mag) in stars.items():
+    c = info.get(hip, {}).get("c")
+    if c in FIG and (c not in BRIGHTEST or (mag, hip) < (stars[BRIGHTEST[c]][2], BRIGHTEST[c])):
+        BRIGHTEST[c] = hip
+
 # --- bodies ---
 PLANETS = [A.Body.Venus, A.Body.Mars, A.Body.Jupiter, A.Body.Saturn]
 bodies, absent = [], []
@@ -148,10 +156,10 @@ if TONIGHT["kind"] == "body":
     alt, az = altaz(j.ra * 15, j.dec)
     guide = {"name": body.name, "ra": j.ra * 15, "dec": j.dec, "alt": alt, "az": az, "mag": A.Illumination(body, T).mag, "kind": "body"}
 else:
-    hip = next(h for h in stars if (info.get(h, {}).get("name") or str(h)) == TONIGHT["anchor"])
+    hip = int(TONIGHT["anchor"].removeprefix("HIP "))
     ra, dec, mag = stars[hip]
     alt, az = altaz(ra, dec)
-    guide = {"name": TONIGHT["anchor"], "ra": ra, "dec": dec, "alt": alt, "az": az, "mag": mag, "kind": "star"}
+    guide = {"name": TONIGHT["name"], "ra": ra, "dec": dec, "alt": alt, "az": az, "mag": mag, "kind": "star"}
 near = TONIGHT["around"]
 
 rng = random.Random(DATE + PLACE)
@@ -193,9 +201,8 @@ def card(c):
         x, yy = proj(*altaz(ra, dec), calt, caz)
         if abs(x - cx) <= half and abs(yy - cy) <= half:
             pts.append([x, yy, mag, 1 if hip in FIG[c]["hips"] else 0])
-    brightest = min(FIG[c]["hips"], key=lambda h: stars[h][2])
-    bi = info.get(brightest, {})
-    bname = bi.get("name") or f"{bi.get('desig', '')} {cons[c]['name']}".strip()
+    brightest = BRIGHTEST[c]
+    bname = sky.star_label(brightest, info, cons)
     balt, baz = altaz(stars[brightest][0], stars[brightest][1])
     return {
         "id": c, "name": cons[c]["name"], "type": TYPES[c]["type"], "figure": TYPES[c]["figure"],

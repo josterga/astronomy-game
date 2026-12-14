@@ -1,5 +1,5 @@
 /**
- * Build the app's compact sky assets from the d3-celestial copy and the curated type labels.
+ * Build the app's compact sky assets from the d3-celestial copy, the IAU star names, and the curated type labels.
  * Usage: node scripts/build-data.ts
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -17,6 +17,7 @@ const src: SkySources = {
   starnames: json("starnames.json"),
   constellations: json("constellations.json"),
   lines: json("constellations.lines.json"),
+  iauNames: readFileSync(join(d3, "IAU-CSN.txt"), "utf8"),
 };
 const types = parseTypes(readFileSync(join(root, "docs", "constellation-types.md"), "utf8"));
 

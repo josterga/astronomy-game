@@ -24,7 +24,7 @@ def main(out_dir, start, nights):
             if not x["anchor"]:
                 rows.append({"date": x["date"], "guide": None})
                 continue
-            rows.append({"date": x["date"], "guide": x["anchor"], "kind": x["kind"],
+            rows.append({"date": x["date"], "guide": x["anchor"], "name": x["name"], "kind": x["kind"],
                          "picks": [{"id": c, "choices": x["choices"][c]} for c in x["pick"]]})
         path = os.path.join(out_dir, f"{label(band)}.json")
         json.dump({"band": label(band), "start": start.isoformat(), "nights": rows},

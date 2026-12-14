@@ -6,7 +6,7 @@ How the facts on each constellation card's back are designed, written, checked, 
 
 The card back in the Variant C demo shows three facts, all generated from the data:
 
-1. **Brightest star and where it is tonight.** From `starnames.json` and the engine.
+1. **Brightest star and where it is tonight.** The brightest catalogued star belonging to the constellation (not only the figure's stars, which can borrow a neighbour's), named from the IAU Catalog of Star Names; a star with no IAU name shows its designation and the Latin genitive ("β Monocerotis"). From the build-time sky assets and the engine.
 2. **Number of stick-figure stars.** From the line data.
 3. **Zodiac or not.** A fixed list of 12.
 

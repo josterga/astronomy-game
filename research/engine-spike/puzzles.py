@@ -1,6 +1,7 @@
 """Generate one puzzle per night for several years and latitude bands, then measure variety.
 
 Puzzle = guide (bright planet or bright star) + 3 constellations around it + bonus bodies near it.
+Guides are identified by ID: the planet's name, or 'HIP <number>' for a star.
 Each band's puzzle is computed at 9pm local solar time at longitude 0 (21:00 UT). At 9pm local
 solar time the stars and planets stand within about 1 degree of the same place at every longitude,
 so the puzzle holds for the whole band. Ties are broken with sky.fnv1a, so other implementations
@@ -35,9 +36,13 @@ TYPES = sky.load_types()
 LINES = sky.load_lines()
 FIG = {c: sorted({v for seg in LINES[c] for v in seg}) for c in POOL if c in LINES}
 CENTRE = {c: sky.center_of(pts) for c, pts in FIG.items()}
+DOUBLE_SEP = 1 / 60  # a guide star this close (1 arcminute) to a brighter one is the same point to the eye
 stars, info = sky.load_stars(), sky.load_star_info()
-BRIGHT = [(info.get(h, {}).get("name") or str(h), ra, dec, m)
-          for h, (ra, dec, m) in stars.items() if m <= STAR_ANCHOR_MAX_MAG]
+_bright = sorted(((m, h, ra, dec) for h, (ra, dec, m) in stars.items() if m <= STAR_ANCHOR_MAX_MAG))
+# Guide stars by ID ('HIP 71683'), dropping the fainter star of a close pair (Toliman beside Rigil Kentaurus).
+BRIGHT = [(sky.star_id(h), ra, dec, m) for i, (m, h, ra, dec) in enumerate(_bright)
+          if not any(sky.sep_deg(ra, dec, ra2, dec2) <= DOUBLE_SEP for _, _, ra2, dec2 in _bright[:i])]
+GUIDE_NAMES = {sky.star_id(h): sky.star_label(h, info, cons) for _, h, _, _ in _bright}
 
 # 2-degree grid labelled with IAU constellation boundaries
 step = 2.0
@@ -118,7 +123,7 @@ def run(lat, start=None, days=None):
         t = t0.AddDays(d)
         lst = (A.SiderealTime(t) * 15) % 360
         cands = bodies_up(t, obs, lst, lat)
-        # least recently used guide first, then the brightest, then by name
+        # least recently used guide first, then the brightest, then by ID
         cands.sort(key=lambda c: (-(n - last_anchor.get(c[0], -10 ** 6)), c[3], c[0]))
         # prefer guides that actually have >= 3 constellations around them
         anchor, pool = None, []
@@ -148,7 +153,7 @@ def run(lat, start=None, days=None):
             last_con[c] = n
         bonus = [c[0] for c in cands if c[4] == "body" and c[0] != anchor[0]
                  and sky.sep_deg(anchor[1], anchor[2], c[1], c[2]) <= RADIUS]
-        nights.append({"n": n, "date": date, "anchor": anchor[0], "kind": anchor[4],
+        nights.append({"n": n, "date": date, "anchor": anchor[0], "name": GUIDE_NAMES.get(anchor[0], anchor[0]), "kind": anchor[4],
                        "pool": len(pool), "around": pool, "pick": pick, "bonus": bonus,
                        "choices": {c: name_choices(c, up, tag) for c in pick}})
         recent.append(pick)

@@ -14,34 +14,80 @@ def ra_deg(lon):
     return lon % 360
 
 
+# Mira (omicron Ceti) is missing from stars.6.json. It is variable (about 2 to 10); 3.5 is a typical
+# brightness near maximum, and its position is the IAU catalog's.
+MIRA_HIP, MIRA = 10826, (34.836617, -2.977640, 3.5)
+
+# d3-celestial labels that differ from the IAU's.
+CONSTELLATION_FIXES = {
+    "CrA": {"name": "Corona Australis", "gen": "Coronae Australis"},
+    "Cru": {"gen": "Crucis"},
+    "Ser": {"name": "Serpens"},
+}
+
+
 def load_stars():
-    """{hip: (ra_deg, dec_deg, mag)} for every star down to mag 6."""
+    """{hip: (ra_deg, dec_deg, mag)} for every star down to mag 6, plus Mira."""
     out = {}
     for f in _load("stars.6.json")["features"]:
         lon, lat = f["geometry"]["coordinates"]
         out[int(f["id"])] = (ra_deg(lon), lat, f["properties"]["mag"])
+    out.setdefault(MIRA_HIP, MIRA)
+    return out
+
+
+def load_iau_names():
+    """{hip: name} from the IAU Catalog of Star Names (WGSN), IAU-CSN.txt."""
+    out = {}
+    with open(os.path.join(DATA, "IAU-CSN.txt"), encoding="utf-8") as f:
+        for line in f:
+            if not line.strip() or line[0] in "#$":
+                continue
+            hip = line.replace("*", " ").split()[-5]
+            if hip != "_":
+                out[int(hip)] = line[18:36].strip()
     return out
 
 
 def load_star_info():
-    """{hip: {'name', 'c' (constellation), 'desig'}}."""
-    return {int(k): v for k, v in _load("starnames.json").items()}
+    """{hip: {'name' (IAU name or ''), 'c' (constellation), 'desig' (Bayer or Flamsteed)}}."""
+    iau = load_iau_names()
+    out = {}
+    for k, v in _load("starnames.json").items():
+        hip = int(k)
+        out[hip] = {**v, "name": iau.get(hip, ""), "desig": v.get("desig", "").replace("undefined", "υ")}
+    return out
+
+
+def star_label(hip, info, cons):
+    """IAU name, else designation plus the constellation's genitive (e.g. 'β Monocerotis')."""
+    i = info.get(hip, {})
+    if i.get("name"):
+        return i["name"]
+    gen = cons.get(i.get("c"), {}).get("gen")
+    return f"{i['desig']} {gen}" if i.get("desig") and gen else f"HIP {hip}"
+
+
+def star_id(hip):
+    """Portable ID of a star guide: 'HIP 32349'."""
+    return f"HIP {hip}"
 
 
 def load_lines():
-    """{constellation id: [[(ra, dec), ...], ...]} stick figures."""
+    """{constellation id: [[(ra, dec), ...], ...]} stick figures. Serpens's two halves are joined."""
     out = {}
     for f in _load("constellations.lines.json")["features"]:
-        out[f["id"]] = [[(ra_deg(lon), lat) for lon, lat in seg] for seg in f["geometry"]["coordinates"]]
+        out.setdefault(f["id"], []).extend([[(ra_deg(lon), lat) for lon, lat in seg] for seg in f["geometry"]["coordinates"]])
     return out
 
 
 def load_constellations():
-    """{id: {'name', 'rank' (1 easy .. 3 obscure)}}."""
+    """{id: {'name', 'gen' (Latin genitive), 'rank' (1 easy .. 3 obscure)}}."""
     out = {}
     for f in _load("constellations.json")["features"]:
         p = f["properties"]
-        out.setdefault(f["id"], {"name": p["name"], "rank": int(p["rank"])})
+        out.setdefault(f["id"], {"name": p["name"], "gen": p["gen"], "rank": int(p["rank"]),
+                                 **CONSTELLATION_FIXES.get(f["id"], {})})
     return out
 
 

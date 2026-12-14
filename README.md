@@ -27,11 +27,12 @@ The build uses relative asset paths, so `dist/` works from any folder on a stati
 
 ### Sky assets
 
-`scripts/build-data.ts` reads the d3-celestial copy in `research/engine-spike/data/` and the type table in `docs/constellation-types.md`, and writes `src/data/generated/sky.json` (gitignored, about 116 KB, 50 KB gzipped):
+`scripts/build-data.ts` reads the d3-celestial copy and `IAU-CSN.txt` in `research/engine-spike/data/` and the type table in `docs/constellation-types.md`, and writes `src/data/generated/sky.json` (gitignored, about 116 KB, 50 KB gzipped):
 
-- every star of magnitude 5.0 or brighter, plus every stick-figure star, with proper names and Bayer or Flamsteed designations;
+- every star of magnitude 5.0 or brighter, plus every stick-figure star and Mira, with IAU names and Bayer or Flamsteed designations;
 - all 88 stick figures, with vertices exactly as in d3-celestial so the engine matches the Python reference;
-- the pool (d3-celestial ranks 1 and 2, 46 constellations) with each one's type, figure, and difficulty.
+- each constellation's Latin genitive, for labels like "β Monocerotis";
+- the pool (d3-celestial ranks 1 and 2, 46 constellations) with each one's type, figure, difficulty, and brightest star.
 
 The script stops with an error if a pool constellation has no row in the type table, or a row names a constellation outside the pool. It lists stick-figure vertices with no catalogue star within 0.05°.
 
@@ -48,7 +49,7 @@ python3 -m venv .venv
 .venv/bin/pip install astronomy-engine numpy matplotlib
 ```
 
-The star and constellation data in `research/engine-spike/data/` is copied from [d3-celestial](https://github.com/ofrohn/d3-celestial/tree/master/data), with its BSD license alongside.
+The star and constellation data in `research/engine-spike/data/` is copied from [d3-celestial](https://github.com/ofrohn/d3-celestial/tree/master/data), with its BSD license alongside. Star names come from `IAU-CSN.txt`, the IAU Catalog of Star Names ([WGSN](https://www.pas.rochester.edu/~emamajek/WGSN/IAU-CSN.txt), last updated 2022-04-04), not from d3-celestial. `sky.py` adds Mira (missing from `stars.6.json`) at magnitude 3.5 and applies the IAU names of Corona Australis, Crux's genitive, and Serpens.
 
 Run:
 
@@ -67,7 +68,7 @@ Run:
 - `GUIDE_MAG`: faintest star magnitude that can be a guide (default `2.0`).
 - `MIN_ALT`: lowest altitude, in degrees, at which a constellation's stick-figure stars count toward being near the guide (default `15`).
 
-`schedule.py` writes the nightly puzzle schedule for every 5° latitude band (90S to 90N), one JSON file per band named like the share text (`35N.json`): each night's guide and its three constellations in play order, each with its 4 name choices. Optional arguments after the output folder are the start date and the number of nights (defaults: 2026-12-01, 400). Puzzles are computed at 9pm local solar time, which puts the stars and planets within about 1° of the same place at every longitude, so one schedule serves a whole band. Ties are broken with a 32-bit FNV-1a hash of the band and date, which any language can reproduce.
+`schedule.py` writes the nightly puzzle schedule for every 5° latitude band (90S to 90N), one JSON file per band named like the share text (`35N.json`): each night's guide (ID such as `HIP 32349` or `Jupiter`, and display name) and its three constellations in play order, each with its 4 name choices. Optional arguments after the output folder are the start date and the number of nights (defaults: 2026-12-01, 400). Puzzles are computed at 9pm local solar time, which puts the stars and planets within about 1° of the same place at every longitude, so one schedule serves a whole band. Ties are broken with a 32-bit FNV-1a hash of the band and date, which any language can reproduce.
 
 ```sh
 .venv/bin/python research/engine-spike/schedule.py research/engine-spike/out/schedule
@@ -108,5 +109,6 @@ The page is plain HTML, SVG, and JavaScript with the night's data inlined; no se
 
 ## Credits
 
-- Star patterns and names: [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD license)
+- Star patterns: [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD license)
+- Star names: [IAU Catalog of Star Names](https://www.iau.org/public/themes/naming_stars/), IAU Working Group on Star Names (CC BY)
 - Sky positions, Moon, and planets: [astronomy-engine](https://github.com/cosinekitty/astronomy)

@@ -12,6 +12,8 @@ export type Point = [ra: number, dec: number];
 export interface Constellation {
   id: string;
   name: string;
+  /** Latin genitive, for star designations: "Monocerotis" in "β Monocerotis". */
+  genitive: string;
   /** d3-celestial rank: 1 most familiar, 3 obscure. */
   rank: number;
   /** Stick figure as line segments, vertices exactly as in d3-celestial. */
@@ -25,13 +27,15 @@ export interface PoolConstellation extends Constellation {
   type: ConstellationType;
   figure: string;
   difficulty: Difficulty;
+  /** Hipparcos number of the constellation's brightest catalogued star; ties go to the lower number. */
+  brightest: number;
 }
 
 export interface SkyData {
   /** Every star of magnitude `maxMag` or brighter, plus every stick-figure star, brightest first. */
   stars: Star[];
   maxMag: number;
-  /** Proper names by Hipparcos number, e.g. 24436 → "Rigel". */
+  /** IAU (WGSN) star names by Hipparcos number, e.g. 24436 → "Rigel". */
   names: Record<string, string>;
   /** Bayer or Flamsteed designations by Hipparcos number, e.g. "α". */
   desigs: Record<string, string>;
