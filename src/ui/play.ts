@@ -140,7 +140,13 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
       const miss = missDegrees(pos, [c.geo.alt, c.geo.az], t.guide.az);
       const ok = miss <= c.pass;
       answered(ok);
-      tok.remove();
+      // The player's outline stays, dimmed, with a dotted line from its center to the true center.
+      tok.setAttribute("opacity", "0.55");
+      s("line", {
+        x1: pos[0], y1: pos[1], x2: cx0, y2: cy0, stroke: "var(--text)", "stroke-width": unit * 0.3,
+        "stroke-dasharray": `${unit * 0.8} ${unit * 0.8}`, "stroke-linecap": "round", opacity: 0.7,
+      }, svg);
+      s("text", { x: pos[0], y: pos[1] + unit * 4, fill: "var(--drag)", "font-size": unit * 2.8, "text-anchor": "middle", opacity: 0.8, text: "You" }, svg);
       const color = ok ? "var(--ok)" : "var(--line)";
       drawShape(svg, c.geo, color, unit, true);
       labelShape(svg, c.geo, c.name, color, unit);
