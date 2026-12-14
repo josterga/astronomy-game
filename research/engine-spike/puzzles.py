@@ -13,13 +13,15 @@ import sky
 YEARS = [2027, 2028, 2029]
 BANDS = [55, 45, 35, 25, 0, -30]
 RADIUS = 45.0
-CONST_MIN_ALT, ANCHOR_MIN_ALT, STAR_ANCHOR_MIN_ALT = 25.0, 10.0, 20.0
+CONST_MIN_ALT = float(os.environ.get("MIN_ALT", "15"))
+ANCHOR_MIN_ALT, STAR_ANCHOR_MIN_ALT = 10.0, 20.0
 MIN_AREA = 20.0
 EXCLUDE_NIGHTS = int(os.environ.get("EXCLUDE_NIGHTS", "1"))
 FIGURE_MODE = os.environ.get("FIGURE_MODE", "1") == "1"
 PICKS = int(os.environ.get("PICKS", "3"))
 FIGURE_SHARE = 0.6  # share of stick-figure points within RADIUS and above CONST_MIN_ALT
-PLANET_MAX_MAG, STAR_ANCHOR_MAX_MAG = 1.5, 1.5
+PLANET_MAX_MAG = 1.5
+STAR_ANCHOR_MAX_MAG = float(os.environ.get("GUIDE_MAG", "2.0"))
 PLANETS = [A.Body.Venus, A.Body.Mars, A.Body.Jupiter, A.Body.Saturn]
 
 cons = sky.load_constellations()
@@ -126,7 +128,7 @@ def run(lat):
             bonus = [c[0] for c in cands if c[4] == "body" and c[0] != anchor[0]
                      and sky.sep_deg(anchor[1], anchor[2], c[1], c[2]) <= RADIUS]
             nights.append({"n": n, "date": f"{year}-{d}", "anchor": anchor[0], "kind": anchor[4],
-                           "pool": len(pool), "pick": pick, "bonus": bonus})
+                           "pool": len(pool), "around": pool, "pick": pick, "bonus": bonus})
             recent.append(pick)
             n += 1
     return nights

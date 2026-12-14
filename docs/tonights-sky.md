@@ -42,11 +42,11 @@ Share grid: the guide, then one set of tier marks per constellation, plus bonuse
 
 ### Puzzle selection
 
-- **Choosing the guide:** the Moon whenever it is at least 10° up. Otherwise the least recently used candidate among planets of magnitude 1.5 or brighter (at least 10° up) and stars of magnitude 1.5 or brighter (at least 20° up) that has 3 constellations around it.
-- **Around the guide:** at least 60% of a constellation's stick-figure stars lie within 45° of the guide and at least 25° above the horizon.
+- **Choosing the guide:** the Moon whenever it is at least 10° up. Otherwise the least recently used candidate among planets of magnitude 1.5 or brighter (at least 10° up) and stars of magnitude 2.0 or brighter (at least 20° up) that has 3 constellations around it.
+- **Around the guide:** at least 60% of a constellation's stick-figure stars lie within 45° of the guide and at least 15° above the horizon.
 - **Picking the three:** least recently used first, never one of yesterday's when the neighborhood allows. Played highest in the sky first. Repeats across a week are expected and reinforce learning.
 
-Tested in [engine-spike.md](engine-spike.md): every night of 2027–2029 has a puzzle in every latitude band. With three per night, a typical week shows 10–12 different constellations, and the same set of 3 recurs within a week on 32–45% of nights. Background in [moon-anchor.md](moon-anchor.md).
+Tested in [engine-spike.md](engine-spike.md) and [constellation-pool.md](constellation-pool.md): every night of 2027–2029 has a puzzle in every latitude band. With three per night, a typical week shows 10–14 different constellations, and the same set of 3 recurs within a week on 9–18% of nights. Background in [moon-anchor.md](moon-anchor.md).
 
 ## Tested alternatives
 
@@ -78,9 +78,9 @@ Played in the mockup ([playtest-notes.md](playtest-notes.md)); the core loop abo
 All open-source.
 
 - **Star patterns:** [d3-celestial](https://github.com/ofrohn/d3-celestial) provides stick-figure lines, star magnitudes, star names, and constellation names. BSD-licensed, so it needs attribution.
-- **Sky position, Moon, planets:** [astronomy-engine](https://github.com/cosinekitty/astronomy) handles what's above 25° at 9pm, Moon phase and constellation, planet positions, and rise times. Runs in the browser, about 116 KB.
+- **Sky position, Moon, planets:** [astronomy-engine](https://github.com/cosinekitty/astronomy) handles what's above 15° at 9pm, Moon phase and constellation, planet positions, and rise times. Runs in the browser, about 116 KB.
 - **Location:** the browser's location (Geolocation API), asked once on first launch and stored on the device. Latitude is rounded to a band so everyone in the band shares one puzzle. If the player declines, latitude and longitude are estimated from the time zone, with a city picker to correct it. No server.
-- **Content:** curated pool of about 45 constellations in 3 difficulty tiers, starting from d3-celestial's rank 1–2 constellations and checked per latitude band, plus facts for each card back.
+- **Content:** curated pool of about 45 constellations in 3 difficulty tiers, starting from d3-celestial's rank 1–2 constellations and checked per latitude band ([constellation-pool.md](constellation-pool.md)), plus facts for each card back.
 
 ## Edge cases
 

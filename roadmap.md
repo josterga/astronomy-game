@@ -3,11 +3,11 @@
 <!-- Seeded 2026-12-13 from docs/tonights-sky.md. Prune or reorder freely. -->
 
 ## Current progress
-<!-- updated 2026-12-14 on main -->
-Design settled on Variant C as the core loop: tonight's guide plus three constellation cards, each identified by type, name, and location, with flip-to-facts cards, a progress row, and a clean zoomed sky ([docs/tonights-sky.md](docs/tonights-sky.md)). Engine proven in a Python spike ([docs/engine-spike.md](docs/engine-spike.md)); the playable mockup is `research/playtest/demo-c-2026-12-13.html`. Name chosen: Noctle, "a nightly star hop". Fact cards planned ([docs/fact-cards.md](docs/fact-cards.md)). Two launches planned: a static demo on GitHub Pages, then a light backend ([docs/launch-plan.md](docs/launch-plan.md)). Development is local for now: no remote repository or domain. No production code yet.
+<!-- updated 2026-12-14 on scratch/pool-curation @ 46ede9c + pool audit commit -->
+Design settled on Variant C as the core loop: tonight's guide plus three constellation cards, each identified by type, name, and location, with flip-to-facts cards, a progress row, and a clean zoomed sky ([docs/tonights-sky.md](docs/tonights-sky.md)). Engine proven in a Python spike ([docs/engine-spike.md](docs/engine-spike.md)); the playable mockup is `research/playtest/demo-c-2026-12-13.html`. Name chosen: Noctle, "a nightly star hop". Fact cards planned ([docs/fact-cards.md](docs/fact-cards.md)). Two launches planned: a static demo on GitHub Pages, then a light backend ([docs/launch-plan.md](docs/launch-plan.md)). Development is local for now: no remote repository or domain. No production code yet. Constellation pool audited per latitude band ([docs/constellation-pool.md](docs/constellation-pool.md)): guide stars to magnitude 2.0 and a 15° altitude floor are decided; a three-tier difficulty split is proposed and waiting on review.
 
 ## Next steps
-1. Curate the constellation pool per latitude band: start from d3-celestial ranks 1–2 and check which constellations never appear near a guide.
+1. Review the proposed difficulty tiers in `docs/constellation-pool.md` (19 starter, 19 core, 8 faint); once accepted, add the tier list to `docs/tonights-sky.md` and a tier column to `docs/constellation-types.md`.
 2. Rename "Tonight's Sky" to Noctle in the README and docs.
 3. Scaffold the app locally: Vite + TypeScript, mobile-first, with the module layout in `docs/launch-plan.md`. Development stays local; no remote repository or domain yet.
 4. Build-time data script: compact star, line, name, type, and fact assets from d3-celestial.
@@ -41,6 +41,7 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **"Go look" card** (where to face tonight, city light pollution notes): Status: dropped (2026-12-13)
 - **Rename to "Constellations"**: the most obvious name, and a sibling to NYT's *Connections*. It fits as a buyer's rename ("NYT Constellations") more than as the indie launch name: hard to find by search, descriptive so hard to trademark, crowded by Constellationdle, Constellate, and Constelly, and easily confused with *Connections*. Meanwhile it works as the descriptor beside a distinctive brand, e.g. "Star Hop: a nightly constellations game". Status: idea
 - **North star: picked up by NYT Games**: the long-shot outcome to design toward: a ritual simple enough to share, clean IP, and a name ready for a trademark filing. Status: idea
+- **Rank-3 constellations in the pool**: small, recognizable figures outside d3-celestial ranks 1–2 (Lepus, Corvus, Delphinus, Sagitta, Triangulum, Coma Berenices, Corona Australis, Lupus). Status: idea, untested (`docs/constellation-pool.md`)
 - **Push reminders**: Status: idea, after v1
 - **Friends or leaderboards**: Status: idea, after v1
 - **More than 2 bonus types**: Status: idea, after v1
@@ -50,6 +51,8 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Deep-sky objects**: Status: dropped for v1
 
 ## Done
+- 2026-12-14 Decided: guide stars to magnitude 2.0, altitude floor 15° for picks (`docs/constellation-pool.md`)
+- 2026-12-14 Constellation pool audit per latitude band: `pool_bands.py`, `GUIDE_MAG` setting, and results (`docs/constellation-pool.md`)
 - 2026-12-14 Fact-card plan: grade 5–7 reading level for any audience; linked entries planned for launch 2 (`docs/fact-cards.md`)
 - 2026-12-14 Decided: the game is named Noctle, described as a nightly star hop
 - 2026-12-14 Type labels reviewed and accepted; emoji placeholder art accepted for launch 1

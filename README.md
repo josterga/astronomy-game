@@ -23,6 +23,7 @@ Run:
 .venv/bin/python research/engine-spike/accuracy.py
 .venv/bin/python research/engine-spike/render.py research/engine-spike/out
 .venv/bin/python research/engine-spike/puzzles.py research/engine-spike/out/puzzles.json
+.venv/bin/python research/engine-spike/pool_bands.py research/engine-spike/out/pool_bands.json
 ```
 
 `render.py` takes optional constellation IDs after the output folder (e.g. `Ori UMa Cas`). `puzzles.py` reads three environment variables:
@@ -30,6 +31,10 @@ Run:
 - `EXCLUDE_NIGHTS`: how many previous nights' picks to avoid (default `1`).
 - `PICKS`: constellations per night (default `3`).
 - `FIGURE_MODE`: `1` counts a constellation as near the guide by its stick figure, `0` by its area (default `1`).
+- `GUIDE_MAG`: faintest star magnitude that can be a guide (default `2.0`).
+- `MIN_ALT`: lowest altitude, in degrees, at which a constellation's stick-figure stars count toward being near the guide (default `15`).
+
+`pool_bands.py` runs the puzzle generator for every latitude band, prints a markdown table of picks per constellation per band, and writes the counts to JSON. It reads the same environment variables. Results are in [docs/constellation-pool.md](docs/constellation-pool.md).
 
 ## Playtest mockup
 
