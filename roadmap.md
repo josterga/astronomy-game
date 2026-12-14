@@ -47,8 +47,8 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Per-player picks by difficulty** (Starter favored in week 1, Faint from month 2): Status: dropped (2026-12-14, everyone in a band must get the same puzzle)
 - **Difficulty levels in the shared picks**: use the levels in the one shared puzzle, e.g. at most one Faint per night. Status: idea
 - **Rename card steps or difficulty levels**: both were called "tiers" (type → name → location steps on a card, and constellation difficulty). Status: idea
-- **Figures in the progress row**: done slots show a small drawing of the constellation's stars and lines instead of the placeholder emoji, plus name and marks. Status: idea
-- **Slimmer score card**: the progress row already shows each constellation with its marks, so the score card's row of three cards repeats it; keep the score, tonight's sky, and the share text. Status: idea
+- **Figures in the progress row**: done slots show a small drawing of the constellation's stars and lines instead of the placeholder emoji, plus name and marks. Status: done in the Variant C demo
+- **Slimmer score card**: the progress row already shows each constellation with its marks, so the score card's row of three cards repeats it; keep the score, tonight's sky, and the share text. Status: done in the Variant C demo; constellations on the sky link back to their cards
 - **Place name for the share text**: the app gets coordinates, not a name. Options: nearest city from a bundled list, the time-zone city, or a name the player picks; how coarse it should be for privacy. Status: idea, open
 - **Push reminders**: Status: idea, after v1
 - **Friends or leaderboards**: Status: idea, after v1

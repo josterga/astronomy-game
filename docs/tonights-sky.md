@@ -20,13 +20,13 @@ Each night's puzzle starts from **tonight's guide**: one bright body the player 
 | 2. Name | Which constellation is it? | Pick from name chips of that type, each with its English meaning, e.g. "Pisces (two fish)" |
 | 3. Location | Where is it in tonight's sky? | Drag its outline onto the sky view until it fits its real stars |
 
-- **Progress row:** three card slots and a Score slot stay at the top of the screen: locked (greyed), current, then done (figure, name, and tier marks; the score). The row is the navigation: tapping an unlocked slot scrolls to that card or the score card, and the slot for the section on screen is highlighted as the player scrolls.
+- **Progress row:** three card slots and a Score slot stay at the top of the screen: locked (greyed), current, then done (a small drawing of the constellation's stars and lines, its name, and tier marks; the score). The row is the navigation: tapping an unlocked slot scrolls to that card or the score card, and the slot for the section on screen is highlighted as the player scrolls.
 - **Card front:** the constellation's stars in the full background star field (to magnitude 5), with lines on by default and a toggle to hide them.
 - **Answering:** the card stays pinned below the progress row while the type and name questions scroll beneath it. Each answer scrolls the next question into view, ready to tap. After the name, the flipped card stays in view with a "Find it in tonight's sky" button; the location tier starts below the card at full width when the player taps it, and the card scrolls away.
 - **Card flip:** once type and name are answered, right or wrong, the card flips. The back shows the figure drawn around its stars, the name and meaning, and facts: the brightest star and where it is tonight, the number of stars, and whether it's in the zodiac.
 - **Location tier:** the sky view is zoomed to the sky around the guide (everything within 40°, widened if a constellation reaches farther), to scale, with the guide marked. It draws only stars that belong to a constellation stick figure, so it stays clean. The drag outline is the constellation exactly as drawn at its real spot in that view (same size and rotation), with its stars circled, so it fits the real stars in one place only. Constellations already placed tonight stay on the sky as landmarks.
 - **Each tier ends with its answer shown**, so a miss on tier 1 still leads into tier 2 with the right type. No hints.
-- **After the third card:** the **score card**: tiers correct, the three cards (tap one to return to it), tonight's sky with all three constellations in place, and the share text.
+- **After the third card:** the **score card**: tiers correct, tonight's sky with all three constellations in place (tap one to return to its card), and the share text.
 - **Type labels** are curated in [constellation-types.md](constellation-types.md).
 
 Share text: the night and the player's location (place name and latitude band), then the guide and one set of tier marks per constellation:

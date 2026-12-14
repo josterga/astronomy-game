@@ -41,10 +41,8 @@
   .pin { position:sticky; top:78px; z-index:4; background:var(--bg); padding-bottom:6px; }
   .pin .flip { margin-top:0; width:min(360px, 34vh); }
   .back svg.card { width:64%; }
-  .minis { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:10px 0; }
-  .mini { border-radius:12px; padding:6px; text-align:center; font-size:13px; }
-  .mini svg.card { max-width:none; margin:0 0 4px; border:0; }
   .score-total { font-size:28px; margin:4px 0; }
+  .slot svg.mini-fig { width:44px; height:44px; margin:0 auto 2px; border:0; background:none; border-radius:0; }
   .slot .big { font-size:20px; line-height:1.2; display:block; }
   .slot.locked { opacity:.35; }
   .slot.current { border-color:var(--line); color:var(--text); opacity:1; }
@@ -163,8 +161,9 @@ function drawShape(parent, c, color, unit, withStars) {
     el("circle", { cx: x, cy: y, r: starR(mag, unit * 0.5) * 1.15, fill: "none", stroke: color, "stroke-width": unit * 0.3 }, g);
   return g;
 }
-function labelShape(svg, c, color) {
-  el("text", { x: c.skyCenter[0], y: c.skyCenter[1], fill: color, "font-size": svg.unit * 2.8, "text-anchor": "middle", text: c.name }, svg);
+function labelShape(parent, c, color) {
+  const unit = (parent.ownerSVGElement || parent).unit;
+  el("text", { x: c.skyCenter[0], y: c.skyCenter[1], fill: color, "font-size": unit * 2.8, "text-anchor": "middle", text: c.name }, parent);
 }
 function domeToAltAz([x, y]) {
   const r = Math.hypot(x, y) * Math.PI / 180;
@@ -291,7 +290,9 @@ function next() {
   if (i > 1) reveal(part, "start");
   play(c, part, marks, placed.slice(), () => {
     placed.push(c);
-    setSlot(k, "done", `<span class="big">${ART[c.id] || ART_BY_TYPE[c.type]}</span>${c.name}<br>${marksText(marks)}`);
+    setSlot(k, "done", `${c.name}<br>${marksText(marks)}`);
+    figureSvg(slots[k], c, { lineColor: "#ffd479", lineWidth: 1.6, ownOnly: true }).ownerSVGElement.classList.add("mini-fig");
+    slots[k].prepend(slots[k].lastChild);
     const btn = el("button", { class: "primary", text: i < N ? "Next constellation" : "See your score", style: "margin-top:8px", onclick: e => { e.target.remove(); next(); } }, part);
     reveal(btn);
   });
@@ -306,15 +307,16 @@ function scoreCard() {
   el("div", { class: "step", text: "Tonight's score" }, sc);
   el("div", { class: "score-total", text: `${right} of ${total}` }, sc);
   el("div", { class: "note", text: `Noctle · ${D.night} · ${D.band} · guide ${D.guide.name}` }, sc);
-  const row = el("div", { class: "minis" }, sc);
-  D.B.forEach((c, k) => {
-    const m = el("button", { class: "mini", onclick: () => sections[k].scrollIntoView({ behavior: "smooth", block: "start" }) }, row);
-    figureSvg(m, c, { lineColor: "#ffd479", lineWidth: 0.6, art: true, ownOnly: true });
-    el("div", { text: c.name }, m);
-    el("div", { text: marksText(all[k]) }, m);
-  });
   const svg = drawSky(sc);
-  for (const c of D.B) { drawShape(svg, c, "#5b8cff", svg.unit, true); labelShape(svg, c, "#5b8cff"); }
+  D.B.forEach((c, k) => {
+    // Each constellation on the sky links back to its card; a wide invisible stroke makes it easy to tap.
+    const g = el("g", { style: "cursor:pointer", onclick: () => sections[k].scrollIntoView({ behavior: "smooth", block: "start" }) }, svg);
+    const hit = el("g", { stroke: "transparent", "stroke-width": svg.unit * 5, fill: "none", "pointer-events": "stroke" }, g);
+    for (const seg of c.skyLines) el("polyline", { points: poly(seg) }, hit);
+    drawShape(g, c, "#5b8cff", svg.unit, true);
+    labelShape(g, c, "#5b8cff");
+  });
+  el("div", { class: "note", text: "Tap a constellation to see its card again." }, sc);
   const icon = D.guide.name === "Moon" ? "🌙" : D.guide.kind === "body" ? "🪐" : "⭐";
   share(sc, `Noctle ${D.night} · 📍 ${D.place}, ${D.band}\n${icon} ${D.guide.name} · ${all.map(marksText).join(" ")}`);
   reveal(sc, "start");
