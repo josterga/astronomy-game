@@ -17,7 +17,8 @@ DATE = args[2] if len(args) > 2 else "2026-12-13"
 UTC_OFF = float(args[3]) if len(args) > 3 else -8.0
 PLACE = args[4] if len(args) > 4 else "California"
 
-RADIUS, CONST_MIN_ALT, UP_MIN_ALT = 45.0, 25.0, 15.0
+RADIUS, CONST_MIN_ALT, UP_MIN_ALT = 45.0, 15.0, 15.0
+GUIDE_STAR_MAX_MAG = 2.0
 FIGURE_SHARE = 0.6
 DOME = math.degrees(2.0)  # horizon radius of the dome (r = 2·tan(zenith angle / 2)), in degree units
 
@@ -140,7 +141,7 @@ for b in [A.Body.Moon] + PLANETS:
 
 bright = []
 for hip, (ra, dec, mag) in stars.items():
-    if mag <= 1.5:
+    if mag <= GUIDE_STAR_MAX_MAG:
         alt, az = altaz(ra, dec)
         if alt >= 20:
             bright.append({"name": info.get(hip, {}).get("name") or str(hip), "ra": ra, "dec": dec, "alt": alt, "az": az, "mag": mag, "kind": "star"})

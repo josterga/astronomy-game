@@ -7,7 +7,7 @@
 Design settled on Variant C as the core loop: tonight's guide plus three constellation cards, each identified by type, name, and location, with flip-to-facts cards, a progress row, and a clean zoomed sky ([docs/tonights-sky.md](docs/tonights-sky.md)). Engine proven in a Python spike ([docs/engine-spike.md](docs/engine-spike.md)); the playable mockup is `research/playtest/demo-c-2026-12-13.html`. Name chosen: Noctle, "a nightly star hop". Fact cards planned ([docs/fact-cards.md](docs/fact-cards.md)). Two launches planned: a static demo on GitHub Pages, then a light backend ([docs/launch-plan.md](docs/launch-plan.md)). Development is local for now: no remote repository or domain. No production code yet. Constellation pool audited per latitude band ([docs/constellation-pool.md](docs/constellation-pool.md)): guide stars to magnitude 2.0, a 15° altitude floor, and three difficulty levels (Starter, Core, Faint) as constellation labels are decided. Everyone in a band gets the same puzzle; progression only changes how cards look.
 
 ## Next steps
-1. Update the Variant C demo (`research/playtest/template-c.html`, `build.py`): full star field with lines on, the Isolate constellation hint on the type tier, the Noctle name in the title and share text, and the guide and pick rules from `docs/constellation-pool.md` (magnitude 2.0 guides, 15° floor). Then playtest a night.
+1. Play tonight's demo (`open research/playtest/demo-c-2026-12-14.html`) and record findings in `docs/playtest-notes.md`: does the full star field work for a beginner, how often is Isolate used, and are small figures like Aries too sparse in their card box.
 2. Scaffold the app locally: Vite + TypeScript, mobile-first, with the module layout in `docs/launch-plan.md`. Development stays local; no remote repository or domain yet.
 3. Build-time data script: compact star, line, name, type, and fact assets from d3-celestial.
 4. Port the engine to TypeScript (night date, guide, three picks with deterministic replay, bonus, sky geometry) and test it against the Python spike for the same nights and places.
@@ -41,7 +41,7 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Rename to "Constellations"**: the most obvious name, and a sibling to NYT's *Connections*. It fits as a buyer's rename ("NYT Constellations") more than as the indie launch name: hard to find by search, descriptive so hard to trademark, crowded by Constellationdle, Constellate, and Constelly, and easily confused with *Connections*. Meanwhile it works as the descriptor beside a distinctive brand, e.g. "Star Hop: a nightly constellations game". Status: idea
 - **North star: picked up by NYT Games**: the long-shot outcome to design toward: a ritual simple enough to share, clean IP, and a name ready for a trademark filing. Status: idea
 - **Rank-3 constellations in the pool**: small, recognizable figures outside d3-celestial ranks 1–2 (Lepus, Corvus, Delphinus, Sagitta, Triangulum, Coma Berenices, Corona Australis, Lupus). Status: idea, untested (`docs/constellation-pool.md`)
-- **Full star field by default, free Isolate hint**: every card starts with the full star field and lines on; the Isolate constellation hint on the type tier removes the background at no cost to the score. Replaces the timed star-field progression. Open: whether the share grid or speed ranking notes hint use. Status: done, adopted (`docs/tonights-sky.md`); demo not yet updated
+- **Full star field by default, free Isolate hint**: every card starts with the full star field and lines on; the Isolate constellation hint on the type tier removes the background at no cost to the score. Replaces the timed star-field progression. Open: whether the share grid or speed ranking notes hint use. Status: done, adopted (`docs/tonights-sky.md`), in the Variant C demo
 - **Per-player picks by difficulty** (Starter favored in week 1, Faint from month 2): Status: dropped (2026-12-14, everyone in a band must get the same puzzle)
 - **Difficulty levels in the shared picks**: use the levels in the one shared puzzle, e.g. at most one Faint per night. Status: idea
 - **Rename card steps or difficulty levels**: both were called "tiers" (type → name → location steps on a card, and constellation difficulty). Status: idea
@@ -54,6 +54,7 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Deep-sky objects**: Status: dropped for v1
 
 ## Done
+- 2026-12-14 Variant C demo updated (`research/playtest/demo-c-2026-12-14.html`): Noctle name, full star field with lines on, free Isolate constellation hint, magnitude 2.0 guides and 15° floor
 - 2026-12-14 Renamed the project to Noctle in the README and docs
 - 2026-12-14 Decided: cards start with the full star field and lines on; free Isolate constellation hint on the type tier (`docs/tonights-sky.md`)
 - 2026-12-14 Decided: picks are the same for everyone in a band; progression changes only card visuals (`docs/tonights-sky.md`)

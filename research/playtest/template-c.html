@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tonight's Sky</title>
+<title>Noctle</title>
 <style>
   :root { --bg:#04060c; --panel:#0d1322; --line:#5b8cff; --gold:#ffd479; --drag:#ffb347; --ok:#3fbf7f; --bad:#e0605e; --dim:#7f88a0; --text:#e8ecf4; }
   * { box-sizing: border-box; }
@@ -63,8 +63,8 @@ const app = document.getElementById("app");
 const TYPES = ["Animal", "Person", "Creature", "Object"];
 const PASS_DEG = 12;       // location tier: degrees from the centre that count as correct
 
-document.getElementById("title").textContent = `Tonight's sky from ${D.place}`;
-document.getElementById("sub").textContent = `Night of ${D.night} · 9pm`;
+document.getElementById("title").textContent = "Noctle";
+document.getElementById("sub").textContent = `Tonight's sky from ${D.place} · night of ${D.night} · 9pm`;
 
 function el(tag, attrs = {}, parent) {
   const svgTags = ["svg", "g", "circle", "polyline", "text", "rect"];
@@ -93,11 +93,12 @@ function figureSvg(parent, c, opts) {
   if (opts.art) el("text", { x: x0 + w / 2, y: y0 + w * 0.62, "font-size": w * 0.55, "text-anchor": "middle", opacity: 0.14, text: ART[c.id] || ART_BY_TYPE[c.type] }, svg);
   const lines = el("g", { stroke: opts.lineColor, "stroke-width": unit * opts.lineWidth, fill: "none", opacity: 0.9, "stroke-linecap": "round" }, svg);
   for (const seg of c.lines) el("polyline", { points: poly(seg) }, lines);
+  const field = el("g", {}, svg);
   for (const [x, y, mag, own] of c.stars) {
-    if (!own && (opts.ownOnly || mag > 4.0)) continue;
-    el("circle", { cx: x, cy: y, r: starR(mag, unit), fill: "#fff", opacity: own ? 1 : 0.55 }, svg);
+    if (!own && opts.ownOnly) continue;
+    el("circle", { cx: x, cy: y, r: starR(mag, unit), fill: "#fff", opacity: own ? 1 : 0.55 }, own ? svg : field);
   }
-  return lines;
+  return { lines, field };
 }
 
 // Front: the puzzle. Back: the identified constellation with its figure and facts.
@@ -105,7 +106,7 @@ function drawCard(parent, c) {
   const flip = el("div", { class: "flip" }, parent);
   const inner = el("div", { class: "inner" }, flip);
   const front = el("div", { class: "face front" }, inner);
-  const lines = figureSvg(front, c, { lineColor: "#5b8cff", lineWidth: 0.45 });
+  const { lines, field } = figureSvg(front, c, { lineColor: "#5b8cff", lineWidth: 0.45 });
   const box = el("div", { class: "controls" }, front);
   const lab = el("label", {}, box);
   const cb = el("input", { type: "checkbox" }, lab);
@@ -120,7 +121,7 @@ function drawCard(parent, c) {
   el("div", { class: "figure", text: `The ${c.figure.toLowerCase()} · ${c.type}` }, back);
   const ul = el("ul", {}, back);
   for (const f of [c.hints.brightest, c.hints.count, c.hints.zodiac]) el("li", { text: f }, ul);
-  return { flip: () => flip.classList.add("flipped") };
+  return { flip: () => flip.classList.add("flipped"), isolate: () => { field.style.display = "none"; } };
 }
 
 // ---------- sky dome ----------
@@ -170,13 +171,18 @@ function play(c, parent, marks, placed, done) {
   el("div", { class: "step", text: "1 · Type" }, flow);
   el("h2", { text: "Is it an animal, a person, a creature, or an object?" }, flow);
   const t1 = el("div", { class: "chips" }, flow);
+  const hint = el("button", { text: "💡 Isolate constellation", onclick: () => { card.isolate(); hint.disabled = true; hint.textContent = "Isolated: background stars hidden"; } });
   for (const t of TYPES) el("button", { text: t, onclick: e => {
     const ok = t === c.type; marks.push(ok);
+    hint.disabled = true;
     t1.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === c.type) x.className = "ok"; });
     if (!ok) e.target.className = "bad";
     el("div", { class: "msg " + (ok ? "ok" : "bad"), text: `${ok ? "Yes" : "Not quite"}: it's ${article(c.type)}.` }, flow);
     nameStep();
   } }, t1);
+  const hintRow = el("div", { class: "chips" }, flow);
+  hintRow.appendChild(hint);
+  el("div", { class: "note", text: "Free hint: hides the background stars for the rest of this card. It doesn't change your score." }, flow);
 
   function nameStep() {
     el("div", { class: "step", text: "2 · Name" }, flow);
@@ -293,7 +299,7 @@ function finish() {
     const grid = all.map(m => m.map(x => x ? "🟩" : "🟥").join("")).join(" ");
     const icon = D.guide.name === "Moon" ? "🌙" : D.guide.kind === "body" ? "🪐" : "⭐";
     const b = D.bonus.length ? " · " + bonus.map(x => x ? "★" : "☆").join("") : "";
-    share(app, `Tonight's Sky ${D.night}\n${icon} ${D.guide.name} · ${grid}${b} · ${D.band}`);
+    share(app, `Noctle ${D.night}\n${icon} ${D.guide.name} · ${grid}${b} · ${D.band}`);
   });
 }
 next();
