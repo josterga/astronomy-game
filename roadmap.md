@@ -12,9 +12,10 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 3. Build-time data script: compact star, line, name, type, and fact assets from d3-celestial, plus the puzzle schedule per band.
 4. Port the engine to TypeScript (night date, guide, three picks, name chips, sky geometry) and test it against `puzzles.py` (picks) and `build.py` (geometry) for the same nights and places.
 5. Fact cards: style guide, then a pilot of five constellations (Orion, Ursa Major, Cassiopeia, Taurus, Pisces) on the demo's card back (`docs/fact-cards.md`).
-6. Build the UI from the Variant C demo: location setup, progress row, flip cards, tiers, zoomed sky with tap to place, score card, share, streak in browser storage.
-7. Launch 1: deploy to GitHub Pages by hand, then automate with GitHub Actions.
-8. Launch 2: choose the backend (recommended: Cloudflare Workers + D1), then add anonymous puzzle records, success measures, and the speed ranking.
+6. Decide branding, colors, and UX direction (see Ideas), including the demo notes: glowing stars, guide wording, per-question progress chips, button placement, and the share on the score screen.
+7. Build the UI from the Variant C demo: location setup, progress row, flip cards, tiers, zoomed sky with tap to place, score card, share, streak in browser storage.
+8. Launch 1: deploy to GitHub Pages by hand, then automate with GitHub Actions.
+9. Launch 2: choose the backend (recommended: Cloudflare Workers + D1), then add anonymous puzzle records, success measures, and the speed ranking.
 
 ## Ideas
 - **Domain and remote repository**: claim a Noctle domain (noctle.com is taken; .app or .game) and create the GitHub repository. Status: deferred until launch 1 (development is local for now)
@@ -62,6 +63,14 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Accounts**: Status: dropped for v1
 - **AR or camera features**: Status: dropped for v1
 - **Deep-sky objects**: Status: dropped for v1
+
+- **Glowing stars**: draw stars with a soft glow like real stars, then a subtle glimmer or flicker; possibly scale the dots down once they glow. Glow first. Status: idea, next for the demo
+- **Branding, colors, and UX direction**: decide the visual identity (palette, type, logo) and UX conventions before the app UI is built. Status: planned, before the UI build
+- **Clearer guide wording**: "Tonight's guide" doesn't say what it means; reshape it to something like "Tonight's constellations are near the star ___" (or planet). Status: idea
+- **Progress chips update per question**: each slot fills in as its questions are answered (a mark per tier as it happens), and the constellation's figure is drawn in the slot after question 2 rather than after the location. Status: idea
+- **Action buttons on the right**: move Next, Lock in, and similar buttons to the right side of the screen, within thumb reach. Status: idea
+- **Better-defined facts**: settle the card-back facts, e.g. how many stars it has, its historical or mythological story, and one more to choose. Builds on the planned card back (spot it, story, star to know, tonight). Status: idea, feeds `docs/fact-cards.md`
+- **Share on the score screen without scrolling**: the share text sits below the fold. Either build it into the score screen (for example the progress chips as the share display) or open a modal to copy or share directly. Status: idea
 
 ## Done
 - 2026-12-14 Lines toggle dropped; `docs/user-journey.md`, `docs/competitors.md`, and the design doc's MVP and repeats brought up to date (no atlas, no per-player spaced repetition)
