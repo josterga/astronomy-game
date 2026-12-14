@@ -64,7 +64,6 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
   const below = h("div", {}, parent);
 
   // 1 · Type
-  h("div", { class: "step", text: "1 · Type" }, flow);
   h("h2", { text: "What is this constellation a picture of?" }, flow);
   const t1 = h("div", { class: "chips grid" }, flow);
   const typeButtons = TYPES.map((ty) => h("button", { text: ty, onclick: () => chooseType(ty) }, t1));
@@ -86,7 +85,6 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
 
   // 2 · Name
   function nameStep(box: HTMLElement) {
-    h("div", { class: "step", text: "2 · Name" }, box);
     h("h2", { text: `Which ${c.type.toLowerCase()} is it?` }, box);
     const t2 = h("div", { class: "chips grid" }, box);
     const nameButtons = c.choices.map((u) =>
@@ -115,7 +113,6 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
 
   // 3 · Location
   function locationStep() {
-    h("div", { class: "step", text: "3 · Location" }, below);
     h("h2", { text: `Where is ${c.name} in tonight's sky?` }, below);
     h("div", { class: "note", text: `The sky around ${t.guide.name}, facing ${t.guide.name} and looking up. Tap where ${c.name} sits; its outline drops there. Tap again to move it, then lock in.` }, below);
     const { svg, unit } = drawSky(below, t, `Tonight's sky around ${t.guide.name}`);

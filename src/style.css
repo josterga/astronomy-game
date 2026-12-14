@@ -91,7 +91,7 @@ button.link { background: none; border: 0; padding: 0; color: var(--line); font-
 .guide { background: var(--panel); border-radius: 10px; padding: 10px 12px; margin: 12px 0; }
 .guide b { color: var(--accent); }
 .step { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 18px; }
-h2 { font-size: 18px; margin: 4px 0 10px; }
+h2 { font-size: 18px; margin: 18px 0 10px; }
 .chips { display: flex; gap: 6px; margin: 10px 0; }
 .chips button { flex: 1 1 0; min-width: 0; padding: 8px 4px; border-radius: 12px; font-size: 14px; line-height: 1.2; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
 .chips button small { display: block; font-size: 11px; opacity: 0.75; margin-top: 2px; }
