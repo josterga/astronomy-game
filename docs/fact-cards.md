@@ -4,13 +4,13 @@ How the facts on each constellation card's back are designed, written, checked, 
 
 ## Current state
 
-The card back in the Variant C demo shows three facts, all generated from the data:
+The card back in the Variant C demo (`research/playtest/demo-c-2026-12-15.html`) shows three facts in the layout below: stars, story, and spot it. Story and spot it are unsourced drafts for 7 constellations (Orion, Ursa Major, Cassiopeia, Taurus, Pisces, Gemini, Canis Minor) in `research/playtest/facts-draft.json`. Every other constellation falls back to three facts generated from the data:
 
-1. **Brightest star and where it is tonight.** The brightest catalogued star belonging to the constellation (not only the figure's stars, which can borrow a neighbour's), named from the IAU Catalog of Star Names; a star with no IAU name shows its designation and the Latin genitive ("β Monocerotis"). From the build-time sky assets and the engine.
-2. **Number of stick-figure stars.** From the line data.
+1. **Number of stick-figure stars.** From the line data.
+2. **Brightest star and where it is tonight.** The brightest catalogued star belonging to the constellation (not only the figure's stars, which can borrow a neighbor's), named from the IAU Catalog of Star Names; a star with no IAU name shows its designation and the Latin genitive ("β Monocerotis"). From the build-time sky assets and the engine.
 3. **Zodiac or not.** A fixed list of 12.
 
-These are accurate but thin and generic. No hand-written facts exist yet.
+No written fact is sourced or verified yet.
 
 ## What the card back is for
 
@@ -89,6 +89,87 @@ This is the part that needs care.
 3. **Review.** An editor approves the tone and choices.
 4. **Ship only verified lines.** The build script refuses anything unverified.
 
+## Style guide
+
+Approved 2026-12-14. Rules for every written line. The build script checks the ones marked **(checked)**; the editor checks the rest at review.
+
+### Voice
+
+- **Plain and warm, like a friend pointing at the sky.** Curious, never gushing: no "amazing", "stunning", "famous", or exclamation marks.
+- **Present tense for the sky, past tense for the story.** "Two bright stars mark the twins' heads." "Zeus placed her among the stars."
+- **Talk about the sky, not the player.** No "you" in story lines. Use "you" sparingly in spot-it lines, and only when it helps ("Follow the handle…").
+- **Don't repeat the constellation's name.** The card already shows it with its figure ("Taurus, the bull"). Say "the bull", "its", or "the twins".
+- **One picture per line.** Each line should leave one image in the head: a V of stars, a bear's tail, a queen on her throne.
+
+### Length and shape
+
+- **At most 120 characters per line (checked)**, and at most two sentences.
+- **Flesch-Kincaid grade 7 or below (checked).**
+- **Numbers as digits** ("7 stars", not "seven stars"), so they stand out at a glance.
+- **No em dashes or semicolons.** Use a period, a comma, or a colon.
+- **US spelling** ("color", "neighbor").
+
+### Story
+
+- **Name the culture first.** "In Greek myth, …". When tellings differ, say so: "In one Greek telling, …". Never "the ancients" or "legend says".
+- **One character and one action**, two characters at most. Fit the myth's turn into a single sentence where possible.
+- **Family-friendly.** State what happened without graphic violence or adult content. "Carried Europa across the sea", not the darker versions.
+- **Gods and myths are told as stories, not facts.** The attribution at the start carries this; don't add "it is said" as well.
+- **History lines are welcome** where they're the better story: who named it, or what it was used for. They need a dated source like any other fact.
+
+### Spot it
+
+- **Shape first, then a hop.** Lead with the figure's most recognizable shape ("a W", "a V", "a long, faint V"). Then, if room allows, link it to a brighter neighbor ("…across the North Star from the Big Dipper").
+- **True everywhere it's played.** A constellation appears in every band where it clears the 15° altitude floor ([constellation-pool.md](constellation-pool.md)), so a line must hold in all of them:
+  - no compass directions or heights ("low in the south"); the computed Tonight line gives those;
+  - no "above", "below", "left of", or "right of" between separate figures, because the sky turns and the view flips between hemispheres. Within a figure, use the figure's own parts ("on the bull's shoulder");
+  - a hop target has to be up whenever the constellation is, in every band where it's played. Polaris is below the horizon south of the equator, so a hop to it needs a latitude range.
+  - A line that only holds for some latitudes gets a `lat` range in the content file and is shown only in those bands.
+- **No "always" or "never" about what's up.** These fail at some latitude (the Orion and Scorpius line, [data-accuracy.md](data-accuracy.md) row 5). Say how things sit relative to each other instead: "on opposite sides of the sky".
+- **No claims that fail in city light.** "Bright", not "easy to see". "Faint", not "hard to see".
+
+### Stars and color
+
+- **Star names as the IAU spells them** (WGSN list), so a name on a card matches the name in the data.
+- **A name's meaning gives the language and is sourced (checked: source present).** "From the Arabic for 'the follower'." Star-name meanings are where confident errors happen, so each one needs a named source.
+- **Color words match the star's color index** (`bv` in the star data). This is our own banding, set so the familiar stars come out as usually described:
+
+  | `bv` | Word | Examples (`bv`) |
+  |---|---|---|
+  | below 0.0 | blue-white | Rigel (−0.03), Vega (0.00) |
+  | 0.0 to 0.3 | white | Sirius (0.01) |
+  | 0.3 to 0.6 | yellow-white | Procyon (0.43) |
+  | 0.6 to 0.95 | yellow | Capella (0.80) |
+  | 0.95 to 1.4 | orange | Pollux (0.99), Arcturus (1.24) |
+  | 1.4 and up | orange or red | Betelgeuse (1.50), Aldebaran (1.54), Antares (1.87) |
+
+  Betelgeuse varies, so its index in the data sits below Aldebaran's even though it's usually called red. The top band allows either word for that reason.
+
+### Words to avoid or explain
+
+| Avoid | Use instead |
+|---|---|
+| magnitude, apparent magnitude | bright, faint, brightest |
+| light-year, distances | leave out (no distances in our data) |
+| asterism | star pattern ("the Big Dipper, a star pattern in the bear") |
+| naked eye, visible, easy to see | bright, or say nothing |
+| ecliptic | the Sun's path across the sky |
+| zodiac | fine to use; the first mention on a card adds "one of the 12 star groups the Sun passes through" |
+| star cluster | fine to use; first mention adds "a group of stars born together" |
+
+### Sources
+
+- **Every line has a `source` (checked)** naming the work and the section, e.g. `Ridpath, Star Tales (Taurus)`, `IAU WGSN list (Aldebaran)`, or a URL for a web page.
+- **Myths need a myth source**, not just a general reference. Ridpath's *Star Tales* is the default.
+- **Verifying a line sets `status: verified` and `checked: <YYYY-MM-DD>`** in the content file.
+
+### Before and after
+
+The Orion draft in the demo makes an "always or never" claim: "never up together" fails at 30°S and further south. It also opens with a fragment instead of naming the culture first.
+
+- Draft: "A great hunter in Greek myth. The scorpion that killed him sits on the far side of the sky, so the two are never up together."
+- Following the guide: "In Greek myth, a scorpion killed the hunter. The two were placed on opposite sides of the sky." (still a draft until sourced)
+
 ## How it's stored and built
 
 One content file in the repo, e.g. `content/facts.yaml`, keyed by constellation ID:
@@ -100,6 +181,7 @@ Tau:
       level: 1
       source: "IAU; Ridpath, Star Tales (Taurus)"
       status: verified
+      checked: 2026-12-14
   story:
     - text: "In Greek myth, Zeus became a white bull to carry off Europa."
       source: "Ridpath, Star Tales (Taurus)"
@@ -115,7 +197,7 @@ Tau:
       status: draft
 ```
 
-The build-time data script (roadmap step 3) checks the file and fails the build if:
+The build-time data script (`scripts/build-data.ts`) checks the file and fails the build if:
 - a constellation in the pool is missing required slots;
 - a line is too long;
 - a fact has no source;
@@ -153,3 +235,5 @@ Names that appear in a fact can be tapped to open their own fact card, so a play
 - **Distances:** worth adding a second star catalog (license to check), or skip them?
 - **Binocular sights ("more"):** these are deep-sky objects, which are out of scope for the puzzle. Are they fine as facts?
 - **Does the guide get a fact card too?** E.g. Saturn's rings, or the Moon's phase.
+- **Color bands:** the `bv` bands in the style guide are our own, tuned to how familiar stars are usually described. Keep them, or take bands from a published source?
+- **`lat` ranges:** keep latitude-limited lines (shown only in some bands), or rewrite every line to hold in all bands?
