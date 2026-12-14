@@ -2,6 +2,26 @@
 
 A nightly star hop: a daily browser game that teaches beginners to recognize the constellations above them tonight. Each night starts from tonight's guide, a planet or a bright star in the real evening sky at the player's location, with three constellation cards from the sky around it, each identified by type, name, and location. Everything runs on the device: no accounts, no backend.
 
+## App
+
+The game is a Vite + TypeScript web app, mobile-first, in `src/`:
+
+- `src/engine/`: night date, guide, picks, and sky geometry; no DOM.
+- `src/ui/`: everything drawn on screen.
+
+Prerequisites: Node.js 22.12 or later, npm.
+
+```sh
+npm install        # once
+npm run dev        # local dev server with hot reload
+npm test           # unit tests (Vitest)
+npm run typecheck  # TypeScript check
+npm run build      # type check, then a static build in dist/
+npm run preview    # serve dist/ locally
+```
+
+The build uses relative asset paths, so `dist/` works from any folder on a static host.
+
 ## Research spike
 
 Python scripts in `research/engine-spike/` test puzzle variety and constellation drawing. Results are in [docs/engine-spike.md](docs/engine-spike.md).
