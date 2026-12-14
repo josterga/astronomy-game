@@ -11,3 +11,15 @@ export const BANDS: readonly number[] = Array.from(
 export function bandLabel(band: number): string {
   return `${Math.abs(band)}${band < 0 ? "S" : "N"}`;
 }
+
+/**
+ * The band for a latitude in degrees: the nearest multiple of 5°, with an exact
+ * half step rounded away from the equator (37.5 → 40, −37.5 → −40).
+ */
+export function bandFor(latitude: number): number {
+  if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90) {
+    throw new RangeError(`Latitude out of range: ${latitude}`);
+  }
+  const band = Math.sign(latitude) * Math.round(Math.abs(latitude) / BAND_STEP) * BAND_STEP;
+  return band === 0 ? 0 : band;
+}

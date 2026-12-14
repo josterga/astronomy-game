@@ -81,7 +81,7 @@ All open-source.
 
 - **Star patterns:** [d3-celestial](https://github.com/ofrohn/d3-celestial) provides stick-figure lines, star magnitudes, star names, and constellation names. BSD-licensed, so it needs attribution.
 - **Sky position, Moon, planets:** [astronomy-engine](https://github.com/cosinekitty/astronomy) handles what's above 15° at 9pm, Moon phase and constellation, planet positions, and rise times. Runs in the browser, about 116 KB.
-- **Location:** the browser's location (Geolocation API), asked once on first launch and stored on the device. Latitude is rounded to a band so everyone in the band shares one puzzle. If the player declines, latitude and longitude are estimated from the time zone, with a city picker to correct it. No server.
+- **Location:** the browser's location (Geolocation API), asked once on first launch and stored on the device. Latitude is rounded to the nearest 5° band (37.4° → 35N, 37.6° → 40N; an exact .5 rounds away from the equator) so everyone in the band shares one puzzle, and each band's schedule is computed at its center. **(decided)** If the player declines, latitude and longitude are estimated from the time zone, with a city picker to correct it. No server.
 - **Content:** curated pool of 46 constellations at 3 difficulty levels (Starter, Core, Faint), starting from d3-celestial's rank 1–2 constellations and checked per latitude band ([constellation-pool.md](constellation-pool.md)), plus facts for each card back.
 
 ## Edge cases

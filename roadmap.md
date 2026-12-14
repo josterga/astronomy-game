@@ -71,6 +71,7 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Share modal**: the score screen's Share button opens a modal with the share text, the phone's share sheet (Web Share API) where available, and Copy, so sharing never needs scrolling. Status: decided (2026-12-14), in `docs/tonights-sky.md`; done in the demo
 
 ## Done
+- 2026-12-14 Decided: latitude rounds to the nearest 5° band, exact half steps away from the equator; `bandFor` in `src/engine/band.ts` (`docs/tonights-sky.md`)
 - 2026-12-14 App scaffolded: Vite + TypeScript + Vitest, mobile shell, `src/engine/band.ts` (band labels as in `schedule.py`); README runbook section
 - 2026-12-14 Playtest 3 recorded (`docs/playtest-notes.md`); schedule set to start 2026-12-01 and run 400 nights per build (`docs/launch-plan.md`)
 - 2026-12-14 Lines toggle dropped; `docs/user-journey.md`, `docs/competitors.md`, and the design doc's MVP and repeats brought up to date (no atlas, no per-player spaced repetition)
