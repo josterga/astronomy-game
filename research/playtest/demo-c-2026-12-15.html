@@ -19,7 +19,9 @@
   h2 { font-size:18px; margin:4px 0 10px; }
   svg.card { width:100%; max-width:360px; aspect-ratio:1; display:block; margin:8px auto; background:var(--bg); border:1px solid #161d30; border-radius:10px; }
   svg.sky { width:100%; aspect-ratio:1; display:block; margin-top:6px; }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .chips { display:flex; gap:6px; margin:10px 0; }
+  .chips button { flex:1 1 0; min-width:0; padding:8px 4px; border-radius:12px; font-size:14px; line-height:1.2; overflow-wrap:break-word; hyphens:auto; -webkit-hyphens:auto; }
+  .chips button small { display:block; font-size:11px; opacity:.75; margin-top:2px; }
   button { background:#151d33; color:var(--text); border:1px solid #27324f; border-radius:999px; padding:8px 14px; font:inherit; cursor:pointer; }
   button:hover:not(:disabled) { border-color:var(--line); }
   button:disabled { opacity:.4; cursor:default; }
@@ -191,10 +193,10 @@ function play(c, parent, marks, placed, done) {
     const opts = c.choices.slice();
     const t2 = el("div", { class: "chips" }, flow);
     reveal(t2);
-    for (const u of opts.sort((a, b) => a.name.localeCompare(b.name))) el("button", { text: `${u.name} (${u.figure.toLowerCase()})`, "data-name": u.name, onclick: e => {
+    for (const u of opts.sort((a, b) => a.name.localeCompare(b.name))) el("button", { html: `${u.name}<small>${u.figure.toLowerCase()}</small>`, "data-name": u.name, onclick: e => {
       const ok = u.name === c.name; marks.push(ok);
       t2.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.dataset.name === c.name) x.className = "ok"; });
-      if (!ok) e.target.className = "bad";
+      if (!ok) e.currentTarget.className = "bad";
       el("div", { class: "msg " + (ok ? "ok" : "bad"), text: `${ok ? "Yes:" : "It's"} ${c.name}, the ${c.figure.toLowerCase()}.` }, flow);
       card.flip();
       // Pause on the flipped card; the location tier starts when the player is ready.
