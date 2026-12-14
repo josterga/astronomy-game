@@ -61,6 +61,7 @@ No accounts, no server, no analytics.
 ## Launch 2: light backend
 
 **Adds:**
+- linked fact entries: names in a fact (constellations, stars, sights such as the Pleiades, terms) open their own fact card ([fact-cards.md](fact-cards.md));
 - an anonymous record of each finished puzzle (night, band, tier results, time), which enables the speed ranking ("faster than 72% of players tonight") and the success measures;
 - optional backup or sync of progress later.
 

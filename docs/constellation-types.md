@@ -1,6 +1,6 @@
-# Constellation types (draft)
+# Constellation types
 
-Type labels for tier 1 of the nightly puzzle ([tonights-sky.md](tonights-sky.md)). Covers the 46 constellations ranked 1–2 in d3-celestial, the stand-in pool. Labels are drafted from the standard figure each constellation represents and need review.
+Type labels for tier 1 of the nightly puzzle ([tonights-sky.md](tonights-sky.md)). Covers the 46 constellations ranked 1–2 in d3-celestial, the stand-in pool. Labels follow the standard figure each constellation represents. Reviewed 2026-12-14; the judgment calls stand as listed.
 
 ## Rules
 
