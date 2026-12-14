@@ -107,6 +107,7 @@ h2 { font-size: 18px; margin: 18px 0 10px; }
 .note { color: var(--dim); font-size: 13px; }
 .divider { border: 0; border-top: 1px solid var(--rule); margin: 24px 0 0; }
 .score-total { font-size: 28px; margin: 4px 0; }
+.next { color: var(--accent); font-size: 17px; font-weight: 600; margin: 2px 0 4px; }
 .part { scroll-margin-top: 8px; }
 
 svg.card { width: 100%; max-width: 360px; aspect-ratio: 1; display: block; margin: 0 auto; background: var(--sky); border-radius: 10px; }

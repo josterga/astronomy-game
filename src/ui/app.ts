@@ -122,7 +122,6 @@ function renderNight(root: HTMLElement, store: Store, loc: SavedLocation, t: Ton
       tonight: t,
       marks,
       place: loc.place,
-      streak: currentStreak(store.streak(), t.date),
       goTo: (k) => progress.sections[k]?.scrollIntoView({ behavior: "smooth", block: "start" }),
     });
     progress.sections[t.cards.length] = sc;

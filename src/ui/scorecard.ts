@@ -38,12 +38,11 @@ export interface ScoreInput {
   tonight: Tonight;
   marks: boolean[][];
   place: string;
-  streak: number;
   /** Scroll back to card k. */
   goTo(k: number): void;
 }
 
-/** Final card: the score, the share button, the streak, and tonight's sky with all three in place. */
+/** Final card: the score, when the next puzzle starts, the share button, and tonight's sky with all three in place. */
 export function scoreCard(parent: HTMLElement, x: ScoreInput, now = new Date()): HTMLElement {
   const t = x.tonight;
   const right = x.marks.flat().filter(Boolean).length;
@@ -51,7 +50,7 @@ export function scoreCard(parent: HTMLElement, x: ScoreInput, now = new Date()):
   const sc = h("section", { class: "part", "aria-label": "Tonight's score" }, parent);
   h("div", { class: "step", text: "Tonight's score" }, sc);
   h("div", { class: "score-total", text: `${right} of ${total}` }, sc);
-  h("div", { class: "note", text: `Streak: ${x.streak} ${x.streak === 1 ? "night" : "nights"}${t.next ? ` · next puzzle at sunrise, in ${until(t.next, now)}` : ""}` }, sc);
+  if (t.next) h("div", { class: "next", text: `Next puzzle in ${until(t.next, now)}` }, sc);
   const text = shareText({
     date: t.date, place: x.place, band: t.bandShown, guideName: t.guide.name, guideKind: t.guide.kind,
     marks: x.marks, url: `${location.origin}${location.pathname}`,
@@ -66,6 +65,5 @@ export function scoreCard(parent: HTMLElement, x: ScoreInput, now = new Date()):
     drawShape(g, c.geo, "var(--line)", unit, true);
     labelShape(g, c.geo, c.name, "var(--line)", unit);
   });
-  h("div", { class: "note", text: "Tap a constellation to see its card again." }, sc);
   return sc;
 }

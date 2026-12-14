@@ -114,7 +114,7 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
   // 3 · Location
   function locationStep() {
     h("h2", { text: `Where is ${c.name} in tonight's sky?` }, below);
-    h("div", { class: "note", text: `The sky around ${t.guide.name}, facing ${t.guide.name} and looking up. Tap where ${c.name} sits; its outline drops there. Tap again to move it, then lock in.` }, below);
+    h("div", { class: "note", text: "Tap to place the constellation, then lock it in." }, below);
     const { svg, unit } = drawSky(below, t, `Tonight's sky around ${t.guide.name}`);
     for (const p of ctx.placed) drawShape(svg, p.geo, "#34466e", unit, false);
     const [cx0, cy0] = c.geo.skyCenter;
