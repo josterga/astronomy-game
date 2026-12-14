@@ -14,27 +14,27 @@ Game design is in [tonights-sky.md](tonights-sky.md). Each item below is marked 
 - **Mobile-first** **(decided):**
   - designed at 360px width first;
   - tap targets at least 44px;
-  - pointer events with `touch-action: none` for dragging;
+  - tap to place on the sky view, no dragging;
   - nothing that depends on hover;
   - the progress row stays pinned while scrolling;
   - small data downloads.
 - **Sky math:** astronomy-engine's JavaScript package in the browser **(decided).**
 - **Star data:** d3-celestial (BSD, attribution in the app) **(decided)**. A build-time script turns it into compact assets: stick-figure stars, lines, names, type labels, and facts. The full `stars.6.json` (about 650 KB) never ships to phones **(proposed)**.
-- **Tests:** Vitest for the engine **(proposed)**. For the same night and place, the TypeScript engine must pick the same guide and constellations as the Python spike (`research/engine-spike/`, `research/playtest/build.py`).
+- **Tests:** Vitest for the engine **(proposed)**. The schedule generator must pick the same guide and constellations as `research/engine-spike/puzzles.py` for the same band and night, and the sky geometry must match `research/playtest/build.py` for the same night and place.
 
 ### Code layout (proposed)
 
 | Module | Job | Touches the DOM? |
 |---|---|---|
-| `engine/` | Night date (sunset to sunrise), guide choice, picking three constellations, sky geometry (altitude/azimuth, sky-view projection, card projection) | No |
+| `engine/` | Night date (sunset to sunrise), guide choice and picking three constellations (used by the schedule generator), sky geometry (altitude/azimuth, sky-view projection, card projection) | No |
 | `data/` | Loads the compact star and constellation assets | No |
-| `store/` | Atlas, streak, and history behind one interface; browser storage in launch 1, backend sync added in launch 2 | No |
-| `ui/` | Progress row, cards and flip, tiers, sky view and drag, share | Yes |
-| `scripts/` | Build-time data conversion from d3-celestial | No |
+| `store/` | Streak and history behind one interface; browser storage in launch 1, backend sync added in launch 2 | No |
+| `ui/` | Progress row, cards and flip, tiers, sky view and tap to place, share | Yes |
+| `scripts/` | Build-time data conversion from d3-celestial, and the puzzle schedule per band | No |
 
 ### Same puzzle for everyone, without a server
 
-Everyone in a latitude band gets the same guide and the same three constellations each night. The selection rules depend on what earlier nights picked (least recently used, and never yesterday's picks). In launch 1 there's no server to remember that history, so the engine replays the selection from a fixed start date up to tonight. The replay must be deterministic: the same inputs give the same picks on every device **(proposed)**. The sky view itself is drawn for the player's exact location.
+Everyone in a latitude band gets the same guide and the same three constellations each night **(decided)**. The selection rules depend on what earlier nights picked (least recently used, and never yesterday's picks), so the schedule is generated at build time: `scripts/` runs the engine over every night from a start date to a horizon (for example two years ahead) and writes one small file per band, `puzzles/<band>.json`, listing each night's guide and three constellation IDs. The device reads tonight's entry and draws the sky geometry for the player's exact location. Ties in the picks are broken by a portable hash of band and night (not a language's random-number generator), so the Python reference and the TypeScript generator agree. A rule or pool change starts a new schedule from a chosen date and leaves earlier nights as they were.
 
 ## Launch 1: demo site on GitHub Pages
 
@@ -43,7 +43,7 @@ Everyone in a latitude band gets the same guide and the same three constellation
 - tonight's guide and three constellation cards;
 - the post-game sky;
 - share text;
-- atlas and streak in browser storage.
+- the streak in browser storage.
 
 No accounts, no server, no analytics.
 
@@ -92,4 +92,4 @@ Options for the backend. Prices and limits are from memory, not checked; verify 
 - GitHub repository name and visibility (public is required for free GitHub Pages on a personal account).
 - Custom domain, for either launch.
 - Backend choice for launch 2 (recommendation above).
-- How far back the launch 1 replay starts, and whether launch 2 replaces the replay with stored history.
+- The schedule's start date and how far ahead each build generates it.

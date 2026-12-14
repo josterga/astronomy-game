@@ -12,19 +12,19 @@
 
 ## Core loop: tonight's guide and three constellation cards
 
-Each night's puzzle starts from **tonight's guide**: one bright body the player can find in the real 9pm sky (the Moon, a planet, or a bright star). Three constellations from the sky around the guide follow, one at a time, each as a **card** played through three tiers:
+Each night's puzzle starts from **tonight's guide**: one bright body the player can find in the real 9pm sky (a planet or a bright star). Three constellations from the sky around the guide follow, one at a time, each as a **card** played through three tiers:
 
 | Tier | Question | How the player answers |
 |---|---|---|
 | 1. Type | Is it an animal, a person, a creature, or an object? | Pick one of 4 chips |
-| 2. Name | Which constellation is it? | Pick from name chips of that type, each with its English meaning, e.g. "Pisces (two fish)" |
-| 3. Location | Where is it in tonight's sky? | Drag its outline onto the sky view until it fits its real stars |
+| 2. Name | Which constellation is it? | Pick one of 4 name chips of that type, each with its English meaning, e.g. "Pisces (two fish)" |
+| 3. Location | Where is it in tonight's sky? | Tap the sky view where it sits; its outline drops there (tap again to move it), then lock in |
 
 - **Progress row:** three card slots and a Score slot stay at the top of the screen: locked (greyed), current, then done (a small drawing of the constellation's stars and lines, its name, and tier marks; the score). The row is the navigation: tapping an unlocked slot scrolls to that card or the score card, and the slot for the section on screen is highlighted as the player scrolls.
 - **Card front:** the constellation's stars in the full background star field (to magnitude 5), with lines on by default and a toggle to hide them.
 - **Answering:** the card stays pinned below the progress row while the type and name questions scroll beneath it. Each answer scrolls the next question into view, ready to tap. After the name, the flipped card stays in view with a "Find it in tonight's sky" button; the location tier starts below the card at full width when the player taps it, and the card scrolls away.
 - **Card flip:** once type and name are answered, right or wrong, the card flips. The back shows the figure drawn around its stars, the name and meaning, and facts: the brightest star and where it is tonight, the number of stars, and whether it's in the zodiac.
-- **Location tier:** the sky view is zoomed to the sky around the guide (everything within 40°, widened if a constellation reaches farther), to scale, with the guide marked. It draws only stars that belong to a constellation stick figure, so it stays clean. The drag outline is the constellation exactly as drawn at its real spot in that view (same size and rotation), with its stars circled, so it fits the real stars in one place only. Constellations already placed tonight stay on the sky as landmarks.
+- **Location tier:** the sky view is zoomed to the sky around the guide (everything within 40°, widened if a constellation reaches farther), to scale, with the guide marked. It draws only stars that belong to a constellation stick figure, so it stays clean. A tap drops the constellation's outline centered on that point, drawn exactly as it appears at its real spot in that view (same size and rotation), with its stars circled, so it fits the real stars in one place only. Tapping again moves it; "Lock in" scores it. Constellations already placed tonight stay on the sky as landmarks.
 - **Each tier ends with its answer shown**, so a miss on tier 1 still leads into tier 2 with the right type. No hints.
 - **After the third card:** the **score card**: tiers correct, tonight's sky with all three constellations in place (tap one to return to its card), and the share text.
 - **Type labels** are curated in [constellation-types.md](constellation-types.md).
@@ -38,8 +38,10 @@ Noctle Dec 14–15 · 📍 California, 35°N
 
 ### Puzzle selection
 
-- **Choosing the guide:** the Moon whenever it is at least 10° up. Otherwise the least recently used candidate among planets of magnitude 1.5 or brighter (at least 10° up) and stars of magnitude 2.0 or brighter (at least 20° up) that has 3 constellations around it.
+- **When:** 9pm local solar time, set by the player's longitude rather than the clock. At that moment the stars and planets stand in nearly the same place (within about 1°) for every longitude, so everyone in a latitude band sees the same sky and plays the same puzzle.
+- **Choosing the guide:** the least recently used candidate among planets of magnitude 1.5 or brighter (at least 10° up) and stars of magnitude 2.0 or brighter (at least 20° up) that has 3 constellations around it.
 - **Around the guide:** at least 60% of a constellation's stick-figure stars lie within 45° of the guide and at least 15° above the horizon.
+- **Name chips:** the answer plus 3 other constellations of the same type, taken first from tonight's sky and then from the rest of the pool.
 - **Picking the three:** least recently used first, never one of yesterday's when the neighborhood allows. Played highest in the sky first. Repeats across a week are expected and reinforce learning.
 
 Tested in [engine-spike.md](engine-spike.md) and [constellation-pool.md](constellation-pool.md): every night of 2027–2029 has a puzzle in every latitude band. With three per night, a typical week shows 10–14 different constellations, and the same set of 3 recurs within a week on 9–18% of nights. Background in [moon-anchor.md](moon-anchor.md).
@@ -55,11 +57,11 @@ Played in the mockup ([playtest-notes.md](playtest-notes.md)); the core loop abo
 
 | Principle | Mechanic |
 |---|---|
-| Goal-oriented | Nightly: three constellation cards, three tiers each. Seasonal: fill your sky atlas. |
+| Goal-oriented | Nightly: three constellation cards, three tiers each. |
 | Progress over time and intensification | Cards show the full star field from the start, with lines on. Hard mode removes line drawings. |
 | Feedback | Every tier ends with its answer shown, and the location tier places the constellation on the real sky around the guide, which teaches the map. The post-game sky shows all three in place. |
 | Social | Same puzzle for everyone in a latitude band. Share text with the location and one mark per tier per constellation: `Noctle Dec 14–15 · 📍 California, 35°N` / `🪐 Saturn · 🟩🟩🟥 🟩🟥🟥 🟥🟩🟥` |
-| Loop of incompleteness | (a) Atlas: "17/23 found, 3 still in tonight's sky". (b) Seasonal: "Leo arrives in your evening sky in about 3 weeks". |
+| Loop of incompleteness | Seasonal: "Leo arrives in your evening sky in about 3 weeks". |
 
 ## Progression
 
@@ -86,7 +88,7 @@ All open-source.
 
 - **Bright summer evenings at high latitude:** use "1 hour after dark" instead of a fixed 9pm.
 - **Southern hemisphere:** needs its own easy tier (Crux, Scorpius, Carina).
-- **No Moon or planet up:** a bright star is the guide.
+- **No planet up:** a bright star is the guide.
 
 ## MVP scope (v1)
 
@@ -96,9 +98,9 @@ All open-source.
 - Mobile-first layout and touch dragging.
 - Post-game sky with all three constellations.
 - Share text with a copy button.
-- Atlas and streak, stored on the device.
+- Streak, stored on the device.
 
-Not in v1: hard mode, push reminders, friends or leaderboards, bonus cards ([bonus-cards.md](bonus-cards.md)).
+Not in v1: the atlas, hard mode, push reminders, friends or leaderboards, bonus cards ([bonus-cards.md](bonus-cards.md)).
 
 ## Success measures
 
@@ -110,11 +112,16 @@ Not in v1: hard mode, push reminders, friends or leaderboards, bonus cards ([bon
 
 | Question | Decision | Why |
 |---|---|---|
-| What is the guide? | A Moon, planet, or bright star in tonight's sky, with the puzzle drawn from the sky around it | The guide is always findable in the real sky, and every night has a puzzle (see [engine-spike.md](engine-spike.md)). |
+| What is the guide? | A planet or bright star in tonight's sky, with the puzzle drawn from the sky around it | The guide is always findable in the real sky, and every night has a puzzle (see [engine-spike.md](engine-spike.md)). |
 | How many constellations per night? | Three, each through the three tiers, as cards with a progress row | Playtest favorite over one per night (Variant A) and name-only guessing (Variant B, very challenging). |
 | How is a constellation identified? | Three tiers: type, then name, then location around the guide | Each tier narrows the next, beginners score on the easy tiers, and location teaches where things are. |
 | Lines on the card? | On by default, with a toggle | Type is hard to judge from dots alone; the toggle keeps a harder way to play. |
 | Is it OK for constellations to repeat? | Yes | Seeing the same patterns across a week reinforces learning. |
+| Who shares a puzzle? | Everyone in a latitude band, worldwide, with the sky computed at 9pm local solar time | Stars and planets sit within about 1° of the same place at that moment for every longitude, so the largest group shares one puzzle and it stays true to each player's sky. |
+| Can the Moon be the guide? | No | It moves about 13° a day and rises and sets at different clock times along a band, so one Moon puzzle can't be true for the whole band. |
+| How many name chips? | 4: the answer and 3 of the same type | A fixed count keeps the name tier equally hard every night; tonight's sky alone can offer anywhere from 1 to 8 of a type. |
+| How is the location given? | Tap to drop the outline, tap again to move it, then lock in | Tapping is easier than dragging on a phone, and the finger doesn't cover the outline. |
+| Is there an atlas in v1? | No; v1 is one puzzle a day | Keeps the first launch to the daily ritual. |
 | Pick from chips, or type the name? | Chips | Typing turns spelling ("Cassiopeia") into a second test and works against "winnable by a beginner". Typed answers are a candidate for hard mode. |
 | 4 guesses per card, or 6? (Variant B, tested) | 4 | The hint ladder has exactly 4 stages before the reveal; extra guesses would add no new information. |
 | Do picks depend on the player's progress? | No. Everyone in a band gets the same puzzle; progression changes only how cards look (star field, lines, hard mode) | The shared puzzle is what makes the share grid and the daily ritual work. |
