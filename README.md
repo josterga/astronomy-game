@@ -38,10 +38,10 @@ The script stops with an error if a pool constellation has no row in the type ta
 
 ### Puzzle schedule
 
-`scripts/build-schedule.ts` runs the engine for all 37 latitude bands and writes `public/puzzles/<band>.json` (gitignored, about 90 KB per band, 8 KB gzipped), which the build copies to `dist/puzzles/`. Each file has the same shape as `research/engine-spike/schedule.py`'s output: each night's guide (ID and display name) and its three constellations in play order, each with its 4 name choices. Optional arguments set the start date and the number of nights (defaults: 2026-12-01, 400):
+`scripts/build-schedule.ts` runs the engine for all 37 latitude bands and writes `public/puzzles/<band>.json` (gitignored, about 250 KB per band, 20 KB gzipped), which the build copies to `dist/puzzles/`. Each file has the same shape as `research/engine-spike/schedule.py`'s output: each night's guide (ID and display name) and its three constellations in play order, each with its 4 name choices. Optional arguments set the start date and the number of nights (defaults: 2026-12-01, 1100, which runs to 2029-12-04). A longer run from the same start date leaves the earlier nights unchanged:
 
 ```sh
-node scripts/build-schedule.ts 2026-12-01 400
+node scripts/build-schedule.ts 2026-12-01 1100
 ```
 
 The app fetches only the player's band (`src/data/schedule.ts`).

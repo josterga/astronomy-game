@@ -3,7 +3,7 @@ import { BANDS, bandLabel } from "./band";
 import { run, SCHEDULE_START } from "./puzzles";
 
 /** Nights per schedule build. */
-export const SCHEDULE_NIGHTS = 400;
+export const SCHEDULE_NIGHTS = 1100;
 
 export interface ScheduledNight {
   date: string;

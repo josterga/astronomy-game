@@ -10,7 +10,7 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 1. Fact cards: style guide, then a pilot of five constellations (Orion, Ursa Major, Cassiopeia, Taurus, Pisces) on the demo's card back (`docs/fact-cards.md`). The pilot adds `content/facts.yaml` and its checks to the data script, rewrites the Orion fact (false south of about 30°S), and sources the drafts (`docs/data-accuracy.md`).
 2. Decide branding, colors, and UX direction, and how to score the location tier (a flat 12° is generous for small figures).
 3. Build the UI from the Variant C demo: location setup, progress row, flip cards, tiers, zoomed sky with tap to place, score card, share, streak in browser storage.
-4. Launch 1: deploy to GitHub Pages by hand, then automate with GitHub Actions.
+4. Launch 1: deploy to GitHub Pages by hand, then automate with GitHub Actions, including a monthly scheduled rebuild so the schedule never runs out.
 5. Launch 2: choose the backend (recommended: Cloudflare Workers + D1), then add anonymous puzzle records, success measures, and the speed ranking.
 
 ## Ideas
@@ -33,7 +33,7 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Final name**: "Tonight's Sky" is used as a feature name by Almagest, Star Hunter, and Skyfarer, and "TonightSky" is a desktop game. Status: done (2026-12-14), brand **Noctle** (Latin *nox, noctis* + -le) with "star hop" as the description, e.g. "a nightly star hop from tonight's guide". Conflicts found 2026-12-14: noctle.com is registered (2026-11-14) to a pre-launch Indian trading platform also called Noctle; an itch.io owl platformer is named Noctle; noctle.app, .io, .net, .game and playnoctle.com have no DNS records (unverified as available). "Star Hopper" as the brand dropped: many games and a Hong Kong Space Museum app ("Star Hoppers") use it.
 - **Hard mode** (no line drawings, possibly typed answers): Status: planned for after v1 (`docs/tonights-sky.md`)
 - **Southern hemisphere easy tier** (Crux, Scorpius, Carina): Status: planned (`docs/tonights-sky.md`)
-- **Schedule length**: the 400-night schedule from 2026-12-01 ends on 2028-01-04; the app shows no puzzle after that. Lengthen it (the engine builds all 37 bands for 400 nights in about 2 seconds) or rebuild on a calendar. Status: idea, before launch 1
+- **Schedule length**: the app's schedule runs 1,100 nights from 2026-12-01, to 2029-12-04. Status: done (2026-12-14); a monthly scheduled rebuild comes with launch 1's GitHub Actions automation
 - **Polar puzzle start**: above the polar circles, days with no sunrise start the new puzzle at 6am local solar time (engine default). Status: idea, open (`docs/user-journey.md`)
 - **"1 hour after dark" for bright high-latitude summers**: Status: planned (`docs/tonights-sky.md`)
 - **"Go look" card** (where to face tonight, city light pollution notes): Status: dropped (2026-12-13)
