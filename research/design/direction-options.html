@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noctle: design direction options</title>
+<style>
+  body{margin:0;background:#16181d;color:#e6e6e6;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:1240px;margin:0 auto;padding:24px}
+  h1{font-size:26px;margin:0 0 4px} h2{font-size:20px;margin:40px 0 6px;border-top:1px solid #333;padding-top:24px}
+  .lede{color:#a9adb8;max-width:760px}
+  .row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;margin-top:16px}
+  .opt{display:flex;flex-direction:column;gap:8px;align-items:center}
+  .opt h3{margin:0;font-size:15px} .opt p{margin:0;max-width:330px;color:#a9adb8;font-size:13px;text-align:center}
+  .rec{color:#ffd479;font-size:12px}
+
+  /* phone mock, themed by CSS variables */
+  .phone{width:330px;border-radius:28px;border:6px solid #2a2d34;overflow:hidden;background:var(--bg);color:var(--text);
+         font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 8px 30px #0008}
+  .bar{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px 6px}
+  .brand{font-weight:700;font-size:20px;letter-spacing:.5px} .brand i{color:var(--accent);font-style:normal}
+  .tag{color:var(--dim);font-size:12px}
+  .progress{display:flex;gap:6px;padding:6px 12px 10px}
+  .slot{flex:1;border-radius:10px;padding:6px 4px;text-align:center;font-size:11px;background:var(--panel);color:var(--dim);border:1px solid transparent}
+  .slot.cur{border-color:var(--accent);color:var(--text)} .slot.done{color:var(--text)}
+  .slot b{display:block;font-size:12px}
+  .guide{padding:0 16px 8px;font-size:13px;color:var(--dim)} .guide strong{color:var(--accent)}
+  .card{margin:0 12px 12px;background:var(--panel);border-radius:16px;padding:12px}
+  .card h4{margin:0 0 8px;font-size:15px}
+  svg.mini{width:100%;height:150px;background:var(--sky);border-radius:10px;display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .chip{padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--text);font-size:13px}
+  .chip.ok{background:var(--ok);border-color:var(--ok);color:var(--onok)} .chip.bad{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+  .facts{border-top:1px solid var(--rule);margin-top:6px;padding-top:8px;font-size:13px}
+  .facts div{margin:4px 0} .facts span{color:var(--accent);font-weight:600;margin-right:6px}
+  .actions{display:flex;justify-content:flex-end;margin-top:10px}
+  .btn{background:var(--accent);color:var(--onaccent);border-radius:12px;padding:9px 18px;font-weight:700;font-size:14px}
+  .marks{font-size:13px;color:var(--dim)}
+
+  .observatory{--bg:#05070f;--panel:#0d1322;--sky:#04060c;--text:#e8ecf4;--dim:#7f88a0;--line:#5b8cff;--accent:#ffd479;--onaccent:#1a1405;--ok:#3fbf7f;--onok:#04140b;--bad:#e0605e;--rule:#1c2436;--star:#ffffff}
+  .rednight{--bg:#000;--panel:#140606;--sky:#070000;--text:#ff9a8a;--dim:#a8524a;--line:#c0392b;--accent:#ffb070;--onaccent:#200800;--ok:#ffb070;--onok:#200800;--bad:#ff5a4a;--rule:#2a0d0a;--star:#ffc4b8}
+  .twilight{--bg:linear-gradient(#1b1640,#3a2a6b);--panel:#251d52cc;--sky:#140f33;--text:#fff6e8;--dim:#b8acd9;--line:#b9a7ff;--accent:#ff8a65;--onaccent:#2a0d05;--ok:#7be0b0;--onok:#0a2a1c;--bad:#ff6f7d;--rule:#3b3170;--star:#fff6e8}
+  .twilight.phone{background:linear-gradient(#1b1640,#3a2a6b)}
+  .light{--bg:#f4f6fb;--panel:#ffffff;--sky:#0b1020;--text:#141a2a;--dim:#5d6680;--line:#2f5fd0;--accent:#c98a00;--onaccent:#fff;--ok:#1f8f57;--onok:#fff;--bad:#c23a38;--rule:#e2e6ef;--star:#ffffff}
+  .rednight-filter{filter:sepia(1) saturate(6) hue-rotate(-50deg) brightness(.75)}
+
+  /* scoring */
+  .scoring{display:flex;gap:24px;flex-wrap:wrap}
+  #skybox{width:480px;height:480px;background:#04060c;border-radius:12px;cursor:crosshair;display:block}
+  .panel2{max-width:560px}
+  .pick button{background:#232733;color:#e6e6e6;border:1px solid #3a3f4c;border-radius:8px;padding:6px 10px;margin:0 6px 6px 0;cursor:pointer}
+  .pick button.on{border-color:#ffd479;color:#ffd479}
+  table{border-collapse:collapse;margin-top:10px;width:100%} td,th{border-bottom:1px solid #333;padding:6px 8px;text-align:left;font-size:14px}
+  .pass{color:#3fbf7f;font-weight:700} .fail{color:#e0605e;font-weight:700}
+  .legend span{display:inline-block;margin-right:14px;font-size:13px}
+  .sw{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+
+  pre.share{background:#0d1017;border:1px solid #2a2d34;border-radius:12px;padding:14px 16px;font:15px/1.5 ui-monospace,Menlo,monospace;margin:0;width:330px;white-space:pre-wrap}
+</style></head><body><main>
+<h1>Noctle: design direction options</h1>
+<p class="lede">The options for the open decisions, side by side. Every phone shows the same moment: the Orion card in the 2026-12-15 demo, with type answered right, name answered after one wrong guess, and the card flipped to its facts.</p>
+
+<h2>1. Palette</h2>
+<div class="row" id="palettes"></div>
+
+<h2>2. Display modes</h2>
+<p class="lede">Shown with the Observatory palette. Red night mode is a single switch that tints the whole screen red to protect dark-adapted eyes. Light follows the phone's setting; the sky view stays dark in every mode.</p>
+<div class="row" id="modes"></div>
+
+<h2>3. Location scoring</h2>
+<p class="lede">Each figure is drawn to scale at the phone's sky zoom (80° across the view, like the demo). The circles show how far from the true center a drop still counts as correct under each rule. Click anywhere to drop the outline there and see how each rule scores it.</p>
+<div class="scoring">
+  <svg id="skybox" viewBox="-40 -40 80 80"></svg>
+  <div class="panel2">
+    <div class="pick" id="pick"></div>
+    <div class="legend"><span><i class="sw" style="background:#e0605e"></i>Flat 12°</span><span><i class="sw" style="background:#ffd479"></i>Scaled: half the radius, 4°–12°</span><span><i class="sw" style="background:#3fbf7f"></i>Stars line up: within 2°</span></div>
+    <div id="figinfo"></div>
+    <table><thead><tr><th>Rule</th><th>Allowed miss</th><th>This drop</th></tr></thead><tbody id="verdicts"></tbody></table>
+    <p class="lede" style="margin-top:10px">The outline only moves, never rotates or resizes. So "stars line up" behaves like a fixed allowance of about 2°: either all the stars sit on their real ones or none do. For scale, a fingertip is about 9° at this zoom, and players see the outline before they lock it in.</p>
+  </div>
+</div>
+
+<h2>4. Share marks</h2>
+<div class="row" id="shares"></div>
+</main>
+<script>
+const FIGS = {"CMi": {"name": "Canis Minor", "radius": 2.1, "lines": [[[-1.51, -1.53], [1.51, 1.53]]]}, "Lyr": {"name": "Lyra", "radius": 4.7, "lines": [[[0.55, 0.83], [0.61, 2.84], [2.07, 2.03], [0.55, 0.83], [-1.39, 0.13], [-2.41, -4.07], [-0.53, -3.42], [0.55, 0.83]]]}, "Cru": {"name": "Crux", "radius": 3.4, "lines": [[[-2.21, -0.07], [1.95, 0.89]], [[0.4, -3.41], [-0.14, 2.58]]]}, "Ori": {"name": "Orion", "radius": 17, "lines": [[[-10.11, 8.55], [-6.73, 14.18], [-9.08, 14.15], [-11.22, 8.02], [-8.9, 3.26], [-7.12, 0.95], [0.37, -0.16], [7.87, 3.74]], [[7.07, -4.79], [8.16, -4.05], [8.88, -0.84], [9.21, 0.54], [8.97, 2.5], [7.87, 3.74], [7.45, 7.16], [5.4, 9.04], [4.13, 9.21]], [[3.09, -15.06], [0.54, -8.98], [-1.36, -6.84], [0.37, -0.16], [-2.1, 3.44], [-7.12, 0.95], [-3.58, -8.52], [-5.44, -16.67]], [[-3.58, -8.52], [-2.42, -7.76], [-1.36, -6.84]]]}, "Leo": {"name": "Leo", "radius": 19.6, "lines": [[[5.1, -6.8], [5.21, -1.95], [2.13, 1.07], [-10.68, 2.11], [-20.14, -3.33], [-11.04, -3.07], [5.1, -6.8]], [[2.13, 1.07], [2.84, 4.67], [8.27, 7.55], [10.01, 5.38]]]}, "UMa": {"name": "Ursa Major", "radius": 26.2, "lines": [[[-10.32, 5.36], [-0.48, 8.7], [-0.29, 3.27], [-8.01, 1.34], [-10.32, 5.36], [-16.01, 6.22], [-20.75, 7.33], [-27.82, 4.29]], [[-8.01, 1.34], [-7.82, -4.77], [-4.18, -20.78], [-4.23, -22.58]], [[-7.82, -4.77], [-1.79, -8.66], [7.16, -11.39]], [[-1.79, -8.66], [7.95, -9.8]], [[-0.48, 8.7], [10.1, 11.82], [18.27, 13.08], [8.88, 7.1], [-0.29, 3.27]], [[-0.29, 3.27], [9.93, 2.14], [13.51, 0.59], [20.42, -0.99]], [[20.04, -2.16], [13.51, 0.59]]]}, "Car": {"name": "Carina", "radius": 30.9, "lines": [[[32.99, 9.47], [27.82, -0.84], [1.33, -8.5], [-3.9, -9.16], [-8.02, -4.27], [-7.52, -1.29], [-5.83, -0.56], [1.44, 2.01], [8.33, 0.77], [13.88, 6.12], [13.76, 12.45], [6.34, 6.14], [1.44, 2.01]], [[-8.02, -4.27], [-11.25, -3.28], [-11.66, -2.92], [-12.77, -1.57], [-12.82, -0.1], [-10.95, 0.7], [-7.52, -1.29]]]}};
+const ORION = FIGS.Ori;
+
+function mini(fig){
+  // fit figure into the mini sky
+  const pts = fig.lines.flat(); const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]);
+  const cx=(Math.max(...xs)+Math.min(...xs))/2, cy=(Math.max(...ys)+Math.min(...ys))/2;
+  const s = 120/Math.max(Math.max(...xs)-Math.min(...xs), Math.max(...ys)-Math.min(...ys));
+  const P=p=>[(p[0]-cx)*s+160,(-(p[1]-cy))*s+75];
+  const lines=fig.lines.map(seg=>'<polyline fill="none" stroke="var(--line)" stroke-width="1.5" points="'+seg.map(p=>P(p).join(',')).join(' ')+'"/>').join('');
+  const seen=new Set(), dots=pts.filter(p=>{const k=p.join();if(seen.has(k))return false;seen.add(k);return true})
+    .map(p=>{const [x,y]=P(p);return '<circle cx="'+x+'" cy="'+y+'" r="2.6" fill="var(--star)"/>'}).join('');
+  return '<svg class="mini" viewBox="0 0 320 150">'+lines+dots+'</svg>';
+}
+function phone(cls){
+  return `<div class="phone ${cls}">
+    <div class="bar"><div class="brand"><i>✦</i> Noctle</div><div class="tag">a nightly star hop</div></div>
+    <div class="progress">
+      <div class="slot done"><b>Taurus</b>★ ★ ·</div><div class="slot cur"><b>Card 2</b>now</div><div class="slot">Card 3</div><div class="slot">Score</div>
+    </div>
+    <div class="guide">Tonight's constellations are near the star <strong>Alhena</strong>, halfway up in the east.</div>
+    <div class="card">
+      <h4>Orion, the hunter · Person</h4>
+      ${mini(ORION)}
+      <div class="chips"><span class="chip bad">Perseus</span><span class="chip ok">Orion</span><span class="chip">Boötes</span><span class="chip">Hercules</span></div>
+      <div class="facts">
+        <div><span>Stars</span>23 stars make up its figure.</div>
+        <div><span>Story</span>In Greek myth, a scorpion killed the hunter. The two were placed on opposite sides of the sky.</div>
+        <div><span>Spot it</span>3 bright stars in a short, straight row make his belt, between red Betelgeuse and blue-white Rigel.</div>
+      </div>
+      <div class="actions"><span class="btn">Place it on the sky</span></div>
+    </div></div>`;
+}
+const opt=(title,desc,body,rec)=>`<div class="opt"><h3>${title}</h3>${rec?'<span class="rec">Recommended</span>':''}${body}<p>${desc}</p></div>`;
+document.getElementById('palettes').innerHTML =
+  opt('Observatory','Refines the demo: near-black navy, cool blue lines, warm gold for the guide and highlights.',phone('observatory'),true)+
+  opt('Red night light','Black and deep red, like an astronomer\'s red flashlight. Right and wrong rely on shape more than color.',phone('rednight'))+
+  opt('Twilight','Indigo-to-violet dusk with cream text and a coral accent. More "daily puzzle" than star chart.',phone('twilight'));
+document.getElementById('modes').innerHTML =
+  opt('Dark only','One theme to design and test. Played at night, often outside.',phone('observatory'),true)+
+  opt('Dark + red night mode','The same screens with the red switch on.','<div class="rednight-filter">'+phone('observatory')+'</div>')+
+  opt('Dark + light','Light panels for daytime; the sky stays dark.',phone('light'));
+
+// share marks
+const share=(r,w)=>`Noctle Dec 15–16 · 📍 California, 35°N\n⭐ Alhena · ${[[1,1,0],[1,0,0],[0,1,0]].map(t=>t.map(x=>x?r:w).join('')).join(' ')}\nnoctle.app`;
+document.getElementById('shares').innerHTML =
+  opt('Star and dot','On-theme, and readable for red-green colorblind players.','<pre class="share">'+share('⭐','▫️')+'</pre>',true)+
+  opt('Green and red','As in the demo. Familiar from other daily puzzles, hard to tell apart for red-green colorblind players.','<pre class="share">'+share('🟩','🟥')+'</pre>')+
+  opt('Blue and orange','The colorblind-safe pair; keeps the square-grid look.','<pre class="share">'+share('🟦','🟧')+'</pre>');
+
+// scoring
+const svg=document.getElementById('skybox'), pick=document.getElementById('pick');
+let cur='CMi', drop=null;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rules=f=>[['Flat 12°',12,'#e0605e'],['Scaled (half radius, 4°–12°)',clamp(f.radius/2,4,12),'#ffd479'],['Stars line up (2°)',2,'#3fbf7f']];
+function draw(){
+  const f=FIGS[cur]; let h='';
+  for(let g=-40;g<=40;g+=10) h+=`<line x1="${g}" y1="-40" x2="${g}" y2="40" stroke="#ffffff10" stroke-width=".15"/><line x1="-40" y1="${g}" x2="40" y2="${g}" stroke="#ffffff10" stroke-width=".15"/>`;
+  for(const [,rad,col] of rules(f)) h+=`<circle cx="0" cy="0" r="${rad}" fill="${col}14" stroke="${col}" stroke-width=".3"/>`;
+  const fig=(dx,dy,stroke,op)=>f.lines.map(seg=>`<polyline fill="none" stroke="${stroke}" stroke-width=".35" opacity="${op}" points="${seg.map(p=>(p[0]+dx)+','+(-p[1]+dy)).join(' ')}"/>`).join('')+
+    [...new Set(f.lines.flat().map(p=>p.join()))].map(k=>{const [x,y]=k.split(',').map(Number);return `<circle cx="${x+dx}" cy="${-y+dy}" r=".55" fill="${stroke}" opacity="${op}"/>`}).join('');
+  h+=fig(0,0,'#ffffff',.9);
+  h+=`<text x="-39" y="-36.5" fill="#7f88a0" font-size="2.4">10° grid · 80° across</text>`;
+  if(drop){ h+=fig(drop[0],drop[1],'#ffb347',.85); h+=`<line x1="0" y1="0" x2="${drop[0]}" y2="${drop[1]}" stroke="#ffb347" stroke-width=".2" stroke-dasharray="1 1"/>`; }
+  svg.innerHTML=h;
+  document.getElementById('figinfo').innerHTML=`<p><b>${f.name}</b>: ${f.radius}° from its center to its farthest star.</p>`;
+  const miss=drop?Math.hypot(drop[0],drop[1]):null;
+  document.getElementById('verdicts').innerHTML=rules(f).map(([n,rad])=>`<tr><td>${n}</td><td>${rad.toFixed(1)}°</td><td>${miss===null?'click the sky':`${miss.toFixed(1)}° off: <span class="${miss<=rad?'pass':'fail'}">${miss<=rad?'correct':'wrong'}</span>`}</td></tr>`).join('');
+}
+pick.innerHTML=Object.entries(FIGS).map(([id,f])=>`<button data-id="${id}">${f.name} (${f.radius}°)</button>`).join('');
+pick.onclick=e=>{const id=e.target.dataset.id; if(!id)return; cur=id; drop=null; [...pick.children].forEach(b=>b.classList.toggle('on',b.dataset.id===id)); draw();};
+svg.onclick=e=>{const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; const p=pt.matrixTransform(svg.getScreenCTM().inverse()); drop=[p.x,p.y]; draw();};
+pick.children[0].classList.add('on'); draw();
+</script></body></html>
