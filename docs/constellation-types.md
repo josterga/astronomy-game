@@ -39,7 +39,7 @@ Type labels for tier 1 of the nightly puzzle ([tonights-sky.md](tonights-sky.md)
 | Eri | Eridanus | River | Object | Core | Natural feature, not a made thing |
 | Gem | Gemini | Twins | Person | Starter | |
 | Her | Hercules | Hero | Person | Core | |
-| Hya | Hydra | Water snake | Creature | Core | Mythical many-headed serpent; could read as Animal |
+| Hya | Hydra | Water snake | Creature | Core | Mythical serpent of the Corvus and Crater story, drawn with one head; could read as Animal |
 | Leo | Leo | Lion | Animal | Starter | |
 | Lib | Libra | Scales | Object | Core | |
 | Lyr | Lyra | Lyre | Object | Starter | |

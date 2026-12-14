@@ -13,7 +13,7 @@ An audit on 2026-12-14 checked what a player reads: card-back hints (`research/p
 | 5 | Orion draft fact "never up together" with Scorpius is false at 30°S and further south, where both whole figures are up at once | verified, computed | Open: rewrite in the fact-card pilot (e.g. one sets as the other rises), with a source. |
 | 6 | Mira (HIP 10826) is missing from `stars.6.json`, leaving a hole in Cetus | verified | Fixed: added at magnitude 3.5 (typical near maximum; it varies from about 2 to 10) with the IAU catalog's position. Cetus counts 14 stars. |
 | 7 | Draft facts need sources; several myths have variant tellings (who turned Callisto into a bear; whose beauty Cassiopeia boasted of; Typhon in the Pisces story) | assumed, needs sources | Open: the fact-card pilot's verify step. |
-| 8 | Hydra's type note says "many-headed serpent", but the constellation is the single-headed water snake; Perseus and Hercules share the figure "Hero", so two name chips can read the same | assumed | Open: labelling decisions. |
+| 8 | Hydra's type note says "many-headed serpent", but the constellation is the single-headed water snake; Perseus and Hercules share the figure "Hero", so two name chips can read the same | assumed | Hydra stays Creature, with its note corrected. The shared "Hero" label is left as is: constellation art will tell the two apart. |
 
 ## Effects on the schedule
 
